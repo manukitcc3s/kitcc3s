@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-RgTolCdloe+4k1LBdLn+5dxc0boXup99SK/v3rii1y4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-lgYniMeJhz9iPhyIF4bRBLO1QiIM0CEI1d+nQIL5Wm4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1732,7 +1732,7 @@ const SPORTS = {
 };
 const K3_OFF = ['swim','bike','run'];
 const SPORT_KEYS = Object.keys(SPORTS).filter(k => !K3_OFF.includes(k));
-const K3_TXT = /natation|nager|\bnage|crawl|piscine|\bv[ée]lo|\bcycli|p[ée]dal|course à pied|\bcourir|\bCAP\b|footing|jogging|triathl|duathl|swimrun|\btrail\b|home trainer|\bFTP\b|\bVMA\b|\bCSS\b|eau libre|compétition|\bcourses?\b|10 ?km|marathon/i;
+const K3_TXT = /natation|nager|\bnage|crawl|piscine|\bv[ée]lo|\bcycli|p[ée]dal|course à pied|\bcourir|\bcoureur|\bCAP\b|footing|jogging|triathl|duathl|swimrun|\btrail\b|home trainer|\bFTP\b|\bVMA\b|\bCSS\b|eau libre|compétition|\bcourses?\b|10 ?km|marathon/i;
 const k3Keep = x => !K3_TXT.test(JSON.stringify(x));
 const K3_STACK = SPORT_KEYS.filter(k => k !== 'strength');
 const SPORT_ICONS = {
@@ -4477,7 +4477,7 @@ function homeView(aid){
   ui.mt = ui.mt || {};
   const dm = mtDayMantra(me.id), tip = infoOfDay(), t = todayStr(), today = state.sessions.filter(x => x.athleteId === aid && x.date === t).sort(byOrd);
   const phrase = `<section class="hframe hphrase" style="--mc:${(dm && dm.m.couleur) || '#0f5c8c'}"><h4>💬 Phrase du jour</h4>${dm ? `<p class="hq">« ${esc(dm.m.t)} »</p><button class="btn sm" data-a="hmj">↻ Une autre</button>` : '<p class="ztxt">—</p>'}</section>`;
-  const astuce = `<section class="hframe"><h4>${tip.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</h4>${tip.ttl ? `<b>${esc(tip.ttl)}</b>` : ''}<p class="ztxt" style="margin:4px 0 8px">${esc(tip.body)}</p>${tip.kind === 'tip' ? '<button class="btn sm" data-a="tipnext">↻ Une autre</button> ' : ''}<button class="btn sm ghost" data-a="tipsgo">Toutes les astuces ›</button></section>`;
+  const astuce = tip.kind !== 'info' ? '' : `<section class="hframe"><h4>${tip.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</h4>${tip.ttl ? `<b>${esc(tip.ttl)}</b>` : ''}<p class="ztxt" style="margin:4px 0 8px">${esc(tip.body)}</p>${tip.kind === 'tip' ? '<button class="btn sm" data-a="tipnext">↻ Une autre</button> ' : ''}</section>`;
   const card = x => { const S = SPORTS[x.sport], done = isDone(x);
     return `<button class="dcard ${done ? 'done' : ''} ${x.fromClub ? 'fclub' : ''}" style="--c:${S.color};--b:${S.bg}" data-a="hopen" data-id="${x.id}"><span class="dci">${icon(x.sport, 26)}</span><span class="dct"><b>${esc(x.title || S.label)}</b><small>${S.label}${done ? ' · ✓ faite' : ''}</small></span><span class="dcd"><b>${fmtC(sum(plannedZones(x)))}</b></span></button>`; };
   const c = me.clubId && !realMe ? clubOf(me) : null;
@@ -4611,7 +4611,7 @@ function render(){
   else body = viewAsBar() + athleteView();
   $app.innerHTML = `
   <div class="topbar"><div class="wrap">
-    <div class="brand"><img class="brandlogo" src="icons/logo-entete.png" alt="CC2S" width="66" height="34"><span>Kit 3S</span></div>
+    <button type="button" class="brand" data-a="k3home" title="Accueil" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer"><img class="brandlogo" src="icons/logo-entete.png" alt="Accueil" width="66" height="34"><span>Kit 3S</span></button>
     ${me.role === 'developpeur' ? `<button class="btn dark sm mobonly" data-a="home">Utilisateurs</button><button class="btn dark sm mobonly" data-a="accounts">Comptes${pendingCount() ? `<span class="badge">${pendingCount()}</span>` : ''}</button>` : ''}
     <div class="spacer"></div>
     <span class="who" id="savestate" style="font-size:.75rem;opacity:.6"></span>
@@ -5357,26 +5357,29 @@ const tipsList = () => (state && Array.isArray(state.tips) && state.tips.length)
 function infoOfDay(){
   const info = state && state.info;
   if (info && info.body) return {kind:'info', title:info.title || 'À l\'honneur', ttl:info.title || '', body:info.body, link:info.link || ''};
+  return {kind:'none'};
   const L = tipsList(), d = new Date(), n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000) + (ui.tipOff || 0), t = L[n % L.length];
   return {kind:'tip', title:'Astuce du jour · ' + (TIP_DISC[t.disc] || 'Général') + ' — ' + t.title, body:t.body, disc:t.disc, ttl:t.title};
 }
 function infoBarHTML(){
   if (ui.infoHidden === todayYmd()) return '';
   const i = infoOfDay();
+  if (i.kind !== 'info') return '';
   return `<div class="infobar mobonly k-${i.kind} ${ui.infoOpen ? 'open' : ''}" data-a="infotog" title="Toucher pour lire en entier"><span class="iic">${i.kind === 'info' ? '📣' : '💡'}</span>
     <div class="itx"><b>${esc(i.title)}</b> ${esc(i.body)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">En savoir plus</a>` : ''}</div>
-    <a class="imore" data-a="tipsgo">Toutes les astuces ›</a><button class="ib" title="Masquer pour aujourd'hui" data-a="infohide">✕</button></div>`;
+    <button class="ib" title="Masquer pour aujourd'hui" data-a="infohide">✕</button></div>`;
 }
 /* ----- Menu latéral (ordinateur) avec le cadre « Astuce du jour » ----- */
 function sideTipHTML(){
   const i = infoOfDay(), c = TIP_COLOR[i.disc] || '#5b6573';
+  if (i.kind !== 'info') return '';
   return `<div class="stip k-${i.kind}">
     <div class="sth">${i.kind === 'info' ? '📣 À l\'honneur' : '💡 Astuce du jour'}</div>
     ${i.kind === 'tip' ? `<span class="tipb" style="background:${c}">${TIP_DISC[i.disc] || 'Général'}</span>` : ''}
     ${i.ttl ? `<div class="stt">${esc(i.ttl)}</div>` : ''}
     <div class="stb">${esc(i.body)}</div>
     ${i.link ? `<a class="stl" href="${esc(i.link)}" target="_blank" rel="noopener">En savoir plus ›</a>` : ''}
-    <div class="stf">${i.kind === 'tip' ? '<button class="stbtn" data-a="tipnext" title="Afficher une autre astuce">↻ Une autre</button>' : ''}<button class="stbtn" data-a="tipsgo">Toutes les astuces ›</button></div>
+    <div class="stf">${i.kind === 'tip' ? '<button class="stbtn" data-a="tipnext" title="Afficher une autre astuce">↻ Une autre</button>' : ''}</div>
   </div>`;
 }
 /* ===================== Kit 3S : accès selon la licence ===================== */
@@ -5403,6 +5406,45 @@ document.addEventListener('click', e => {
   if (!d || d > todayStr() || !(n > 0 && n <= 100000)) return toast('Indiquez un jour et un nombre de pas entre 1 et 100 000');
   me.params.pas = Object.assign({}, me.params.pas, {[d]: n}); save(); render(); toast('Pas enregistrés');
 });
+/* ===================== Kit 3S : statistiques (séances faites, durées seulement) ===================== */
+const k3Done = (aid, a, b) => rangeTable(aid, a, b, 'realise').list.filter(isDone);
+const k3Dur = L => L.reduce((t, s) => t + sum(realZones(s)), 0);
+function k3TypeTable(L){
+  const rows = SPORT_KEYS.map(k => [k, L.filter(s => s.sport === k)]).filter(x => x[1].length);
+  if (!rows.length) return '<p class="ztxt">Aucune séance faite sur cette période.</p>';
+  return `<table class="rep" style="width:100%"><thead><tr><th style="text-align:left">Type de séance</th><th style="text-align:right">Séances</th><th style="text-align:right">Durée</th></tr></thead><tbody>${rows.map(([k, l]) =>
+    `<tr><td><span class="dot" style="background:${SPORTS[k].color}"></span> ${SPORTS[k].label}</td><td style="text-align:right">${l.length}</td><td style="text-align:right"><b>${fmtC(k3Dur(l))}</b></td></tr>`).join('')}</tbody></table>`;
+}
+function k3WeekTable(W){
+  const max = Math.max(1, ...W.map(w => k3Dur(w.l)));
+  return `<table class="rep" style="width:100%"><thead><tr><th style="text-align:left">Semaine</th><th style="text-align:left;width:60%">Durée par type</th><th style="text-align:right">Séances</th><th style="text-align:right">Durée</th></tr></thead><tbody>${W.map(w =>
+    `<tr><td style="white-space:nowrap">${w.lab}</td><td><div style="display:flex;height:14px;border-radius:4px;overflow:hidden;width:${(k3Dur(w.l) / max * 100).toFixed(1)}%">${SPORT_KEYS.map(k => { const v = k3Dur(w.l.filter(s => s.sport === k));
+      return v ? `<div title="${SPORTS[k].label} ${fmtC(v)}" style="flex:${v};background:${SPORTS[k].color}"></div>` : ''; }).join('')}</div></td><td style="text-align:right">${w.l.length}</td><td style="text-align:right"><b>${fmtC(k3Dur(w.l))}</b></td></tr>`).join('')}</tbody></table>`;
+}
+const k3Strip = (L, weeks) => `<div class="kstrip"><span>Séances faites <b>${L.length}</b></span><span>Durée totale <b>${fmtC(k3Dur(L))}</b></span><span>Moyenne par semaine <b>${fmtC(k3Dur(L) / weeks)}</b></span></div>`;
+const k3Pane = (t, h) => `<div class="pane dense" style="margin-top:8px;overflow:auto"><h4>${t}</h4>${h}</div>`;
+function statsView(aid){
+  const n = +(ui.statN || 12), end = ui.statEnd || mondayOf(todayStr()), W = [];
+  for (let i = 0; i < n; i++){ const ws = addDays(end, -7 * i), d = parseYmd(ws); W.push({lab: d.getDate() + ' ' + MONTHS[d.getMonth()], l: k3Done(aid, ws, addDays(ws, 6))}); }
+  const L = W.flatMap(w => w.l);
+  return `<div class="row" style="margin:2px 0 6px;gap:8px"><div class="seg">${[8,12,26,52].map(k => `<button class="${n===k?'on':''}" data-a="statn" data-v="${k}">${k} sem.</button>`).join('')}</div>
+      <button class="btn sm" data-a="statprev">◀</button><button class="btn sm" data-a="statnext">▶</button><span class="ztxt">jusqu'à la semaine du ${longDate(end)}</span></div>
+    ${k3Strip(L, n)}${k3Pane('Par type de séance', k3TypeTable(L))}${k3Pane('Par semaine', k3WeekTable(W))}`;
+}
+function monthBilanView(aid){
+  const [start, end] = monthBounds(ui.month), W = [];
+  for (let ws = mondayOf(start); ws <= end; ws = addDays(ws, 7)){
+    const a = ws < start ? start : ws, b = addDays(ws, 6) > end ? end : addDays(ws, 6);
+    W.push({lab: `${parseYmd(a).getDate()}–${parseYmd(b).getDate()} ${MONTHS[parseYmd(b).getMonth()]}`, l: k3Done(aid, a, b)});
+  }
+  const L = W.flatMap(w => w.l);
+  return `<div class="mtop">${monthNav()}</div>${k3Strip(L, parseYmd(end).getDate() / 7)}${k3Pane('Par type de séance', k3TypeTable(L))}${k3Pane('Par semaine', k3WeekTable(W))}`;
+}
+document.addEventListener('click', e => {
+  if (!(e.target.closest && e.target.closest('[data-a="k3home"]')) || !me) return;
+  if (me.role === 'developpeur' && ui.view !== 'athlete') ui.view = 'home'; else { ui.tab = 'home'; ui.sessionId = null; ui.sfull = false; }
+  closeModal(); render(); window.scrollTo(0, 0);
+});
 function sideNav(){
   const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
@@ -5415,7 +5457,7 @@ function sideNav(){
   } else h += '<div class="ssec">Mon espace</div>';
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
-  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
+  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
     .filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
   if (inAth && r3List().length) h += '<div class="ssec">Santé &amp; sédentarité</div>' + r3List().map(([k, ic, l]) => item('r3open', k, ic, l, false)).join('');
   if (inAth && !k3Acc().startsWith('benef')) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
@@ -5487,9 +5529,10 @@ function athleteView(){
     if (!has('stats') && !ui.ssub) ui.ssub = 'mois';
     body = subNav('ssub', [['evol','Évolution'],['mois','Bilan du mois']]) + (ui.ssub === 'mois' ? monthBilanView(aid) : (has('stats') ? statsView(aid) : lockBox('stats')));
   } else if (ui.tab === 'biblio'){
-    body = subNav('bsub', [['accueil','Accueil'],['seances','Séances types'],['plans','Plans'],['exercices','Exercices'],['astuces','Astuces']]) +
+    if (!['seances','plans','exercices'].includes(ui.bsub)) ui.bsub = 'seances';
+    body = subNav('bsub', [['seances','Séances types'],['plans','Plans'],['exercices','Exercices']]) +
       (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
-    if (!has('library') && ui.bsub !== 'astuces') body = subNav('bsub', [['seances','Bibliothèque'],['astuces','Astuces']]) + libPromoView();
+    if (!has('library')) body = subNav('bsub', [['seances','Bibliothèque']]) + libPromoView();
   } else if (ui.tab === 'mental'){
     body = mentalView(aid);
   } else if (ui.tab === 'club'){
@@ -5507,7 +5550,7 @@ function athleteView(){
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
       `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${clubAcc || !r3List().length ? '' : '<button data-a="r3open"><span class="bi">🧭</span><span class="bl">Santé</span></button>'}</nav>`;
 }
 
@@ -5544,33 +5587,6 @@ function zoneTableHTML(t){
 }
 function sideHTML(lines){
   return `<div class="side">${lines.map(([k,v,big])=>`<div class="l ${big?'big':''}"><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
-}
-function monthBilanView(aid){
-  const [start, end] = monthBounds(ui.month);
-  const {t, off, list} = rangeTable(aid, start, end, ui.mode);
-  const done = list.filter(isDone).length;
-  const weeks = [];
-  for (let ws = mondayOf(start); ws <= end; ws = addDays(ws,7)){
-    const a = ws < start ? start : ws, b = addDays(ws,6) > end ? end : addDays(ws,6);
-    weeks.push({a, b, r: rangeTable(aid, a, b, ui.mode)});
-  }
-  const spTot = (tt, sp) => ZONES.reduce((x,z)=>x+tt[z][sp],0);
-  const maxW = Math.max(1, ...weeks.map(w => tTotal(w.r.t)));
-  const lbl = (a,b) => `${parseYmd(a).getDate()}–${parseYmd(b).getDate()} ${MONTHS[parseYmd(b).getMonth()]}`;
-  return `<div class="mtop">${monthNav()}
-      <div class="seg"><button class="${ui.mode==='realise'?'on':''}" data-a="mode" data-v="realise">Réalisé</button><button class="${ui.mode==='prevu'?'on':''}" data-a="mode" data-v="prevu">Prévu</button></div>
-      <div class="kstrip"><span>Total <b>${fmtC(tTotal(t))}</b></span><span>Séances <b>${seancesTxt(list)}</b></span><span>Jours off <b>${off}</b></span><span>Moy. / sem. <b>${fmtC(tTotal(t) / (parseYmd(end).getDate()/7))}</b></span></div>
-    </div>
-    <div class="mgrid">
-      <div class="mz">${zoneTableHTML(t)}</div>
-      <div class="side mweeks">
-        <div class="wk wkhead"><span>Semaine</span><span>${SPORT_KEYS.map(k=>`<span class="dot" style="background:${SPORTS[k].color}"></span>${SPORTS[k].label}`).join(' &nbsp;')}</span><span style="text-align:right">Total</span><span style="text-align:right">Off</span></div>
-        ${weeks.map(w => { const tot = tTotal(w.r.t); return `<div class="wk"><span>${lbl(w.a,w.b)}</span>
-          <div class="bar" style="width:${Math.max(2, tot/maxW*100).toFixed(1)}%">${SPORT_KEYS.map(sp=>{const v=spTot(w.r.t,sp);return v?`<div title="${SPORTS[sp].label} ${fmtC(v)}" style="flex:${v};background:${SPORTS[sp].color}"></div>`:''}).join('')}</div>
-          <span class="n">${fmtC(tot)}</span><span class="o">${w.r.off} j</span></div>`; }).join('')}
-      </div>
-    </div>
-    ${predictionsHTML(aid)}`;
 }
 
 /* ---------- Séance obligatoire / facultative, enchaînements ---------- */
@@ -5668,13 +5684,12 @@ function weekSide(aid){
     <table class="wcmp"><thead><tr><th></th><th class="wr">Réalisé</th><th class="wp">Prévu</th></tr></thead><tbody>
       ${usedKeys(real.t, plan.t).map(sp => row(`${icon(sp, 11)} ${SPORTS[sp].label}`, dz(spT(real.t, sp)), dz(spT(plan.t, sp)), 'wsp', `color:${SPORTS[sp].ink}`)).join('')}
       ${row('Total', dz(R), dz(P), 'wtot')}
-      ${row('<abbr title="Training Stress Score : charge d\'entraînement">TSS</abbr>', tsr || '–', tsp || '–', 'wtss wsep')}
-      ${row('<abbr title="Part du temps en endurance fondamentale (I1-I2) : entraînement polarisé">Polarisé</abbr>', polarCell(polarPct(plan.list, 'realise')), polarCell(polarPct(plan.list, 'prevu')), 'wpol')}
       ${row('Séances', ob.filter(isDone).length, ob.length)}
       ${fac.length ? row('Facultatives', fac.filter(isDone).length, fac.length) : ''}
       ${row('Jours off', real.off, '')}
     </tbody></table>
     ${(() => { const day = ui.week <= todayStr() && todayStr() <= addDays(ui.week, 6) ? todayStr() : addDays(ui.week, 6), p = pmcNow(aid, day), lb = tsbLabel(p.tsb);
+      return '';
       return p.ctl || p.atl ? `<div class="wtsb" title="Forme ${p.ctl} · fatigue ${p.atl}"><span>Fraîcheur (TSB)</span><b style="color:${lb[1]}">${p.tsb > 0 ? '+' : ''}${p.tsb}</b><small>${lb[0]}</small></div>` : ''; })()}
     ${P ? `<div class="wbar" title="${pct} % du volume prévu"><i style="width:${Math.min(pct, 100)}%"></i></div><div class="wpct">${pct} % du prévu réalisé</div>` : ''}`;
 }
@@ -5807,7 +5822,7 @@ function summaryHTML(s){
   if (s.sport === 'strength') return `Prévu <b>${fmtC(tot)}</b>`;
   return `Prévu <b>${fmtC(tot)}</b><span class="ichips">${INTS.filter(it => t[it.k] > 0).map(it => `<span style="background:${it.c};${it.k >= 'I6' ? 'color:#fff' : ''}" title="${it.n}">${it.k} ${fmtC(t[it.k])}</span>`).join('')}</span>`;
 }
-function bilanTotals(s){ return `<td>Total</td><td class="biprev">${sum(plannedZones(s)) ? fmtC(sum(plannedZones(s))) : '—'}</td><td colspan="3"><b>${fmtC(sum(realZones(s)))}</b> <span class="tssb">TSS ${isDone(s) ? sessTSS(s, 'realise') : '–'}${sessTSS(s, 'prevu') ? ` <span class="ztxt">(prévu ${sessTSS(s, 'prevu')})</span>` : ''}</span></td>`; }
+function bilanTotals(s){ return `<td>Total</td><td class="biprev">${sum(plannedZones(s)) ? fmtC(sum(plannedZones(s))) : '—'}</td><td colspan="3"><b>${fmtC(sum(realZones(s)))}</b></td>`; }
 
 /* ---------- Séance en mode lecture ---------- */
 // Adhérent : lecture par défaut, crayon pour modifier. Coach : édition par défaut, œil pour la lecture.
@@ -6651,11 +6666,13 @@ function weekCheck(cur, prevs){
   return out;
 }
 function weekCheckHTML(aid, ws){
+  return '';
   const n = Math.max(1, rule('controle_reference').semaines || 3), prevs = [];
   for (let i = 1; i <= n; i++) prevs.push(weekItemsFromSessions(sessionsOf(aid, addDays(ws, -7 * i))));
   const w = weekCheck(weekItemsFromSessions(sessionsOf(aid, ws)), prevs);
   if (w === null) return '';
   return w.length
+    && false
     ? `<div class="wchk warn"><b>⚠ Points d'attention sur le plan de la semaine</b><ul>${w.map(x => `<li>${x}</li>`).join('')}</ul></div>`
     : `<div class="wchk ok">✓ Plan de la semaine conforme aux règles d'entraînement (progression, sortie longue, polarisation, repos, intensité).</div>`;
 }
@@ -6895,36 +6912,6 @@ function statsChart(data){
   });
   data.forEach((d, i) => g += `<rect class="hit ${d.ws === ui.statWeek ? 'sel' : ''}" data-a="statweek" data-i="${i}" style="cursor:pointer" x="${(L + slot * i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${ph}" fill="transparent"/>`);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temps hebdomadaire par sport et plus longue séance de la semaine">${g}</svg>`;
-}
-function statsView(aid){
-  const n = +(ui.statN || 12), end = ui.statEnd || mondayOf(todayStr()), mode = ui.mode || 'realise';
-  const data = weeklyStats(aid, end, n, mode);
-  window._statData = data;
-  const sumK = k => data.reduce((a, d) => a + d.tot[k], 0), tot = data.reduce((a, d) => a + d.total, 0);
-  const maxL = k => Math.max(0, ...data.map(d => d.lng[k]));
-  const cur = mondayOf(todayStr());
-  const rows = data.slice().reverse().map(d => { const dt = parseYmd(d.ws);
-    return `<tr class="${d.ws === cur ? 'cur' : ''}"><td>${dt.getDate()} ${MONTHS[dt.getMonth()]}</td>${STACK.map(k => `<td>${fmtC(d.tot[k])}</td>`).join('')}<td><b>${fmtC(d.total)}</b></td>${AS_TYPES.map(([k]) => `<td>${fmtC(d.as[k])}</td>`).join('')}${LONG3.map(k => `<td>${fmtC(d.lng[k])}</td>`).join('')}</tr>`; }).join('');
-  const tssT = data.reduce((a, d) => a + d.tss, 0);
-  const kstrip = `<div class="kstrip"><span>Total ${n} sem. <b>${fmtC(tot)}</b></span><span>Moy. / sem. <b>${fmtC(tot / n)}</b></span><span class="ktss">TSS moy. / sem. <b>${Math.round(tssT / n)}</b></span><span class="ktss">TSS max <b>${Math.max(0, ...data.map(d => d.tss))}</b></span>${LONG3.map(k => `<span style="color:${SPORTS[k].ink}">${icon(k, 12)} + longue <b>${fmtC(maxL(k))}</b></span>`).join('')}</div>`;
-  return `<div class="row" style="margin:2px 0 6px;gap:8px">
-      <div class="seg"><button class="${mode==='realise'?'on':''}" data-a="mode" data-v="realise">Réalisé</button><button class="${mode==='prevu'?'on':''}" data-a="mode" data-v="prevu">Prévu</button></div>
-      <div class="seg">${[8,12,26,52].map(k => `<button class="${n===k?'on':''}" data-a="statn" data-v="${k}">${k} sem.</button>`).join('')}</div>
-      <button class="btn sm" data-a="statprev">◀</button><button class="btn sm" data-a="statnext">▶</button>
-      <span class="ztxt">jusqu'à la semaine du ${longDate(end)}</span>
-    </div>
-    <div class="chart" id="statchart">
-      <div class="lg"><span class="sep">Temps semaine</span>${STACK.map(k => `<span><i style="background:${SPORTS[k].color}"></i>${SPORTS[k].label}</span>`).join('')}
-        ${LONG3.map(k => `<span style="color:${LINE_C[k]}"><u></u><span style="color:var(--ink)">${SPORTS[k].label}</span></span>`).join('')}</div>
-      ${statsChart(data)}
-      <div class="tip" id="stattip"></div>
-    </div>
-    <div class="chart tsschart"><div class="lg"><span class="sep">TSS par semaine</span><span class="ztxt">charge d'entraînement (${mode === 'prevu' ? 'prévue' : 'réalisée'}) · cliquez une barre pour le bilan de la semaine</span></div>${tssChart(data)}</div>
-    ${tssTableHTML(aid, data, end)}
-    ${pmcHTML(aid, data[0].ws, addDays(end, 13))}
-    ${kstrip}
-    ${statWeekHTML(aid)}
-    ${predictionsHTML(aid)}`;
 }
 // Infobulle du graphique
 document.addEventListener('mousemove', e => {
@@ -8313,7 +8300,6 @@ const EX_SWIM2 = [
     ['Accélérer sans s\'en rendre compte','Jambes qui coulent'], ['Avec palmes','Avec tuba'], '4 × 25 m · récup 20"', [], {dist:'25', unit:'m', int:'I1'})
 ];
 EXERCISES.push(...EX_SWIM2);
-for (let i = EXERCISES.length - 1; i >= 0; i--) if (K3_OFF.includes(EXERCISES[i].sport)) EXERCISES.splice(i, 1);
 
 /* ===== Natation : 36 éducatifs ajoutés (novembre 2026), rédigés à partir de plusieurs sources techniques,
    sans doublon avec les éducatifs existants. Statut « à valider » pour le développeur. ===== */
@@ -8746,6 +8732,7 @@ function exercisesView(){
 
 /* ===================== Profil & zones ===================== */
 const SPORT3 = [['run','CAP'],['bike','Vélo'],['swim','Natation']];
+for (let i = EXERCISES.length - 1; i >= 0; i--) if (K3_OFF.includes(EXERCISES[i].sport)) EXERCISES.splice(i, 1);
 function profileView(aid){
   const u = getUser(aid), P = getParams(u), ro = (me.role === 'developpeur' || aid === me.id) ? '' : 'disabled';
   const sel = ui.profSport || 'run';
@@ -10868,10 +10855,10 @@ document.addEventListener('click', e => {
     case 'openath': ui.view = 'athlete'; ui.athleteId = el.dataset.id; ui.tab = 'agenda'; render(); break;
     case 'tab': if (el.dataset.v === ui.tab){ const t = ui.tab; ui.sessionId = null; ui.sfull = false;
         if (t === 'agenda'){ ui.agv = 'week'; ui.week = mondayOf(todayStr()); ui.day = null; }
-        if (t === 'stats') ui.ssub = null; if (t === 'biblio'){ ui.bsub = 'accueil'; ui.pw = {step:'kind'}; } if (t === 'mental') ui.mt = {};
+        if (t === 'stats') ui.ssub = null; if (t === 'biblio'){ ui.bsub = 'seances'; ui.pw = {step:'kind'}; } if (t === 'mental') ui.mt = {};
         if (t === 'club') ui.clsub = null; if (t === 'param') ui.psub = null; if (t === 'tuto') ui.tuto = null;
         closeModal(); render(); window.scrollTo(0, 0); break; }
-      if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'accueil'; if (el.dataset.v === 'club' && ui.tab !== 'club'){ ui.sessionId = null; ui.sfull = false; Object.keys(ui).filter(k => k === 'clR' || k.startsWith('clD_')).forEach(k => delete ui[k]); if (canManageClub()) loadClubAdh().then(() => { if (ui.tab === 'club') render(); }); }
+      if (el.dataset.v === 'biblio' && ui.tab !== 'biblio') ui.bsub = 'seances'; if (el.dataset.v === 'club' && ui.tab !== 'club'){ ui.sessionId = null; ui.sfull = false; Object.keys(ui).filter(k => k === 'clR' || k.startsWith('clD_')).forEach(k => delete ui[k]); if (canManageClub()) loadClubAdh().then(() => { if (ui.tab === 'club') render(); }); }
       if (ui.tab === 'club' && el.dataset.v !== 'club'){ ui.sessionId = null; ui.sfull = false; } ui.tab = el.dataset.v; closeModal(); render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
     case 'agv': ui.agv = el.dataset.v; if (ui.agv === 'day') ui.day = ui.week <= todayStr() && todayStr() <= addDays(ui.week, 6) ? todayStr() : ui.week; if (ui.agv !== 'week' && ui.agv !== 'day') ui.mstart = ui.week.slice(0, 7) + '-01'; render(); break;
