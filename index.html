@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-shM6jZ6HqCz6zs9e4x6dsGwg/dcIngoDoQe9Fh9W9e8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-6nH3BTADMZxICVvtgHvgwg941Cyv4HdyCBIc7yBZka8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -708,6 +708,17 @@ table.it td.na{color:#c3ccd5}
   #r3box .r3mob button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
   #r3box .r3mob .r3grp.on{background:var(--fc);border-color:var(--fc)}
   #r3box .r3mob .r3br{flex-basis:100%;height:0}
+}
+#r3box .r3head{margin-bottom:8px}
+#r3box .r3tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 12px 0 0;padding:0 10px;position:relative;z-index:1}
+#r3box .r3tabs:empty{display:none}
+#r3box .r3tabs button{background:var(--fb);color:var(--fc);border:2px solid var(--fc);border-bottom-width:0;border-radius:12px 12px 0 0;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+#r3box .r3tabs button.on{background:var(--fc);color:#fff}
+#r3box .r3body{border:2px solid var(--fc);border-radius:16px;margin:0 12px 10px 0;overflow:auto;background:var(--bg,#f4f6fb)}
+@media (max-width:760px){
+  #r3box .r3tabs{margin:0 8px;padding:0 4px;max-height:22vh;overflow:auto}
+  #r3box .r3tabs button{padding:6px 9px;font-size:.76rem}
+  #r3box .r3body{margin:0 8px 8px}
 }
 .botnav{display:none}
 @media (max-width:760px){
@@ -10599,10 +10610,8 @@ const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '
 const r3Cur = () => { const z = document.getElementById('r3box'); return z && z.classList.contains('on') ? z.dataset.cur : ''; };
 const r3Page = () => r3Cur() ? document.getElementById('r3box').dataset.page : '';
 function r3Menu(l){
-  const cur = r3Cur(), page = r3Page();
-  return l.map(([k, ic, lb]) => { const on = cur === k, kids = R3K[k] || [];
-    return `<button class="snav ${on ? 'on' : ''}" data-a="r3open" data-v="${k}"${kids.length ? ` aria-expanded="${on}"` : ''}><span class="sic">${ic}</span><span class="slb">${lb}</span>${kids.length ? `<i class="schev" aria-hidden="true">${on ? '▾' : '▸'}</i>` : ''}</button>`
-      + (on && kids.length ? `<div class="skids">${kids.map(([p, t]) => `<button class="skid ${page === p ? 'on' : ''}" data-a="r3open" data-v="${k}:${p}">${t}</button>`).join('')}</div>` : ''); }).join('');
+  const cur = r3Cur();
+  return l.map(([k, ic, lb]) => `<button class="snav ${cur === k ? 'on' : ''}" data-a="r3open" data-v="${k}"><span class="sic">${ic}</span><span class="slb">${lb}</span></button>`).join('');
 }
 const R3G = [['sed', 'Sédentarité'], ['ap', 'AP & Sport'], ['prev', 'Prévention santé'], ['defi', 'Défis santé & interdisciplinaires']];
 const r3Groups = () => { const L = r3List(); return R3G.map(([g, t]) => { const l = L.filter(x => x[4] === g); return [g, g === 'defi' && !l.some(x => x[0] === 'inter') ? 'Défis santé' : t, l]; }).filter(x => x[2].length); };
@@ -10631,7 +10640,7 @@ function r3Open(v){
   z.dataset.cur = R3S.cur; z.dataset.page = page;
   const G = r3Groups().find(x => x[0] === F[4]);
   z.innerHTML = `<header class="r3head f-${F[4]}"><span class="r3ic" aria-hidden="true">${F[1]}</span><div class="r3ti"><small>${G[1].replace(/&/g, '&amp;')}</small><b></b></div><small class="r3sync" role="status"></small><button class="r3back" data-a="r3close" title="Fermer la rubrique">✕ Fermer</button></header>
-    <nav class="r3mob">${r3Groups().map(([g, t, l]) => `<button class="r3grp f-${g} ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}<i class="r3br"></i>${kids.map(([p, t]) => `<button class="r3sub ${p === page ? 'on' : ''}" data-a="r3open" data-v="${R3S.cur}:${p}">${t}</button>`).join('')}</nav><div class="r3body"></div>`;
+    <nav class="r3mob">${r3Groups().map(([g, t, l]) => `<button class="r3grp f-${g} ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><nav class="r3tabs f-${F[4]}" aria-label="${F[2]}"></nav><div class="r3body f-${F[4]}"></div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock');
   k3Folds()[F[4]] = true; window.scrollTo(0, 0); r3Sync(page);
   const body = z.querySelector('.r3body');
@@ -10670,7 +10679,10 @@ function r3Side(){
 function r3Sync(page){
   const z = document.getElementById('r3box'), F = R3.find(x => x[0] === z.dataset.cur); if (!F) return;
   const k = (R3K[F[0]] || []).find(x => x[0] === page), t = z.querySelector('.r3ti b');
-  if (t) t.textContent = F[2] + (k && k[1] !== F[2] ? ' · ' + k[1] : '');
+  if (t) t.textContent = F[2];
+  const tabs = z.querySelector('.r3tabs'), kids = R3K[F[0]] || [];
+  if (tabs) tabs.innerHTML = kids.length > 1 ? kids.map(([p, lb]) => `<button class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''} data-a="r3open" data-v="${F[0]}:${p}">${lb}</button>`).join('') : '';
+  z.querySelector('.r3body').classList.toggle('tabbed', kids.length > 1);
   r3Side();
 }
 window.addEventListener('resize', r3Place);
