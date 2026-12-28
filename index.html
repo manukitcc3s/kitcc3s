@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-lgYniMeJhz9iPhyIF4bRBLO1QiIM0CEI1d+nQIL5Wm4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DEU0fw1UVCLUF6PaF0fDQSuZ5dzXjvmHv56mmloO5PU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -656,6 +656,12 @@ table.it td.na{color:#c3ccd5}
 .wsl small{color:var(--muted);font-weight:400;font-size:.72rem}
 .wsl.sp span{color:inherit}
 .wssp{border-top:1px solid var(--line);margin-top:3px;padding-top:3px}
+.sframe{border:1px solid #cfd9e3;border-radius:12px;background:#fff;padding:0 4px 4px;margin:0 0 8px}
+.sframe .ssec{margin:0;padding:7px 8px 3px}
+.sframe .snav{padding-top:4px;padding-bottom:4px;margin:0}
+#r3box .r3head nav{flex-wrap:wrap}
+#r3box .r3br{flex-basis:100%;height:0}
+#r3box .r3grp{font-weight:700}
 .botnav{display:none}
 @media (max-width:760px){
   .tabs{display:none}
@@ -5390,7 +5396,7 @@ const k3Acc = () => {
   if (['ecole','classe','parent'].includes(me.license)) return me.license;
   const st = subStatus(me); return st === 'coach' ? 'mss' : st === 'gratuit' ? 'beneficiaire' : '';
 };
-const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => x[0] !== 'inter') : R3; };
+const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => x[4] !== 'ap' && x[0] !== 'inter') : R3; };
 const k3Tab = k => k3Acc() !== 'beneficiaire' || k === 'agenda' || k === 'param';
 function k3ParentView(){
   const P = (me.params = me.params || {}).pas || {}, L = Object.keys(P).sort().reverse().slice(0, 14);
@@ -5454,12 +5460,16 @@ function sideNav(){
   if (coach){
     h += '<div class="ssec">Administration</div>' + item('home', '', '👥', 'Utilisateurs', ui.view === 'home') + item('accounts', '', '🗂️', 'Comptes', ui.view === 'accounts', pend ? `<span class="badge">${pend}</span>` : '');
     if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
-  } else h += '<div class="ssec">Mon espace</div>';
+  }
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
-  if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
-    .filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
-  if (inAth && r3List().length) h += '<div class="ssec">Santé &amp; sédentarité</div>' + r3List().map(([k, ic, l]) => item('r3open', k, ic, l, false)).join('');
+  const tabs = L => L.filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
+  const frame = (t, x) => x ? `<div class="sframe"><div class="ssec">${t}</div>${x}</div>` : '';
+  if (inAth){
+    h += frame('Mon agenda', ca ? '' : tabs([['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque']]));
+    h += r3Groups().map(([g, t, l]) => frame(t.replace(/&/g, '&amp;'), l.map(([k, ic, lb]) => item('r3open', k, ic, lb, false)).join(''))).join('');
+    h += frame('Mon compte', tabs(ca ? [['club','🏟️','Mon club'],['param','⚙️','Paramétrage']] : [...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']]));
+  }
   if (inAth && !k3Acc().startsWith('benef')) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
@@ -10499,13 +10509,21 @@ document.addEventListener('change', e => { const k = e.target.dataset && e.targe
 
 /* ===================== Kit 3S : rubriques Santé & sédentarité ===================== */
 const R3 = [
-  ['sed', '🪑', 'Sédentarité', 's-routines'],
-  ['apqs', '🤸', 'APQ & sports', 'a-recre'],
-  ['prev', '❤️', 'Prévention santé', 'h-tests'],
-  ['defis', '🏆', 'Défis & challenges', 'd-cal'],
-  ['inter', '🧩', 'Interdisciplinaires', 'routines'],
-  ['memo', '🧠', 'Mémoire', '']
+  ['rout', '🔁', 'Routines', 's-routines', 'sed'],
+  ['jeux', '🎲', 'Jeux', 's-jeux', 'sed'],
+  ['pas', '👣', 'Compteur de pas', 'u-teams', 'sed'],
+  ['recres', '🛝', 'Récrés actives', 'a-recre', 'ap'],
+  ['ap', '🤸', 'AP', 'a-apq', 'ap'],
+  ['sport', '⚽', 'Sport', 'a-sport', 'ap'],
+  ['nutri', '🥗', 'Nutrition', 'h-nutri-q', 'prev'],
+  ['addic', '📱', 'Addiction', 'h-ecran-q', 'prev'],
+  ['mental', '💚', 'Santé mentale', 'h-mental-q', 'prev'],
+  ['memo', '🧠', 'Mémoire', '', 'prev'],
+  ['defis', '🏆', 'Défis santé', 'd-cal', 'defi'],
+  ['inter', '🧩', 'Interdisciplinaires', 'routines', 'defi']
 ];
+const R3G = [['sed', 'Sédentarité'], ['ap', 'AP & Sport'], ['prev', 'Prévention santé'], ['defi', 'Défis santé & interdisciplinaires']];
+const r3Groups = () => { const L = r3List(); return R3G.map(([g, t]) => { const l = L.filter(x => x[4] === g); return [g, g === 'defi' && !l.some(x => x[0] === 'inter') ? 'Défis santé' : t, l]; }).filter(x => x[2].length); };
 /* les contenus du Kit École sont réservés aux coachs, aux clubs et au développeur ; la mémoire est ouverte à tous */
 const r3School = () => ['ecole','classe'].includes(k3Acc()) || has('libFull') || isDevUser() || isClubAccount(me);
 const R3S = {cur: 'sed', game: 'paires', g: null, timer: null};
@@ -10525,7 +10543,7 @@ function r3Open(cur){
   if (!L.some(x => x[0] === R3S.cur)) R3S.cur = L[0][0];
   const z = r3Box(), F = L.find(x => x[0] === R3S.cur);
   z.innerHTML = `<header class="r3head"><button class="r3back" data-a="r3close">← Retour</button>
-    <nav>${L.map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
+    <nav>${r3Groups().map(([g, t, l]) => `<button class="r3grp ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock');
   const body = z.querySelector('.r3body');
   if (R3S.cur === 'memo') return r3Memo();
