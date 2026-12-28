@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
-<meta name="description" content="Kit 3S de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<meta name="description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <link rel="canonical" href="https://kit-3s.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CC2S Kit 3S">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="CC2S Kit 3S — suivi d'entraînement pour coachs, athlètes et clubs">
-<meta property="og:description" content="Kit 3S de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<meta property="og:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta property="og:url" content="https://kit-3s.vercel.app/">
 <meta property="og:image" content="https://kit-3s.vercel.app/icons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo CC2S Kit 3S : natation, vélo, course à pied et renforcement">
+<meta property="og:image:alt" content="Logo CC2S Kit 3S : sport santé, gym et lutte contre la sédentarité">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CC2S Kit 3S">
-<meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement natation, vélo, course à pied et renforcement. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
+<meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-gKgJhV9gmg7dUd1MHwM+CHYDUJ1JCtLAmEZsiNnaTwU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-RgTolCdloe+4k1LBdLn+5dxc0boXup99SK/v3rii1y4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1703,8 +1703,8 @@ html.r3lock{overflow:hidden}
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit 3S · Sport Santé Sédentarité</h1>
-<p>Suivi d'entraînement natation, vélo, course à pied et renforcement, proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous.</p>
-<ul><li>Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li><li>Bibliothèque de séances, d'exercices et de plans.</li><li>Un outil pour vous aider à planifier votre entraînement : devenez votre propre coach.</li></ul>
+<p>Suivi d'entraînement sport santé, gym et lutte contre la sédentarité, proposé par l'association CC2S — Coach Consultant Santé &amp; Sport pour tous.</p>
+<ul><li>Séances de sport santé, gym et lutte contre la sédentarité, en mode simple ou détaillé.</li><li>Bibliothèque de séances, d'exercices et de plans.</li><li>Un outil pour vous aider à planifier votre entraînement : devenez votre propre coach.</li></ul>
 <p>Chargement de l'application… Si rien ne s'affiche, activez JavaScript.</p></main></div>
 <div id="modal"></div>
 <script>
@@ -1730,8 +1730,11 @@ const SPORTS = {
   dsport: {label:'Défi sport', color:'#a16207', ink:'#a16207', bg:'#fbf3df'},
   dsante: {label:'Défi santé', color:'#b91c1c', ink:'#b91c1c', bg:'#fdecec'},
 };
-const SPORT_KEYS = Object.keys(SPORTS);
-const K3_STACK = SPORT_KEYS.slice(4);
+const K3_OFF = ['swim','bike','run'];
+const SPORT_KEYS = Object.keys(SPORTS).filter(k => !K3_OFF.includes(k));
+const K3_TXT = /natation|nager|\bnage|crawl|piscine|\bv[ée]lo|\bcycli|p[ée]dal|course à pied|\bcourir|\bCAP\b|footing|jogging|triathl|duathl|swimrun|\btrail\b|home trainer|\bFTP\b|\bVMA\b|\bCSS\b|eau libre|compétition|\bcourses?\b|10 ?km|marathon/i;
+const k3Keep = x => !K3_TXT.test(JSON.stringify(x));
+const K3_STACK = SPORT_KEYS.filter(k => k !== 'strength');
 const SPORT_ICONS = {
   swim: '<circle cx="17" cy="6.5" r="2"/><path d="M3 12.5l5-3 4 2.2 3.5-3.2"/><path d="M2 17.5c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4"/><path d="M2 21c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 4-1.4"/>',
   bike: '<circle cx="5.5" cy="16.5" r="3.8"/><circle cx="18.5" cy="16.5" r="3.8"/><path d="M5.5 16.5l3.5-7h6l3.5 7M9 9.5L7.8 6H6M15 9.5l-3.2 7H5.5"/><path d="M14 6h2.5"/>',
@@ -1844,8 +1847,8 @@ const INTS = [
   {k:'I2', n:'Endurance fondamentale',  z:'Z1', run:[61,75],   bike:[56,75],   swim:[80,88],   hr:[75,85],    c:'#9ddcc0'},
   {k:'I3', n:'Endurance active (tempo)',z:'Z2', run:[76,80],   bike:[76,90],   swim:[88,95],   hr:[85,92],    c:'#f8df9a'},
   {k:'I4', n:'Seuil',                   z:'Z2', run:[81,90],   bike:[91,105],  swim:[95,102],  hr:[92,100],   c:'#f2c14e'},
-  {k:'I5', n:'PMA / VMA longue',        z:'Z3', run:[91,105],  bike:[106,120], swim:[102,108], hr:[100,106],  c:'#f0a080'},
-  {k:'I6', n:'VMA courte / anaérobie',  z:'Z3', run:[106,115], bike:[121,150], swim:[108,115], hr:[106,null], c:'#c9452f'},
+  {k:'I5', n:'Très intense',        z:'Z3', run:[91,105],  bike:[106,120], swim:[102,108], hr:[100,106],  c:'#f0a080'},
+  {k:'I6', n:'Anaérobie',  z:'Z3', run:[106,115], bike:[121,150], swim:[108,115], hr:[106,null], c:'#c9452f'},
   {k:'I7', n:'Sprint / force max',      z:'Z3', run:[115,null],bike:[150,null],swim:[115,null],hr:null,       c:'#b83a2a'}
 ];
 const INT_BY = Object.fromEntries(INTS.map(i => [i.k, i]));
@@ -2038,6 +2041,11 @@ const TPL_LVLS = [['deb','Débutant'],['int','Intermédiaire'],['av','Avancé'],
 const CAT_LABEL = Object.fromEntries(TPL_CATS), LVL_LABEL = Object.fromEntries(TPL_LVLS.concat([['all','Tous niveaux']]));
 let BUILTINS = null;
 function builtinLibrary(){
+  const L = k3FullLibrary();
+  const off = t => K3_OFF.includes(t.sport) || (t.parts || []).some(p => K3_OFF.includes(p.sport));
+  return L.filter(t => !off(t) && k3Keep([t.title, t.desc]));
+}
+function k3FullLibrary(){
   if (BUILTINS) return JSON.parse(JSON.stringify(BUILTINS));
   const T = (id, sport, cat, lvl, title, desc, blocks) => ({id, sport, cat, lvl: lvl === 'conf' ? 'av' : lvl, title, desc, blocks, builtin:true});
   const s = (dur, int, autre) => S(dur, int, autre ? {autre} : {});
@@ -2457,7 +2465,7 @@ function builtinLibrary(){
   // ---------- Renforcement
   X('strength','mobilite','all','Mobilité hanches 20\'','Ouverture des hanches et du bassin.',[k('Mobilité',2,[s('2:00','I1','90/90'),s('2:00','I1','fente basse'),s('2:00','I1','pigeon'),s('2:00','I1','cercles de hanche'),s('2:00','I1','respiration')])]);
   X('strength','mobilite','all','Étirements après course 15\'','Retour au calme.',[k('Étirements',1,[s('3:00','I1','mollets'),s('3:00','I1','ischios'),s('3:00','I1','quadriceps'),s('3:00','I1','psoas'),s('3:00','I1','fessiers')])]);
-  X('strength','mobilite','all','Yoga coureur 30\'','Souplesse et respiration.',[k('Enchaînement',3,[s('3:00','I1','salutation'),s('3:00','I1','chien tête en bas'),s('2:00','I1','guerrier'),s('2:00','I1','torsion')])]);
+  X('strength','mobilite','all','Yoga souplesse 30\'','Souplesse et respiration.',[k('Enchaînement',3,[s('3:00','I1','salutation'),s('3:00','I1','chien tête en bas'),s('2:00','I1','guerrier'),s('2:00','I1','torsion')])]);
   X('strength','mobilite','all','Automassage rouleau 20\'','Récupération musculaire.',[k('Rouleau',2,[s('2:00','I1','mollets'),s('2:00','I1','quadriceps'),s('2:00','I1','ischios'),s('2:00','I1','fessiers'),s('2:00','I1','dos')])]);
   X('strength','mobilite','all','Respiration et relâchement 15\'','Retour au calme, sommeil.',[k('Relâchement',3,[s('2:00','I1','respiration abdominale'),s('2:00','I1','étirement global'),s('1:00','I1','relâchement')])]);
   X('strength','mobilite','deb','Gainage débutant','Gainage court, récupération longue.',[k('Gainage',3,[s('0:30','I2','ventral'),s('0:30','I2','latéral gauche'),s('0:30','I2','latéral droit'),r('1:00')])]);
@@ -2467,7 +2475,7 @@ function builtinLibrary(){
   X('strength','renfo','all','Gym forme posture et dos','Pour le dos du cycliste et du nageur.',[k('Circuit',3,[s('0:45','I2','superman'),s('0:45','I2','oiseau (bird dog)'),s('0:45','I2','tirage élastique'),r('0:45')])]);
   X('strength','renfo','int','Gainage dynamique','Gainage avec mouvements.',[k('Circuit',3,[s('0:45','I3','planche avec toucher d\'épaule'),s('0:45','I3','mountain climbers lents'),s('0:45','I3','planche latérale + rotation'),r('1:00')])]);
   X('strength','renfo','int','Circuit élastique nageur','Épaules solides.',[k('Circuit',3,[s('0:45','I3','rotation externe'),s('0:45','I3','tirage horizontal'),s('0:45','I3','Y-T-W'),s('0:45','I3','pull-over élastique'),r('1:00')])]);
-  X('strength','renfo','av','Gym forme excentrique traileur','Préparer les descentes.',[k('Circuit',3,[s('0:45','I3','squat descente 4"'),s('0:45','I3','fente arrière lente'),s('0:45','I3','step down'),s('0:45','I3','nordic curl assisté'),r('1:30')])]);
+  X('strength','renfo','av','Gym forme excentrique','Préparer les descentes.',[k('Circuit',3,[s('0:45','I3','squat descente 4"'),s('0:45','I3','fente arrière lente'),s('0:45','I3','step down'),s('0:45','I3','nordic curl assisté'),r('1:30')])]);
   X('strength','renfo','deb','Core stabilité','Tronc stable pour courir et pédaler.',[k('Circuit',3,[s('0:40','I3','pont fessier'),s('0:40','I3','dead bug'),s('0:40','I3','planche'),s('0:40','I3','pallof élastique'),r('1:00')])]);
   X('strength','renfo','perf','Gym forme jambes complet','Force générale.',[k('Circuit',4,[s('0:45','I3','squat bulgare'),s('0:45','I3','soulevé de terre jambe tendue'),s('0:45','I3','mollets unipodal'),s('0:45','I3','chaise'),r('1:00')])]);
   X('strength','renfo','int','Circuit training intense','45" d\'effort, 15" de transition.',[k('Circuit',4,[s('0:45','I4','squat sauté'),s('0:45','I4','pompes'),s('0:45','I4','fentes alternées'),s('0:45','I4','rowing haltères'),s('0:45','I4','gainage'),r('1:30')])]);
@@ -2658,20 +2666,7 @@ function defaultLibrary(){
   const T = (id, sport, title, desc, blocks) => ({id, sport, title, desc, blocks});
   const s = step, b = block;
   const sessions = builtinLibrary();
-  const plans = [
-    {id:'p-reprise', title:'Reprise — semaine type débutant', desc:'3 séances faciles pour reprendre (natation, CAP, vélo).',
-      weeks:[[[1,'t-swim-ef'],[3,'t-run-ef'],[5,'t-bike-ef']]]},
-    {id:'p-sprint', title:'Préparation triathlon sprint — 4 semaines', desc:'6 séances par semaine, 3 semaines de charge et 1 semaine allégée.',
-      weeks:[
-        [[1,'t-run-vma'],[2,'t-swim-ef'],[3,'t-str-gain'],[4,'t-swim-seuil'],[5,'t-bike-ss'],[6,'t-run-long']],
-        [[1,'t-run-seuil'],[2,'t-swim-ef'],[3,'t-str-halt'],[4,'t-swim-seuil'],[5,'t-bike-pma'],[6,'t-run-long']],
-        [[1,'t-run-vma'],[2,'t-swim-ef'],[3,'t-str-gain'],[4,'t-swim-seuil'],[5,'t-bike-ss'],[6,'t-run-long']],
-        [[1,'t-run-ef'],[2,'t-swim-ef'],[5,'t-bike-ef'],[6,'t-run-ef']]]},
-    {id:'p-velo', title:'Bloc foncier vélo — 2 semaines', desc:'Priorité au volume vélo, CAP et natation en entretien.',
-      weeks:[
-        [[1,'t-swim-ef'],[2,'t-bike-ef'],[3,'t-run-ef'],[5,'t-bike-ss'],[6,'t-bike-ef']],
-        [[1,'t-swim-ef'],[2,'t-bike-ss'],[3,'t-run-ef'],[5,'t-bike-pma'],[6,'t-bike-ef']]]}
-  ];
+  const plans = [];
   addLibraryInts(sessions);
   return {sessions, plans};
 }
@@ -2951,7 +2946,7 @@ function nsfApplyTitle(ns, N){
 }
 // v116 : allure (ou watts) correspondant à l'intensité saisie, d'après le profil de l'athlète
 function nsfPace(P){
-  const sp = ui.newSport || 'run'; if (sp === 'strength' || !P) return '';
+  const sp = ui.newSport || 'strength'; if (sp === 'strength' || !P) return '';
   const i = stepInfo({int:P.int || 'I4', crit:P.crit === 'pct' ? 'pct' : 'int', cval:P.crit === 'pct' ? String(P.pct || P.pctSet || '').replace(',', '.') : ''}, {sport:sp, athleteId:curAid()});
   return i.pace && i.pace !== '—' ? '≈ ' + i.pace : (refOf(getUser(curAid()), sp) ? '' : (sp === 'bike' ? 'FTP' : sp === 'run' ? 'VMA' : 'temps au 400 m') + ' à renseigner dans le profil');
 }
@@ -3189,7 +3184,7 @@ function tplToNsf(t){
 }
 // séance fractionnée construite à partir de l'écran « structure » (effort, récup, répétitions, séries)
 function nsfBuild(){
-  const N = ui.nsf, sport = ui.newSport || 'run', F = sfDefault(sport, ui.newSfType), t = v => { const x = tSec(v); return x ? hms3(x) : null; }, n = v => Math.max(1, Math.min(60, parseInt(v) || 1));
+  const N = ui.nsf, sport = ui.newSport || 'strength', F = sfDefault(sport, ui.newSfType), t = v => { const x = tSec(v); return x ? hms3(x) : null; }, n = v => Math.max(1, Math.min(60, parseInt(v) || 1));
   F.mode = N.em === 'dist' ? 'dist' : 'dur';
   if (F.mode === 'dist') F.dist = String(parseInt(N.dist) || F.dist || 400); else F.dur = t(N.dur) || F.dur;
   F.recMode = N.rm === 'dist' ? 'dist' : 'dur';
@@ -3676,7 +3671,7 @@ function rangeTable(aid, start, end, mode){
   return {t, off: days - activeDays.size, list};
 }
 function weekTable(aid, ws, mode){ return rangeTable(aid, ws, addDays(ws,6), mode); }
-const usedKeys = (...ts) => SPORT_KEYS.filter((sp, i) => i < 4 || ts.some(t => ZONES.some(z => t[z][sp])));
+const usedKeys = (...ts) => SPORT_KEYS.filter((sp, i) => sp === 'strength' || ts.some(t => ZONES.some(z => t[z][sp])));
 const tTotal = t => ZONES.reduce((a,z)=>a+SPORT_KEYS.reduce((b,sp)=>b+t[z][sp],0),0);
 const MONTH_NAMES = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 function monthBounds(m){ const [y,mo] = m.split('-').map(Number); return [ymd(new Date(y,mo-1,1)), ymd(new Date(y,mo,0))]; }
@@ -4195,7 +4190,7 @@ document.addEventListener('keydown', e => { if (!MTX) return; if (e.key === 'Esc
 // Classements (totaux par identifiant, calculés par la base : club_classement), défis du club (club_defis),
 // classement annuel (points 10-8-6-5-4-3-2-1), agenda de séances du club (club_seances) avec le même éditeur
 // que l'agenda perso : les séances du club ont un athlète « club:<id> » et sont enregistrées dans club_seances.
-const CL_SPORTS = [['swim','🏊 Natation'],['bike','🚴 Vélo'],['run','🏃 CAP'],['strength','💪 Renfo']];
+const CL_SPORTS = [['strength','💪 Gym forme']];
 const CL_PTS = [10, 8, 6, 5, 4, 3, 2, 1];
 const isClubAid = id => typeof id === 'string' && id.startsWith('club:');
 const clubAidOf = c => 'club:' + c;
@@ -4608,6 +4603,8 @@ function render(){
   if (needsCGU()){ $app.innerHTML = cguView(); return; }
   if (needsSportProfile()){ $app.innerHTML = sportProfileView(); return; }
   armIdle();
+  if (k3Acc() === 'parent'){ $app.innerHTML = actAsBar() + k3ParentView(); return; }
+  if (k3Acc() === 'beneficiaire'){ if (!k3Tab(ui.tab)) ui.tab = 'agenda'; if (ui.tab === 'param') ui.psub = 'compte'; }
   let body = '';
   if (me.role === 'developpeur' && ui.view === 'home') body = coachHome();
   else if (me.role === 'developpeur' && ui.view === 'accounts') body = accountsView();
@@ -4673,7 +4670,7 @@ function loginView(){
     <div class="buildv" title="Date de mise en ligne de cette version">Version ${APP_VERSION} du ${APP_BUILD}</div>
   </form>
   <section class="lpres"><h2>Kit 3S, l'entraînement suivi simplement</h2>
-    <ul><li>🏊 🚴 🏃 💪 Séances de natation, vélo, course à pied et renforcement, en mode simple ou détaillé.</li>
+    <ul><li>💪 Séances de sport santé, gym et lutte contre la sédentarité, en mode simple ou détaillé.</li>
       <li>📚 Bibliothèque de séances, d'exercices et de plans.</li>
       <li>🎯 Un outil pour vous aider à planifier votre entraînement : <b>devenez votre propre coach</b>.</li></ul>
     <p class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
@@ -4714,7 +4711,7 @@ const PRICE = '15 €';  // tarifs (non affichés dans l'interface)
 const FEATURES = {
   agenda:'Agenda et séances', simple:'Création de séances simples', bilan:'Bilans séance, semaine et mois', stats:'Statistiques et évolution', fileImport:'Import GPX / TCX', profil:'Profil et zones',
   coachShare:'Partage avec un coach (abonné Coach)',
-  detail:'Séances détaillées (blocs, intensités, graphique)', library:'Bibliothèque de séances types (Premium : 1 séance par type, tirée au hasard)', plans:'Plans types : triathlon, CAP, trail, vélo, natation… (Premium : 1 plan par discipline, tiré au hasard)', plansTri:'Plans triathlon XS, S, M, L, XXL',
+  detail:'Séances détaillées (blocs, intensités, graphique)', library:'Bibliothèque de séances types (Premium : 1 séance par type, tirée au hasard)', plans:'Plans types de renforcement',
   customLib:'Enregistrer ses propres séances types', exercises:'Tous les exercices animés', watch:'Export des séances vers montre GPS (.fit)',
   customPlans:'Générer, personnaliser et enregistrer ses plans',
   duplicate:'Dupliquer et copier des séances',
@@ -4730,6 +4727,7 @@ const TIER_FEATURES = {
   coach: Object.keys(FEATURES)
 };
 const FREE_FEATURES = TIER_FEATURES.gratuit;
+['fileImport','watch','createImport','plansTri'].forEach(k => delete FEATURES[k]);
 // Basic : 3 séances types par discipline et 3 exercices par discipline
 const FREE_EX = new Set(['ex-squat','ex-gainage','ex-pompes', 'ex-planche','ex-rattrape','ex-resp3', 'ex-genoux','ex-talons','ex-bondissantes', 'ex-velocite','ex-danseuse','ex-aero']);
 const FREE_TPL = new Set(['x-run-6','r-seuil-deb','r-3030', 'b-ef-1h','b-cadence','b-seuil-deb', 's-tech-deb','s-ef-2000','s-vit-deb', 'g-pdc','x-strength-111','x-strength-119']);
@@ -4753,7 +4751,7 @@ function subStatus(u){
   if (u.role === 'developpeur') return 'admin';
   const ok = !u.licenseUntil || u.licenseUntil >= todayYmd(), cv = clubOk(clubOf(u));
   if ((u.license === 'coach' && ok) || (cv && u.clubRole === 'coach')) return 'coach';
-  if (['standard','complete'].includes(u.license) && ok) return 'standard';
+  if (['standard','complete','ecole','classe'].includes(u.license) && ok) return 'standard';
   return 'gratuit';
 }
 // Suivre l'entraînement d'un autre utilisateur : réservé à l'abonnement Coach (et au compte développeur)
@@ -4805,7 +4803,7 @@ function aboView(aid){
   </div>${tarifsHTML()}`;
 }
 const TARIFS = [
-  ['basique', 'Basic', 'Gratuit', 'Agenda, séances simples et détaillées, bilans, statistiques, partage avec un coach. Routines, défis santé et sport du jour.'],
+  ['basique', 'Basic', 'Gratuit', 'Agenda : séances simples et détaillées, routines, défis santé et sport du jour.'],
   ['standard', 'Premium', '80 € / an', 'Tout Basic, plus la bibliothèque : 1 séance par type et 1 plan par discipline (tirés au hasard), tous les exercices, la duplication et les plans persos.'],
   ['coach', 'Coach', '180 € / an', 'Tout Premium, plus toute la bibliothèque (toutes les séances types et tous les plans), le suivi et la programmation des séances d\'autres sportifs.'],
   ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant : gestion de l\'agenda club (séances proposées à tous les membres, qu\'ils ajoutent à leur agenda en un clic), paramétrage des défis, classements du club (semaine, défis, année), événements sur l\'agenda de tous les membres, messages du club. Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Premium de leur côté.']];
@@ -4830,7 +4828,7 @@ function licSelectHTML(u){
   if (u.role === 'developpeur') return statusBadge(u);
   const st = subStatus(u);
   return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-    <select data-lic="${u.id}" style="width:auto!important" title="Offre personnelle">${[['basique','Basic'],['standard','Premium'],['coach','Coach']].map(([v, l]) => `<option value="${v}" ${(u.license === 'complete' ? 'standard' : u.license || 'basique') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <select data-lic="${u.id}" style="width:auto!important" title="Offre personnelle">${[['basique','Basic'],['standard','Premium'],['coach','Coach'],['ecole','École'],['classe','Classe'],['parent','Parent']].map(([v, l]) => `<option value="${v}" ${(u.license === 'complete' ? 'standard' : u.license || 'basique') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
     ${u.license && u.license !== 'basique' ? `<label class="ztxt" title="Fin de validité de l'offre personnelle (vide = sans limite)">jusqu'au <input type="date" data-licu="${u.id}" value="${u.licenseUntil || ''}" style="width:auto!important"></label><button class="ib" title="Prolonger d'un an" data-a="lic1y" data-id="${u.id}">+1 an</button>` : ''}
     ${(state.clubs || []).length ? `<select data-uclub="${u.id}" style="width:auto!important" title="Club"><option value="">— sans club —</option>${state.clubs.map(c => `<option value="${c.id}" ${u.clubId === c.id ? 'selected' : ''}>${esc(c.nom)}</option>`).join('')}</select>
       ${u.clubId ? `<select data-urole="${u.id}" style="width:auto!important" title="Rôle dans le club">${Object.entries(CLUB_ROLE).map(([k, l]) => `<option value="${k}" ${u.clubRole === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -5350,8 +5348,9 @@ function installHTML(){
 }
 /* ===================== Astuce / info à l'honneur ===================== */
 // Une info publiée par l'administrateur s'affiche en priorité ; sinon une astuce du jour, différente chaque jour.
-const TIPS_BUILTIN = [{"id": "t01", "disc": "general", "title": "La règle des 80/20", "body": "Environ 80 % de votre volume devrait se faire en endurance fondamentale (Z1) : c'est elle qui construit le moteur."}, {"id": "t02", "disc": "general", "title": "Progresser sans se blesser", "body": "N'augmentez pas votre volume de plus de 10 % d'une semaine à l'autre, et prévoyez une semaine allégée toutes les 3 ou 4 semaines."}, {"id": "t03", "disc": "recup", "title": "Le sommeil", "body": "Le sommeil est votre meilleur outil de récupération : visez 7 à 9 heures, surtout après les séances intenses."}, {"id": "t04", "disc": "nutrition", "title": "Glucides à l'effort", "body": "Au-delà d'1 h 15 d'effort, apportez 60 à 90 g de glucides par heure, en commençant dès les 20 premières minutes."}, {"id": "t05", "disc": "nutrition", "title": "Entraîner son ventre", "body": "Testez à l'entraînement les gels et boissons que vous utiliserez en course, jamais le jour J."}, {"id": "t06", "disc": "nutrition", "title": "Hydratation", "body": "Buvez par petites gorgées toutes les 10 à 15 minutes ; par forte chaleur, ajoutez du sodium à votre boisson."}, {"id": "t07", "disc": "recup", "title": "Fenêtre de récupération", "body": "Dans les 30 minutes après une séance longue ou intense : glucides + protéines (par exemple un yaourt et une banane)."}, {"id": "t08", "disc": "run", "title": "Cadence de course", "body": "Une cadence de 170 à 180 pas par minute limite le choc à chaque foulée et protège vos articulations."}, {"id": "t09", "disc": "run", "title": "Placer le fractionné", "body": "Le fractionné se fait sur des jambes fraîches : placez-le après un jour facile, jamais le lendemain d'une sortie longue."}, {"id": "t10", "disc": "bike", "title": "Vélocité", "body": "Travaillez la vélocité : 90 tr/min sur le plat économise vos jambes pour la course à pied qui suit."}, {"id": "t11", "disc": "bike", "title": "Pression des pneus", "body": "Vérifiez la pression des pneus avant chaque sortie : un pneu sous-gonflé fatigue et crève plus facilement."}, {"id": "t12", "disc": "swim", "title": "Expirer sous l'eau", "body": "En crawl, expirez complètement sous l'eau : vous n'aurez plus qu'à inspirer en tournant la tête."}, {"id": "t13", "disc": "swim", "title": "S'orienter en eau libre", "body": "En eau libre, levez les yeux toutes les 6 à 8 coulées pour garder le cap sans casser votre nage."}, {"id": "t14", "disc": "tri", "title": "Les transitions", "body": "Répétez vos transitions : 5 minutes gagnées dans le parc à vélo sans aucun effort supplémentaire."}, {"id": "t15", "disc": "tri", "title": "Les enchaînements", "body": "Les enchaînements vélo + course habituent vos jambes aux sensations de « jambes en bois » du début de course."}, {"id": "t16", "disc": "strength", "title": "Gym forme anti-blessure", "body": "Deux séances courtes de renforcement par semaine (gainage, fessiers, mollets) réduisent nettement le risque de blessure."}, {"id": "t17", "disc": "strength", "title": "Gainage", "body": "Un tronc gainé transmet mieux la force : 10 minutes de gainage après le footing suffisent."}, {"id": "t18", "disc": "recup", "title": "Écouter la douleur", "body": "Une douleur qui modifie votre foulée ou persiste plus de 3 jours : on lève le pied et on consulte."}, {"id": "t19", "disc": "run", "title": "Changer de chaussures", "body": "Changez de chaussures de course tous les 600 à 800 km : l'amorti s'use avant que ça ne se voie."}, {"id": "t20", "disc": "general", "title": "Découper l'effort", "body": "Découpez une course longue en étapes (ravitaillements, kilomètres) : c'est plus facile de gérer 5 fois 8 km que 40 km."}, {"id": "t21", "disc": "run", "title": "Une sortie facile", "body": "Une sortie facile doit vraiment l'être : vous devez pouvoir parler en phrases complètes."}, {"id": "t22", "disc": "run", "title": "Le négatif split", "body": "En course, partez légèrement en dessous de votre allure cible : finir plus vite qu'on est parti est presque toujours plus rapide."}, {"id": "t23", "disc": "general", "title": "L'échauffement", "body": "15 minutes d'échauffement progressif avant une séance intense : la qualité des répétitions s'en ressent."}, {"id": "t24", "disc": "general", "title": "L'affûtage", "body": "La dernière semaine avant l'objectif, réduisez le volume de 40 à 60 % mais gardez un peu d'intensité."}, {"id": "t25", "disc": "general", "title": "Remplir son bilan", "body": "Remplissez votre bilan et votre RPE après chaque séance : votre coach ajuste le plan grâce à ces infos."}, {"id": "t26", "disc": "general", "title": "Importer son GPX", "body": "Importez votre fichier GPX dans le bilan : les temps par zone et votre FC se remplissent tout seuls."}, {"id": "t27", "disc": "run", "title": "Courir par forte chaleur", "body": "Par forte chaleur, ralentissez l'allure de 10 à 20 secondes au km et privilégiez les heures fraîches."}, {"id": "t28", "disc": "general", "title": "Courir par temps froid", "body": "Par temps froid, couvrez extrémités et tête, et allongez l'échauffement."}, {"id": "t29", "disc": "recup", "title": "Le jour off", "body": "Un jour off n'est pas un jour perdu : c'est pendant le repos que le corps s'adapte et progresse."}, {"id": "t30", "disc": "general", "title": "Un objectif par saison", "body": "Fixez-vous un objectif principal par saison : tout le plan s'organise autour de lui."}, {"id": "t31", "disc": "tri", "title": "Parc à vélo", "body": "Préparez votre emplacement de transition dans l'ordre d'utilisation : casque sur le guidon, chaussures ouvertes, dossard sur ceinture."}, {"id": "t32", "disc": "tri", "title": "Le départ natation", "body": "Placez-vous sur le côté ou à l'arrière du départ si vous débutez : moins de coups, plus de sérénité."}, {"id": "t33", "disc": "tri", "title": "Gérer le vélo", "body": "Sur un triathlon, le vélo se gère : restez en dessous de votre seuil pour garder des jambes pour la course à pied."}, {"id": "t34", "disc": "tri", "title": "La combinaison", "body": "Enfilez la combinaison néoprène en remontant bien le tissu aux épaules : vous gagnerez en amplitude de bras."}, {"id": "t35", "disc": "swim", "title": "Le pull-buoy", "body": "Le pull-buoy isole les bras et aide à sentir la bonne position du corps : utilisez-le pour travailler l'appui."}, {"id": "t36", "disc": "swim", "title": "Nager régulier", "body": "Comptez vos coups de bras par longueur : moins de coups à vitesse égale, c'est une meilleure glisse."}, {"id": "t37", "disc": "bike", "title": "Manger sur le vélo", "body": "Mangez solide en début de sortie longue, liquide et gels en fin : c'est plus facile à digérer."}, {"id": "t38", "disc": "bike", "title": "Position aéro", "body": "Une position aérodynamique tenable fait gagner plus de temps que quelques watts en plus : testez-la à l'entraînement."}, {"id": "t39", "disc": "strength", "title": "Mollets et tendons", "body": "Les montées sur pointes en excentrique protègent les tendons d'Achille des coureurs."}, {"id": "t40", "disc": "nutrition", "title": "Le petit-déjeuner de course", "body": "Prenez votre dernier repas 3 heures avant le départ, déjà testé à l'entraînement, pauvre en fibres et en graisses."}];
-const TIP_DISC = {tri:'Triathlon', swim:'Natation', bike:'Vélo', run:'Course à pied', strength:'Renforcement', nutrition:'Nutrition', recup:'Récupération', general:'Général'};
+const TIPS_ALL = [{"id": "t01", "disc": "general", "title": "La règle des 80/20", "body": "Environ 80 % de votre volume devrait se faire en endurance fondamentale (Z1) : c'est elle qui construit le moteur."}, {"id": "t02", "disc": "general", "title": "Progresser sans se blesser", "body": "N'augmentez pas votre volume de plus de 10 % d'une semaine à l'autre, et prévoyez une semaine allégée toutes les 3 ou 4 semaines."}, {"id": "t03", "disc": "recup", "title": "Le sommeil", "body": "Le sommeil est votre meilleur outil de récupération : visez 7 à 9 heures, surtout après les séances intenses."}, {"id": "t04", "disc": "nutrition", "title": "Glucides à l'effort", "body": "Au-delà d'1 h 15 d'effort, apportez 60 à 90 g de glucides par heure, en commençant dès les 20 premières minutes."}, {"id": "t05", "disc": "nutrition", "title": "Entraîner son ventre", "body": "Testez à l'entraînement les gels et boissons que vous utiliserez en course, jamais le jour J."}, {"id": "t06", "disc": "nutrition", "title": "Hydratation", "body": "Buvez par petites gorgées toutes les 10 à 15 minutes ; par forte chaleur, ajoutez du sodium à votre boisson."}, {"id": "t07", "disc": "recup", "title": "Fenêtre de récupération", "body": "Dans les 30 minutes après une séance longue ou intense : glucides + protéines (par exemple un yaourt et une banane)."}, {"id": "t08", "disc": "run", "title": "Cadence de course", "body": "Une cadence de 170 à 180 pas par minute limite le choc à chaque foulée et protège vos articulations."}, {"id": "t09", "disc": "run", "title": "Placer le fractionné", "body": "Le fractionné se fait sur des jambes fraîches : placez-le après un jour facile, jamais le lendemain d'une sortie longue."}, {"id": "t10", "disc": "bike", "title": "Vélocité", "body": "Travaillez la vélocité : 90 tr/min sur le plat économise vos jambes pour la course à pied qui suit."}, {"id": "t11", "disc": "bike", "title": "Pression des pneus", "body": "Vérifiez la pression des pneus avant chaque sortie : un pneu sous-gonflé fatigue et crève plus facilement."}, {"id": "t12", "disc": "swim", "title": "Expirer sous l'eau", "body": "En crawl, expirez complètement sous l'eau : vous n'aurez plus qu'à inspirer en tournant la tête."}, {"id": "t13", "disc": "swim", "title": "S'orienter en eau libre", "body": "En eau libre, levez les yeux toutes les 6 à 8 coulées pour garder le cap sans casser votre nage."}, {"id": "t14", "disc": "tri", "title": "Les transitions", "body": "Répétez vos transitions : 5 minutes gagnées dans le parc à vélo sans aucun effort supplémentaire."}, {"id": "t15", "disc": "tri", "title": "Les enchaînements", "body": "Les enchaînements vélo + course habituent vos jambes aux sensations de « jambes en bois » du début de course."}, {"id": "t16", "disc": "strength", "title": "Gym forme anti-blessure", "body": "Deux séances courtes de renforcement par semaine (gainage, fessiers, mollets) réduisent nettement le risque de blessure."}, {"id": "t17", "disc": "strength", "title": "Gainage", "body": "Un tronc gainé transmet mieux la force : 10 minutes de gainage après le footing suffisent."}, {"id": "t18", "disc": "recup", "title": "Écouter la douleur", "body": "Une douleur qui modifie votre foulée ou persiste plus de 3 jours : on lève le pied et on consulte."}, {"id": "t19", "disc": "run", "title": "Changer de chaussures", "body": "Changez de chaussures de course tous les 600 à 800 km : l'amorti s'use avant que ça ne se voie."}, {"id": "t20", "disc": "general", "title": "Découper l'effort", "body": "Découpez une course longue en étapes (ravitaillements, kilomètres) : c'est plus facile de gérer 5 fois 8 km que 40 km."}, {"id": "t21", "disc": "run", "title": "Une sortie facile", "body": "Une sortie facile doit vraiment l'être : vous devez pouvoir parler en phrases complètes."}, {"id": "t22", "disc": "run", "title": "Le négatif split", "body": "En course, partez légèrement en dessous de votre allure cible : finir plus vite qu'on est parti est presque toujours plus rapide."}, {"id": "t23", "disc": "general", "title": "L'échauffement", "body": "15 minutes d'échauffement progressif avant une séance intense : la qualité des répétitions s'en ressent."}, {"id": "t24", "disc": "general", "title": "L'affûtage", "body": "La dernière semaine avant l'objectif, réduisez le volume de 40 à 60 % mais gardez un peu d'intensité."}, {"id": "t25", "disc": "general", "title": "Remplir son bilan", "body": "Remplissez votre bilan et votre RPE après chaque séance : votre coach ajuste le plan grâce à ces infos."}, {"id": "t26", "disc": "general", "title": "Importer son GPX", "body": "Importez votre fichier GPX dans le bilan : les temps par zone et votre FC se remplissent tout seuls."}, {"id": "t27", "disc": "run", "title": "Courir par forte chaleur", "body": "Par forte chaleur, ralentissez l'allure de 10 à 20 secondes au km et privilégiez les heures fraîches."}, {"id": "t28", "disc": "general", "title": "Courir par temps froid", "body": "Par temps froid, couvrez extrémités et tête, et allongez l'échauffement."}, {"id": "t29", "disc": "recup", "title": "Le jour off", "body": "Un jour off n'est pas un jour perdu : c'est pendant le repos que le corps s'adapte et progresse."}, {"id": "t30", "disc": "general", "title": "Un objectif par saison", "body": "Fixez-vous un objectif principal par saison : tout le plan s'organise autour de lui."}, {"id": "t31", "disc": "tri", "title": "Parc à vélo", "body": "Préparez votre emplacement de transition dans l'ordre d'utilisation : casque sur le guidon, chaussures ouvertes, dossard sur ceinture."}, {"id": "t32", "disc": "tri", "title": "Le départ natation", "body": "Placez-vous sur le côté ou à l'arrière du départ si vous débutez : moins de coups, plus de sérénité."}, {"id": "t33", "disc": "tri", "title": "Gérer le vélo", "body": "Sur un triathlon, le vélo se gère : restez en dessous de votre seuil pour garder des jambes pour la course à pied."}, {"id": "t34", "disc": "tri", "title": "La combinaison", "body": "Enfilez la combinaison néoprène en remontant bien le tissu aux épaules : vous gagnerez en amplitude de bras."}, {"id": "t35", "disc": "swim", "title": "Le pull-buoy", "body": "Le pull-buoy isole les bras et aide à sentir la bonne position du corps : utilisez-le pour travailler l'appui."}, {"id": "t36", "disc": "swim", "title": "Nager régulier", "body": "Comptez vos coups de bras par longueur : moins de coups à vitesse égale, c'est une meilleure glisse."}, {"id": "t37", "disc": "bike", "title": "Manger sur le vélo", "body": "Mangez solide en début de sortie longue, liquide et gels en fin : c'est plus facile à digérer."}, {"id": "t38", "disc": "bike", "title": "Position aéro", "body": "Une position aérodynamique tenable fait gagner plus de temps que quelques watts en plus : testez-la à l'entraînement."}, {"id": "t39", "disc": "strength", "title": "Mollets et tendons", "body": "Les montées sur pointes en excentrique protègent les tendons d'Achille des coureurs."}, {"id": "t40", "disc": "nutrition", "title": "Le petit-déjeuner de course", "body": "Prenez votre dernier repas 3 heures avant le départ, déjà testé à l'entraînement, pauvre en fibres et en graisses."}];
+const TIPS_BUILTIN = TIPS_ALL.filter(t => !['tri','swim','bike','run'].includes(t.disc) && k3Keep([t.title, t.body]));
+const TIP_DISC = {strength:'Renforcement', nutrition:'Nutrition', recup:'Récupération', general:'Général'};
 const TIP_COLOR = {tri:'#6d4bb3', swim:'#1d7fb8', bike:'#2f8f46', run:'#d9642b', strength:'#8a5a2b', nutrition:'#c08a00', recup:'#2a9d8f', general:'#5b6573'};
 // La base d'astuces : celle du serveur si elle existe, sinon la liste intégrée
 const tipsList = () => (state && Array.isArray(state.tips) && state.tips.length) ? state.tips : TIPS_BUILTIN;
@@ -5380,12 +5379,36 @@ function sideTipHTML(){
     <div class="stf">${i.kind === 'tip' ? '<button class="stbtn" data-a="tipnext" title="Afficher une autre astuce">↻ Une autre</button>' : ''}<button class="stbtn" data-a="tipsgo">Toutes les astuces ›</button></div>
   </div>`;
 }
+/* ===================== Kit 3S : accès selon la licence ===================== */
+// ecole, classe : toutes les rubriques · coach (maison sport santé) : sans les interdisciplinaires
+// basique (bénéficiaire) : l'agenda · parent : la saisie de ses pas
+const k3Acc = () => {
+  if (!me || me.role === 'developpeur' || isClubAccount(me)) return '';
+  if (['ecole','classe','parent'].includes(me.license)) return me.license;
+  const st = subStatus(me); return st === 'coach' ? 'mss' : st === 'gratuit' ? 'beneficiaire' : '';
+};
+const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => x[0] !== 'inter') : R3; };
+const k3Tab = k => k3Acc() !== 'beneficiaire' || k === 'agenda' || k === 'param';
+function k3ParentView(){
+  const P = (me.params = me.params || {}).pas || {}, L = Object.keys(P).sort().reverse().slice(0, 14);
+  return `<div class="login"><div class="card"><h1>Saisie des pas</h1><p><b>${esc(me.name || '')}</b></p>
+    <div class="field"><label>Jour</label><input type="date" id="k3pas-d" value="${todayStr()}" max="${todayStr()}"></div>
+    <div class="field"><label>Nombre de pas</label><input type="number" id="k3pas-n" min="0" max="100000" inputmode="numeric"></div>
+    <div class="row" style="gap:8px"><button class="btn primary" data-a="k3pas">Enregistrer</button><button class="btn" data-a="logout">Déconnexion</button></div>
+    ${L.length ? `<table class="rep" style="width:100%;margin-top:12px"><tbody>${L.map(d => `<tr><td>${longDate(d)}</td><td style="text-align:right"><b>${P[d]}</b> pas</td></tr>`).join('')}</tbody></table>` : ''}</div></div>`;
+}
+document.addEventListener('click', e => {
+  if (!(e.target.closest && e.target.closest('[data-a="k3pas"]')) || k3Acc() !== 'parent') return;
+  const d = document.getElementById('k3pas-d').value, n = Math.round(+document.getElementById('k3pas-n').value);
+  if (!d || d > todayStr() || !(n > 0 && n <= 100000)) return toast('Indiquez un jour et un nombre de pas entre 1 et 100 000');
+  me.params.pas = Object.assign({}, me.params.pas, {[d]: n}); save(); render(); toast('Pas enregistrés');
+});
 function sideNav(){
   const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
   const coach = me.role === 'developpeur', inAth = !coach || ui.view === 'athlete';
   const pend = typeof pendingCount === 'function' ? pendingCount() : 0;
-  let h = `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${coach ? 'Développeur' : isClubAccount(me) ? 'Compte club' : 'Offre ' + (STATUS_LABEL[subStatus(me)] || 'Basic')}</small></div></div>`;
+  let h = `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${coach ? 'Développeur' : isClubAccount(me) ? 'Compte club' : 'Offre ' + ({ecole:'École', classe:'Classe', parent:'Parent'}[me.license] || STATUS_LABEL[subStatus(me)] || 'Basic')}</small></div></div>`;
   if (coach){
     h += '<div class="ssec">Administration</div>' + item('home', '', '👥', 'Utilisateurs', ui.view === 'home') + item('accounts', '', '🗂️', 'Comptes', ui.view === 'accounts', pend ? `<span class="badge">${pend}</span>` : '');
     if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
@@ -5393,9 +5416,9 @@ function sideNav(){
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
   if (inAth) h += (ca ? [['club','🏟️','Mon club'],['param','⚙️','Mon compte']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque'],...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']])
-    .map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
-  if (inAth) h += '<div class="ssec">Santé &amp; sédentarité</div>' + R3.map(([k, ic, l]) => item('r3open', k, ic, l, false)).join('');
-  if (inAth) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
+    .filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
+  if (inAth && r3List().length) h += '<div class="ssec">Santé &amp; sédentarité</div>' + r3List().map(([k, ic, l]) => item('r3open', k, ic, l, false)).join('');
+  if (inAth && !k3Acc().startsWith('benef')) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
 }
 /* ----- Page Astuces : recherche par discipline ----- */
@@ -5480,12 +5503,12 @@ function athleteView(){
   } else if (ui.tab === 'param' && clubAcc){
     body = subNav('psub', [['compte','Mon compte'],['abo','Offres et tarifs']]) + (ui.psub === 'abo' ? aboView(aid) : `<div class="cols2 dense">${notifHTML() + pwFormHTML() + myDataHTML()}</div>`);
   } else if (ui.tab === 'param'){
-    body = subNav('psub', [['profil','Profil & zones'],['montres','Montres & fichiers'],['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel'],['apropos','ℹ️ À propos']]) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'apropos' ? aproposView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'montres' ? watchView(aid) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
+    body = subNav('psub', [['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel'],['apropos','ℹ️ À propos']].filter(x => k3Acc() !== 'beneficiaire' || x[0] === 'compte')) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'apropos' ? aproposView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'montres' ? watchView(aid) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).map(([k, ic, l]) =>
-      `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${clubAcc ? '' : '<button data-a="r3open"><span class="bi">🧭</span><span class="bl">Santé</span></button>'}</nav>`;
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['home','🏠','Accueil'],['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
+      `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${clubAcc || !r3List().length ? '' : '<button data-a="r3open"><span class="bi">🧭</span><span class="bl">Santé</span></button>'}</nav>`;
 }
 
 function monthNav(){
@@ -5829,7 +5852,7 @@ function readPlanHTML(s){
   </div>`;
 }
 /* ---------- Bilan : séance à allure spécifique (VMA, AS10, AS21, AS42) ---------- */
-const AS_TYPES = [['VMA','VMA',100], ['AS10','AS10 (10 km)',90], ['AS21','AS21 (semi)',85], ['AS42','AS42 (marathon)',75]];
+const AS_TYPES = [];
 const AS_COLOR = {VMA:'#c0392b', AS10:'#d9822b', AS21:'#b7950b', AS42:'#2f9461'};
 // allure cible indicative d'après la VMA du profil (% VMA usuels)
 function asTarget(u, t){
@@ -6409,10 +6432,10 @@ function privacyHTML(){
   <div class="privacy">
     <p><b>Responsable du traitement</b> : ${esc(org)} · contact : <a href="mailto:${esc(mail)}">${esc(mail)}</a>.</p>
     <p><b>Finalité</b> : suivi de l'entraînement sportif (agenda, séances, bilans, statistiques) et échanges avec le coach choisi par l'utilisateur.</p>
-    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (VMA, FTP, FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous indiquez une indisponibilité, son motif (blessure, maladie…) est une donnée de santé : ne le précisez que si vous le souhaitez. Les images ajoutées aux séances sont enregistrées avec la séance.</p>
+    <p><b>Données traitées</b> : nom, e-mail ou identifiant, séances, bilans (durées, allures, puissance, <b>fréquence cardiaque</b>, ressenti, nutrition), profil sportif (FC de repos et max, volumes d'entraînement), commentaires et messages, abonnement, date de dernière connexion. Si vous importez un fichier de montre (GPX, TCX) : la trace GPS simplifiée de la séance (positions et heures), utilisée seulement pour l'export GPX et supprimée avec la séance. Des copies de sauvegarde de la base sont conservées 30 jours au plus, pour pouvoir réparer une erreur ; elles ne sont accessibles qu'au responsable technique. Si vous indiquez une indisponibilité, son motif (blessure, maladie…) est une donnée de santé : ne le précisez que si vous le souhaitez. Les images ajoutées aux séances sont enregistrées avec la séance.</p>
     <p><b>Base légale</b> : votre consentement, recueilli à l'inscription. La fréquence cardiaque et le ressenti peuvent être des données de santé : ils ne sont traités qu'avec votre <b>consentement explicite</b>, que vous pouvez retirer en supprimant votre compte.</p>
     <p><b>Qui y a accès</b> : vous ; la personne abonnée Coach avec qui <b>vous</b> choisissez de partager votre entraînement (partage retirable à tout moment) ; le responsable technique de l'application, uniquement pour l'administration (il voit aussi des statistiques d'usage par compte : dernière connexion et nombre de séances, sans leur contenu). Aucune donnée n'est vendue ni utilisée à des fins publicitaires.</p>
-    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par Vercel (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Stripe seulement si vous utilisez le paiement. Le tracé de parcours vélo affiche des cartes OpenStreetMap et, quand vous l'utilisez, envoie les points du tracé (sans votre nom) aux services libres d'itinéraire FOSSGIS (routing.openstreetmap.de), d'altitude Open-Meteo et de recherche de lieu Nominatim (OpenStreetMap). Vercel et jsDelivr reçoivent l'adresse IP des visiteurs pour afficher le site ; ces transferts hors de l'Union européenne sont encadrés par le Data Privacy Framework et les clauses contractuelles types de la Commission européenne.</p>
+    <p><b>Hébergement et sous-traitants</b> : base de données Supabase (serveurs dans l'Union européenne) ; site hébergé par GitHub Pages (États-Unis) ; bibliothèque technique chargée depuis jsDelivr ; Stripe seulement si vous utilisez le paiement.</p>
     <p><b>Durée de conservation</b> : tant que le compte est actif ; un compte inactif depuis ${rule('rgpd_conservation').annees || 3} ans est supprimé avec toutes ses données.</p>
     <p><b>Mesure d'audience</b> : l'application compte, sans cookie ni service extérieur, les jours où chaque compte se connecte. Seuls des totaux sont affichés (au développeur, et aux dirigeants d'un club pour leurs membres). Ces relevés sont effacés après 13 mois.</p>
     <p><b>Cookies</b> : aucun cookie publicitaire ni de mesure d'audience. Le navigateur garde uniquement votre session de connexion, indispensable au service.</p>
@@ -6429,7 +6452,7 @@ const SP_FIELDS = {
   swim: [['t400','Temps au 400 m','h:mm:ss','ex. 0:07:10']]
 };
 // comptes déjà renseignés (VMA, FTP ou allure seuil) : pas de question
-const needsSportProfile = () => { if (realMe || !me || me.role !== 'utilisateur' || isClubAccount(me)) return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
+const needsSportProfile = () => { return false; if (realMe || !me || me.role !== 'utilisateur' || isClubAccount(me)) return false; const P = getParams(me); return !P.profilAt && !(P.run.vma || P.bike.ftp || P.swim.css); };
 function sportProfileView(){
   const P = getParams(me), sec = (sp, lab) => `<div class="spcard" style="--spc:${SPORTS[sp].color}"><h3>${icon(sp, 18)} ${lab}</h3>
     ${SP_FIELDS[sp].map(([k, l, u, ph]) => `<label class="spf"><span>${l}<small>${u}</small></span><input data-sp="${sp}.${k}" value="${esc(P[sp][k] || '')}" placeholder="${ph}" inputmode="${u === 'h:mm:ss' ? 'text' : 'decimal'}"></label>`).join('')}</div>`;
@@ -6472,7 +6495,7 @@ function cguText(){
   const org = CFG.organisation || 'l\'association CC2S (Coach Consultant Santé & Sport pour tous)', mail = CFG.contactRgpd || 'cc2spourtous@gmail.com';
   return `<div class="privacy">
     <p class="ztxt">Version ${CGU_VERSION}. Ces conditions sont à accepter à l'inscription, puis chaque année et à chaque modification importante.</p>
-    <p><b>1. Objet</b> : CC2S Kit 3S est un service de ${esc(org)} qui aide à programmer et à suivre l'entraînement (natation, vélo, course à pied, renforcement), seul, avec un coach ou au sein d'un club.</p>
+    <p><b>1. Objet</b> : CC2S Kit 3S est un service de ${esc(org)} qui aide à programmer et à suivre l'entraînement (sport santé, gym, lutte contre la sédentarité), seul, avec un coach ou au sein d'un club.</p>
     <p><b>2. Compte</b> : le compte est personnel. Vous donnez des informations exactes et gardez votre mot de passe secret. Les jeunes de moins de 15 ans utilisent l'application avec l'accord d'un parent.</p>
     <p><b>3. Santé et responsabilité</b> : l'application est une <b>aide à la programmation</b>. Elle ne remplace ni un avis médical, ni un entraîneur diplômé présent sur place. Consultez un médecin avant de reprendre ou d'intensifier une activité, et arrêtez l'effort en cas de douleur, de malaise ou d'essoufflement anormal. <b>Vous restez responsable de votre pratique</b> et de l'adaptation des séances à votre niveau et à votre état de santé.</p>
     <p><b>4. Contenus générés par IA</b> : les plans d'entraînement, séances types et exercices proposés par l'application ont été générés à l'aide de l'intelligence artificielle, puis relus. Ils peuvent contenir des erreurs ou ne pas convenir à votre situation : vérifiez-les et adaptez-les avant de les suivre.</p>
@@ -6584,6 +6607,7 @@ function predictions(aid){
     return {k, l, r, pace, m, from: m ? null : src, time: pace && r.distance_km ? pace * r.distance_km : 0, speed: pace ? 3600 / pace : 0}; });
 }
 function predictionsHTML(aid){
+  return '';
   const P = predictions(aid), per = rule('prediction_periode').jours || 90;
   return `<div class="pred"><div class="predh">🎯 Prédictions <span>allures calculées à partir des derniers bilans de course (${per} derniers jours)</span></div>
     <table class="predt"><thead><tr><th></th><th>Allure prévisionnelle</th><th>Temps / vitesse</th><th>Source</th></tr></thead><tbody>
@@ -6691,8 +6715,8 @@ function rulesAdminHTML(){
 }
 
 /* ===================== Statistiques ===================== */
-const STACK = ['run','swim','bike','strength', ...K3_STACK];          // ordre d'empilement validé pour la lisibilité (daltonisme)
-const LONG3 = ['run','bike','swim'];
+const STACK = ['strength', ...K3_STACK];          // ordre d'empilement validé pour la lisibilité (daltonisme)
+const LONG3 = [];
 const LINE_C = {run:'#1f6b45', bike:'#a35a14', swim:'#155d8c'};  // teinte plus foncée du sport pour la ligne « plus longue »
 // TSS (Training Stress Score) = heures × IF² × 100, IF par intensité (règle métier « tss_if »)
 function tssFromInts(times){ const IF = rule('tss_if'); return Math.round(INTS.reduce((a, it) => a + (times[it.k] || 0) / 3600 * Math.pow(+IF[it.k] || 0, 2) * 100, 0)); }
@@ -6891,7 +6915,7 @@ function statsView(aid){
     </div>
     <div class="chart" id="statchart">
       <div class="lg"><span class="sep">Temps semaine</span>${STACK.map(k => `<span><i style="background:${SPORTS[k].color}"></i>${SPORTS[k].label}</span>`).join('')}
-        <span class="sep" style="margin-left:8px">Plus longue séance</span>${LONG3.map(k => `<span style="color:${LINE_C[k]}"><u></u><span style="color:var(--ink)">${SPORTS[k].label}</span></span>`).join('')}</div>
+        ${LONG3.map(k => `<span style="color:${LINE_C[k]}"><u></u><span style="color:var(--ink)">${SPORTS[k].label}</span></span>`).join('')}</div>
       ${statsChart(data)}
       <div class="tip" id="stattip"></div>
     </div>
@@ -7268,28 +7292,28 @@ const EXERCISES = [
    dose:'8 × 25 m · récup 20"', line:{dist:'25', unit:'m', int:'I2'}, svg2:svgGicleeDessus}  ,
   {id:'ex-squat', sport:'strength', cat:'Bas du corps', lvl:'deb', title:'Squat', svg:svgSquat,
    muscles:'Quadriceps, fessiers, ischios · gainage',
-   desc:'Flexion des jambes comme pour s\'asseoir sur une chaise, puis remontée en poussant dans les talons. Exercice de base du coureur et du cycliste.',
+   desc:'Flexion des jambes comme pour s\'asseoir sur une chaise, puis remontée en poussant dans les talons. Exercice de base du bas du corps.',
    steps:['Pieds largeur de bassin, pointes légèrement ouvertes','Descendre en reculant les fesses, poitrine haute, bras devant pour l\'équilibre','Genoux dans l\'axe des pieds, cuisses jusqu\'à l\'horizontale si possible','Remonter en poussant dans les talons, expirer en montant'],
    errors:['Genoux qui rentrent vers l\'intérieur','Talons qui décollent','Dos arrondi en bas du mouvement'],
    variants:['Squat sur une chaise (assis-debout) pour débuter','Squat sauté (pliométrie)','Squat bulgare, pied arrière sur un banc'],
    dose:'3 × 15 · récup 45"', line:{dur:'0:45', int:'I3'}},
   {id:'ex-fente', sport:'strength', cat:'Bas du corps', lvl:'deb', title:'Fente avant', svg:svgFente,
    muscles:'Quadriceps, fessiers, équilibre',
-   desc:'Grand pas en avant puis descente verticale jusqu\'à ce que le genou arrière frôle le sol. Travaille chaque jambe séparément, comme en course.',
+   desc:'Grand pas en avant puis descente verticale jusqu\'à ce que le genou arrière frôle le sol. Travaille chaque jambe séparément.',
    steps:['Debout, faire un grand pas en avant','Descendre le bassin à la verticale, buste droit','Genou avant au-dessus de la cheville, genou arrière proche du sol','Repousser sur la jambe avant pour revenir, alterner les jambes'],
    errors:['Genou avant qui dépasse largement les orteils','Buste penché en avant','Pas trop court'],
    variants:['Fentes arrière (plus faciles pour les genoux)','Fentes marchées','Avec haltères ou sac lesté'],
    dose:'3 × 10 par jambe · récup 45"', line:{dur:'1:00', int:'I3'}},
   {id:'ex-gainage', sport:'strength', cat:'Gainage', lvl:'deb', title:'Gainage ventral', svg:svgGainage,
    muscles:'Abdominaux profonds, épaules, fessiers',
-   desc:'Planche sur les avant-bras, corps aligné des épaules aux chevilles. Un tronc solide transmet mieux la force en course, à vélo et en natation.',
+   desc:'Planche sur les avant-bras, corps aligné des épaules aux chevilles. Un tronc solide protège le dos au quotidien.',
    steps:['Coudes sous les épaules, avant-bras au sol','Pointes de pieds au sol, jambes tendues','Corps aligné : ni fesses en l\'air, ni dos creux','Rentrer le nombril, serrer les fessiers, respirer normalement'],
    errors:['Bassin qui s\'affaisse (dos creux)','Fesses trop hautes','Bloquer la respiration'],
    variants:['Sur les genoux pour débuter','En levant un bras ou une jambe','Sur les mains, bras tendus'],
    dose:'4 × 30 à 60" · récup 30"', line:{dur:'0:45', int:'I3'}},
   {id:'ex-gainlat', sport:'strength', cat:'Gainage', lvl:'int', title:'Gainage latéral', svg:svgGainageLat,
    muscles:'Obliques, moyen fessier, épaule',
-   desc:'Planche sur le côté, appui sur un avant-bras et le bord du pied. Stabilise le bassin à chaque appui de course.',
+   desc:'Planche sur le côté, appui sur un avant-bras et le bord du pied. Stabilise le bassin à chaque pas.',
    steps:['Allongé sur le côté, coude sous l\'épaule','Décoller le bassin pour aligner épaules, hanches et chevilles','Bras libre tendu vers le haut ou main sur la hanche','Tenir sans laisser descendre la hanche, puis changer de côté'],
    errors:['Hanche qui tombe vers le sol','Corps qui bascule en avant','Épaule qui remonte vers l\'oreille'],
    variants:['Genoux au sol pour débuter','Avec levée de la jambe du dessus','Avec rotation du buste (passer le bras sous le corps)'],
@@ -7303,7 +7327,7 @@ const EXERCISES = [
    dose:'3 × 15 · récup 30"', line:{dur:'0:45', int:'I3'}},
   {id:'ex-pompes', sport:'strength', cat:'Haut du corps', lvl:'int', title:'Pompes', svg:svgPompes,
    muscles:'Pectoraux, triceps, épaules · gainage',
-   desc:'Flexion et extension des bras en gardant le corps gainé. Renforce le haut du corps du nageur et du triathlète.',
+   desc:'Flexion et extension des bras en gardant le corps gainé. Renforce le haut du corps.',
    steps:['Mains un peu plus larges que les épaules','Corps aligné, abdominaux et fessiers serrés','Descendre la poitrine près du sol, coudes vers l\'arrière (environ 45°)','Repousser le sol en expirant'],
    errors:['Bassin qui s\'affaisse','Coudes trop écartés sur les côtés','Amplitude trop courte'],
    variants:['Sur les genoux ou mains sur un banc pour débuter','Pompes serrées (triceps)','Pieds surélevés'],
@@ -7324,14 +7348,14 @@ const EXERCISES = [
    dose:'3 × 15 à 20 · récup 30"', line:{dur:'0:45', int:'I3'}},
   {id:'ex-chaise', sport:'strength', cat:'Bas du corps', lvl:'deb', title:'Chaise murale', svg:svgChaise,
    muscles:'Quadriceps, fessiers · endurance de force',
-   desc:'Dos contre un mur, cuisses à l\'horizontale comme assis sur une chaise invisible. Exercice statique très utile pour le ski, le vélo et la descente en trail.',
+   desc:'Dos contre un mur, cuisses à l\'horizontale comme assis sur une chaise invisible. Exercice statique utile pour les genoux et les cuisses.',
    steps:['Dos plaqué au mur, pieds avancés','Glisser jusqu\'à ce que les cuisses soient à l\'horizontale','Genoux au-dessus des chevilles, angle droit','Tenir en respirant calmement'],
    errors:['Genoux qui dépassent les pointes de pieds','Mains appuyées sur les cuisses','Bloquer la respiration'],
    variants:['Moins descendu pour débuter','Sur une jambe','Avec un ballon serré entre les genoux'],
    dose:'4 × 30 à 60" · récup 30"', line:{dur:'0:45', int:'I3'}},
   {id:'ex-superman', sport:'strength', cat:'Gainage', lvl:'deb', title:'Superman', svg:svgSuperman,
    muscles:'Lombaires, fessiers, haut du dos',
-   desc:'Allongé sur le ventre, décoller en même temps bras et jambes tendus. Renforce toute la chaîne arrière, importante en position aéro et en natation.',
+   desc:'Allongé sur le ventre, décoller en même temps bras et jambes tendus. Renforce toute la chaîne arrière, utile à la posture.',
    steps:['À plat ventre, bras tendus devant','Regard vers le sol, nuque dans l\'alignement','Décoller bras, poitrine et jambes de quelques centimètres','Tenir 2 à 3 secondes, redescendre lentement'],
    errors:['Lever la tête et casser la nuque','Monter trop haut en cambrant fort','Mouvement saccadé'],
    variants:['Bras et jambe opposés en alternance','Mains aux tempes','En statique, 20 à 30"'],
@@ -7651,7 +7675,7 @@ const EX_RECAT = {'ex-jj':'Full body', 'ex-climber':'Full body', 'ex-squat':'Qua
 const EX_MORE = [
   /* ---------- Mollets ---------- */
   XR('ex-mollet-uni','Mollets','int','Montée sur pointe unipodale', svgMolletUni, 'Mollets (gastrocnémiens, soléaire) · cheville',
-    'Sur un pied, montée lente sur la pointe puis descente contrôlée. Renforce le tendon d\'Achille et la stabilité de la cheville, utile en course à pied.',
+    'Sur un pied, montée lente sur la pointe puis descente contrôlée. Renforce le tendon d\'Achille et la stabilité de la cheville, utile à l’équilibre.',
     ['Une main contre un mur pour l\'équilibre','Pied d\'appui à plat, l\'autre jambe pliée derrière','Monter le plus haut possible sur la pointe en 1 s','Redescendre en 2 à 3 s sans s\'effondrer'],
     ['Cheville qui part vers l\'extérieur','Mouvement trop rapide, sans contrôle'], ['Sur une marche pour plus d\'amplitude','Avec un haltère dans la main du côté travaillé'], '3 × 12 par jambe · récup 30"'),
   XR('ex-mollet-marche','Mollets','deb','Mollets sur une marche', svgMolletMarche, 'Mollets · tendon d\'Achille',
@@ -7659,7 +7683,7 @@ const EX_MORE = [
     ['Avant des pieds sur la marche, talons dans le vide','Descendre les talons lentement sous le niveau de la marche','Monter au maximum sur les pointes','Se tenir à la rampe'],
     ['Plier les genoux pour tricher','Rebondir en bas du mouvement'], ['Unipodal','Descente excentrique en 4 s (prévention des tendinopathies)'], '3 × 15 · récup 45"'),
   XR('ex-pogo','Mollets','int','Sautillements pieds joints', svgPogo, 'Mollets · pied · raideur tendineuse',
-    'Petits sauts rapides sur l\'avant des pieds, genoux presque tendus. Développe la réactivité de la cheville et l\'économie de course.',
+    'Petits sauts rapides sur l\'avant des pieds, genoux presque tendus. Développe la réactivité de la cheville et la tonicité du pied.',
     ['Pieds joints, appuis sur l\'avant du pied','Rebondir vite, contact au sol le plus court possible','Genoux souples mais peu fléchis','Bras relâchés pour l\'équilibre'],
     ['Atterrir sur les talons','Plier beaucoup les genoux (on fait un squat sauté)'], ['Sur un pied','Avant-arrière ou latéral au-dessus d\'une ligne'], '4 × 20" · récup 40"', {dur:'0:20', int:'I5'}),
   XR('ex-pointes','Mollets','deb','Marche sur la pointe des pieds', svgPointes, 'Mollets · voûte plantaire · chevilles',
@@ -7667,7 +7691,7 @@ const EX_MORE = [
     ['Rester haut sur les pointes tout le temps','Pas courts, buste droit','Bras qui accompagnent le mouvement'],
     ['Talons qui retombent','Buste penché en avant'], ['Marche sur les talons en alternance','Pointes de pied en dedans ou en dehors'], '4 × 30 m · récup marche', {dur:'0:30', int:'I2'}),
   XR('ex-soleaire','Mollets','int','Mollets genoux fléchis', svgSoleaire, 'Soléaire · tendon d\'Achille',
-    'Montées sur pointes en gardant les genoux fléchis : on cible le soléaire, très sollicité en course et souvent oublié.',
+    'Montées sur pointes en gardant les genoux fléchis : on cible le soléaire, souvent oublié.',
     ['Genoux fléchis à environ 30°, garder cet angle','Monter sur les pointes, redescendre lentement','Poids réparti sur les deux pieds'],
     ['Tendre les jambes en montant','Mouvement saccadé'], ['Assis avec une charge sur les genoux','Unipodal'], '3 × 15 · récup 45"'),
   /* ---------- Quadriceps ---------- */
@@ -7680,7 +7704,7 @@ const EX_MORE = [
     ['Pied arrière posé sur un banc ou une chaise','Pied avant assez loin pour que le genou reste au-dessus de la cheville','Descendre verticalement, buste droit','Remonter en poussant dans le talon avant'],
     ['Genou avant qui dépasse beaucoup la pointe','Buste qui bascule en avant'], ['Avec haltères','Avec saut'], '3 × 10 par jambe · récup 1\''),
   XR('ex-stepup','Quadriceps','deb','Montée sur banc', svgStepUp, 'Quadriceps, fessiers',
-    'Monter sur un banc ou une marche haute en poussant sur la jambe avant, puis redescendre en contrôle. Proche du geste de la côte en course.',
+    'Monter sur un banc ou une marche haute en poussant sur la jambe avant, puis redescendre en contrôle. Proche du geste de monter une marche.',
     ['Pied entier posé sur le banc','Pousser sur la jambe du dessus, sans élan de la jambe d\'appui','Se grandir en haut','Redescendre lentement'],
     ['Pousser avec la jambe restée au sol','Genou qui rentre vers l\'intérieur'], ['Avec haltères','Montée genou haut en fin de mouvement'], '3 × 10 par jambe · récup 45"'),
   XR('ex-extgenou','Quadriceps','deb','Extension de genou assis', svgExtGenou, 'Quadriceps (vaste interne)',
@@ -7722,7 +7746,7 @@ const EX_MORE = [
     ['Mains sur les hanches, buste droit','Grand pas en arrière, genou arrière vers le sol','Poids sur la jambe avant','Revenir en poussant dans le talon avant'],
     ['Buste qui se penche','Pas trop court'], ['Avec haltères','Fente arrière + montée de genou'], '3 × 10 par jambe · récup 45"'),
   XR('ex-exthanche','Fessiers','deb','Extension de hanche debout', svgExtHanche, 'Grand fessier',
-    'Debout, mains au mur, emmener la jambe tendue vers l\'arrière sans cambrer. Exercice simple d\'activation avant la course.',
+    'Debout, mains au mur, emmener la jambe tendue vers l\'arrière sans cambrer. Exercice simple d’activation.',
     ['Mains au mur, buste légèrement penché','Jambe tendue vers l\'arrière, pointe vers le sol','Serrer le fessier en fin de mouvement','Ne pas cambrer'],
     ['Lancer la jambe avec élan','Creuser le dos'], ['Avec élastique aux chevilles','Avec lest'], '3 × 15 par jambe · récup 30"'),
   /* ---------- Adducteurs ---------- */
@@ -7756,7 +7780,7 @@ const EX_MORE = [
     ['Allongé sur le côté, corps aligné','Pointe du pied vers l\'avant, talon légèrement en arrière','Lever la jambe jusqu\'à 45° environ','Redescendre lentement'],
     ['Pointe vers le plafond (on travaille autre chose)','Rouler le bassin en arrière'], ['Avec élastique aux chevilles','Tenu 3 s en haut'], '3 × 15 par côté · récup 30"'),
   XR('ex-marche-lat','Abducteurs','deb','Marche latérale à l\'élastique', svgMarcheLat, 'Moyen fessier, fessiers',
-    'Élastique autour des chevilles, pas chassés latéraux en restant fléchi. Excellent en échauffement de course.',
+    'Élastique autour des chevilles, pas chassés latéraux en restant fléchi. Excellent à l’échauffement.',
     ['Élastique aux chevilles ou au-dessus des genoux','Légèrement fléchi, buste droit','Pas latéraux sans que les pieds se touchent','Garder l\'élastique tendu en permanence'],
     ['Se redresser','Pieds qui se rejoignent'], ['Marche en crabe avant-arrière (monster walk)','Élastique plus résistant'], '3 × 10 pas de chaque côté · récup 30"'),
   XR('ex-gainlat-jambe','Abducteurs','int','Gainage latéral avec élévation de jambe', svgGainLatJambe, 'Moyen fessier · gainage latéral',
@@ -7780,7 +7804,7 @@ const EX_MORE = [
     'Allongé, monter les jambes tendues à la verticale puis redescendre sans toucher le sol.',
     ['Mains sous les fesses ou le long du corps','Bas du dos plaqué au sol','Monter les jambes jusqu\'à la verticale','Redescendre lentement sans toucher'],
     ['Bas du dos qui se cambre','Mouvement trop rapide'], ['Genoux pliés (plus facile)','Suspendu à une barre'], '3 × 12 · récup 40"'),
-  XR('ex-velo-abdo','Abdos / gainage','int','Crunch vélo', svgVeloAbdo, 'Abdominaux, obliques',
+  XR('ex-velo-abdo','Abdos / gainage','int','Crunch alterné', svgVeloAbdo, 'Abdominaux, obliques',
     'Pédalage en l\'air avec rotation du buste coude vers genou opposé.',
     ['Épaules décollées, mains derrière la tête','Amener un genou vers la poitrine, tendre l\'autre jambe','Tourner le buste coude vers genou opposé','Alterner sans précipitation'],
     ['Tirer sur la nuque','Pédaler trop vite'], ['Sans rotation','Lent, 3 s par côté'], '3 × 30" · récup 30"', {dur:'0:30', int:'I3'}),
@@ -7843,7 +7867,7 @@ const EX_MORE = [
     ['Élastique fixé à hauteur de poitrine','Bras tendus devant, épaules basses','Tirer les coudes vers l\'arrière','Serrer les omoplates 1 s'],
     ['Hausser les épaules','Se pencher en arrière'], ['Un bras à la fois','Tirage haut vers le visage (face pull)'], '3 × 15 · récup 30"'),
   XR('ex-pullover','Dorsaux','int','Pull-over au sol', svgPullOver, 'Grand dorsal, pectoraux · épaules',
-    'Allongé, ramener un haltère de derrière la tête jusqu\'au-dessus de la poitrine, bras presque tendus. Rappelle la traction en natation.',
+    'Allongé, ramener un haltère de derrière la tête jusqu\'au-dessus de la poitrine, bras presque tendus.',
     ['Dos au sol, haltère tenu à deux mains','Bras presque tendus, l\'haltère part au-dessus de la tête','Ramener au-dessus de la poitrine','Bas du dos plaqué'],
     ['Plier les coudes','Cambrer quand l\'haltère est derrière'], ['Avec élastique fixé derrière','Sur banc'], '3 × 12 · récup 45"'),
   /* ---------- Épaules ---------- */
@@ -8289,6 +8313,7 @@ const EX_SWIM2 = [
     ['Accélérer sans s\'en rendre compte','Jambes qui coulent'], ['Avec palmes','Avec tuba'], '4 × 25 m · récup 20"', [], {dist:'25', unit:'m', int:'I1'})
 ];
 EXERCISES.push(...EX_SWIM2);
+for (let i = EXERCISES.length - 1; i >= 0; i--) if (K3_OFF.includes(EXERCISES[i].sport)) EXERCISES.splice(i, 1);
 
 /* ===== Natation : 36 éducatifs ajoutés (novembre 2026), rédigés à partir de plusieurs sources techniques,
    sans doublon avec les éducatifs existants. Statut « à valider » pour le développeur. ===== */
@@ -8709,7 +8734,7 @@ function exercisesView(){
   const nOf = g => EXERCISES.filter(e => e.sport === ui.xf.sport && e.cat === g).length;
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
   return `${IA_EXO}<div class="lfilt" style="margin-top:4px">
-      <div class="filt">${[['all','Tous'],['strength','Gym forme'],['swim','Natation'],['run','CAP'],['bike','Vélo']].map(([k,l]) => `<button class="${ui.xf.sport===k?'on':''}" data-a="exsport" data-v="${k}">${k==='all'?'':icon(k,12)}${l}</button>`).join('')}</div>
+      <div class="filt">${[['all','Tous'],['strength','Gym forme']].map(([k,l]) => `<button class="${ui.xf.sport===k?'on':''}" data-a="exsport" data-v="${k}">${k==='all'?'':icon(k,12)}${l}</button>`).join('')}</div>
       <span class="cnt">${list.length} exercice${list.length>1?'s':''} · ${s ? `ajout dans « ${esc(s.title || SPORTS[s.sport].label)} »` : 'ouvrez une séance dans l\'onglet Semaine pour y ajouter un exercice'}</span>
     </div>
     ${groups.length ? `<div class="filt exgrp"><button class="${cat === 'all' ? 'on' : ''}" data-a="excat" data-v="all">Tous les groupes</button>${groups.map(g => `<button class="${cat === g ? 'on' : ''}" data-a="excat" data-v="${esc(g)}">${esc(g)} <small>${nOf(g)}</small></button>`).join('')}</div>` : ''}
@@ -8777,7 +8802,7 @@ function profileView(aid){
 /* ===================== Générateur de plans ===================== */
 // Catalogue : discipline → objectif. w = semaines, per = séances / semaine, pour les 4 niveaux (débutant, intermédiaire, avancé, performance).
 // base = minutes à charge 1 (ef : endurance, long : sortie longue, bike : vélo long, swim : natation, cap : plafond de la sortie longue).
-const PLAN_DISC = [['tri','Triathlon'],['duathlon','Duathlon'],['swimrun','Swimrun'],['run','Course à pied'],['trail','Trail'],['bike','Vélo'],['swim','Natation'],['renfo','Renforcement'],['indef','Distance indéfinie'],['challenge','Challenge']];
+const PLAN_DISC = [['renfo','Renforcement']];
 const PLAN_SPECS = {
   tri: {
     xs:  {label:'XS — découverte', d:'400 m · 10 km · 2,5 km', w:[8,8,8,8], per:[3,4,5,5], base:{ef:30, long:40, bike:50, swim:30}},
@@ -8850,6 +8875,8 @@ const PLAN_SPECS = {
     force:   {label:'Force générale', d:'tout le corps, progressif', w:[8,8,10,12], per:[3,3,4,5], base:{ef:30}}
   }
 };
+Object.keys(PLAN_SPECS).forEach(k => { if (k !== 'renfo') delete PLAN_SPECS[k]; });
+delete PLAN_SPECS.renfo.coureur; delete PLAN_SPECS.renfo.tri;
 const GEN_OBJ = Object.fromEntries(Object.entries(PLAN_SPECS).map(([t, o]) => [t, Object.entries(o).map(([k, v]) => [k, v.label])]));
 const OBJ_OLD = {sprint:'s', olympique:'m', half:'l'};
 // Jours de la semaine (0 = lundi) et rôle de chaque séance ; 3e valeur = séance enchaînée avec la suivante
@@ -8892,7 +8919,7 @@ const PHASES = {base:['Foncier','#1f6b44'], build:['Développement','#94520f'], 
 function minStr(min){ min = Math.max(5, Math.round(min/5)*5); return min >= 60 ? Math.floor(min/60) + ':' + String(min%60).padStart(2,'0') + ':00' : min + ':00'; }
 const S = (dur, int, extra={}) => { const st = step(dur, INT_BY[int].z, extra); st.int = int; return st; };
 const R = (x, min=2, max=40) => Math.max(min, Math.min(max, Math.round(x)));
-const planSpec = g => (PLAN_SPECS[g.type] || PLAN_SPECS.run)[g.obj] || Object.values(PLAN_SPECS[g.type] || PLAN_SPECS.run)[0];
+const planSpec = g => (PLAN_SPECS[g.type] || PLAN_SPECS.renfo)[g.obj] || Object.values(PLAN_SPECS[g.type] || PLAN_SPECS.renfo)[0];
 function genSession(role, phase, f, g){
   const B = planSpec(g).base, obj = g.obj, type = g.type, hard = phase === 'build' || phase === 'spec';
   const wu = (m=15) => block('Échauffement', 1, [S(minStr(m), 'I2')]);
@@ -9029,11 +9056,11 @@ function generatePlan(g){
   return weeks;
 }
 function genDefaults(){
-  if (!ui.gen) ui.gen = {type:'run', obj:'10k', level:'int', weeks:10, per:4, start:nextMonday()};
+  if (!ui.gen) ui.gen = {type:'renfo', obj:Object.keys(PLAN_SPECS.renfo)[0], level:'int', weeks:10, per:4, start:nextMonday()};
   const g = ui.gen;
   if (LEVEL_OLD[g.level]) g.level = LEVEL_OLD[g.level];
   if (!LEVELS.some(l => l[0] === g.level)) g.level = 'int';
-  if (!PLAN_SPECS[g.type]) g.type = 'run';
+  if (!PLAN_SPECS[g.type]) g.type = 'renfo';
   if (OBJ_OLD[g.obj]) g.obj = OBJ_OLD[g.obj];
   if (!PLAN_SPECS[g.type][g.obj]) g.obj = GEN_OBJ[g.type][0][0];
   return g;
@@ -9325,7 +9352,7 @@ function pkFilter(){
   document.querySelectorAll('.pkcats button').forEach(b => b.classList.toggle('on', b.dataset.v === c));
 }
 function openNewChooser(step){
-  ui.newStep = step || 'sport'; ui.newSport = ui.newSport || 'run';
+  ui.newStep = step || 'sport'; ui.newSport = ui.newSport || 'strength';
   const aid = curAid(), okInd = canIndispo(aid);
   const head = (back, to) => `<div class="mhead">${back ? `<button class="btn sm" data-a="newstep" data-v="${to || 'sport'}">← Retour</button>` : ''}<h3>➕ Nouvelle séance</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
     <div class="mdate">📅 ${longDate(pendingDate)}</div>`;
@@ -9498,14 +9525,11 @@ function openNewChooser(step){
       <button class="bo bo-simple" data-a="newsimple"><span class="boi">✏️</span><b>Manuelle</b><small>${ui.newSport === 'strength' ? 'type de séance, puis séance ou exercices' : 'temps total, type de séance et valeurs'}</small></button>
       ${ui.newSport === 'bike' ? '<button class="bo bo-route" data-a="newroute"><span class="boi">🗺️</span><b>Parcours</b><small>tracer sur la carte, fichier GPX</small></button>' : ''}
       <button class="bo bo-lib ${has('createLib') ? '' : 'bo-lock'}" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque${has('createLib') ? '' : ' 🔒'}</b><small>${has('createLib') ? 'partir d\'une séance type' : 'avec l\'abonnement Premium'}</small></button>
-      ${has('createImport') ? `<label class="bo bo-file"><span class="boi">📂</span><b>Importer un fichier</b><small>GPX / TCX : séance réalisée</small><input type="file" id="newfile" accept=".gpx,.tcx" style="display:none"></label>`
-        : `<button class="bo bo-file bo-lock" data-a="lockimport"><span class="boi">📂</span><b>Importer un fichier 🔒</b><small>avec l'abonnement Premium</small></button>`}
     </div>${foot}`, true); }
   openModal(`${head(false)}<div class="sect">Que voulez-vous ajouter ?</div>
-    <div class="bigpick four">${['swim', 'bike', 'run', 'strength'].map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="pksp" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}${K3_ACT.map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="k3open" data-m="act" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}</div>
+    <div class="bigpick four">${['strength'].map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="pksp" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}${K3_ACT.map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="k3open" data-m="act" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}</div>
     <div class="bigpick">${[['routine', 'routine', 'Routine', 'sur une période : exercices ou vidéos'], ['dsport', 'dsport', 'Défi sport du jour', '5 minutes'], ['dsante', 'dsante', 'Défi santé du jour', 'eau, sommeil, écrans, mouvement…']].map(([m, k, l, d]) => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="k3open" data-m="${m}" data-v="${k}">${icon(k, 28)}<b>${l}</b><small>${d}</small></button>`).join('')}</div>
     <div class="bigpick">
-      <button class="bp bp-race" data-a="newstep" data-v="race"><span class="bpi">🏁</span><b>Compétition</b><small>course, triathlon…</small></button>
       <button class="bp bp-off" data-a="newindispo" ${okInd ? '' : 'disabled title="Seul le sportif peut déclarer ses indisponibilités"'}><span class="bpi">🚫</span><b>Indisponibilité</b><small>blessure, maladie, déplacement…</small></button>
       <button class="bp bp-plan" data-a="newplan"><span class="bpi">📅</span><b>Plan d'entraînement</b><small>${has('plans') ? 'appliquer un plan sur plusieurs semaines' : 'consulter les plans'}</small></button>
     </div>${foot}`, true);
@@ -9514,7 +9538,7 @@ function openNewChooser(step){
 const DUR_CHIPS = {strength:[1200, 1800, 2700, 3600, 4500, 5400], run:[1800, 2700, 3600, 4500, 5400, 7200], bike:[2700, 3600, 5400, 7200, 10800, 14400], swim:[1800, 2700, 3600, 4500, 5400]};
 const DUR_DEF = {run:3600, bike:5400, swim:2700, strength:2700};
 function openDurScreen(go){
-  const sp = ui.newSport || 'run', S = SPORTS[sp], lib = go === 'libdurgo', T = (lib ? ui.libTot : ui.nsfTot) || DUR_DEF[sp] || 3600;
+  const sp = ui.newSport || 'strength', S = SPORTS[sp], lib = go === 'libdurgo', T = (lib ? ui.libTot : ui.nsfTot) || DUR_DEF[sp] || 3600;
   openModal(`<div class="mhead"><button class="btn sm" data-a="newstep" data-v="how">← Retour</button><h3>${lib ? '📚 Bibliothèque' : '➕ Nouvelle séance'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
     <div class="mdate">📅 ${longDate(pendingDate)}</div>
     <div class="pkhead" style="color:${S.ink}">${icon(sp, 30)} ${S.label} · temps total de la séance</div>
@@ -9561,7 +9585,7 @@ function openRfZones(){
 }
 // écran intermédiaire de la bibliothèque : choisir d'abord le type de séance
 function openTplTypes(){
-  ui.pickMode = 'new'; ui.newSport = ui.newSport || 'run';
+  ui.pickMode = 'new'; ui.newSport = ui.newSport || 'strength';
   const sp = ui.newSport, S = SPORTS[sp], G = TPL_GROUPS[sp] || [];
   const all = libNear(filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''})), n = k => all.filter(t => sp === 'strength' ? rfKind(t) === k : tplGroup(t, sp) === k).length;
   const manual = false;
@@ -9579,11 +9603,11 @@ function openTplPicker(mode){
   ui.pickMode = mode;
   const head = mode === 'replace'
     ? `<div class="mhead"><h3>📚 Charger une séance type</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div><p class="ztxt" style="margin:0 0 6px">Le contenu de la séance sera remplacé par celui de la séance type.</p>`
-    : `<div class="mhead"><button class="btn sm" data-a="${ui.newSport === 'strength' ? 'rfzback' : TPL_GROUPS[ui.newSport || 'run'] ? 'libtypes' : 'newback'}">← Retour</button><h3>${ui.renfoManual && ui.newSport === 'strength' ? '➕ Nouvelle séance' : '📚 Bibliothèque'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
-       <div class="pkhead" style="color:${SPORTS[ui.newSport || 'run'].ink}">${icon(ui.newSport || 'run', 30)} ${SPORTS[ui.newSport || 'run'].label}</div>
+    : `<div class="mhead"><button class="btn sm" data-a="${ui.newSport === 'strength' ? 'rfzback' : TPL_GROUPS[ui.newSport || 'strength'] ? 'libtypes' : 'newback'}">← Retour</button><h3>${ui.renfoManual && ui.newSport === 'strength' ? '➕ Nouvelle séance' : '📚 Bibliothèque'}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+       <div class="pkhead" style="color:${SPORTS[ui.newSport || 'strength'].ink}">${icon(ui.newSport || 'strength', 30)} ${SPORTS[ui.newSport || 'strength'].label}</div>
        <div class="mdate">📅 ${longDate(pendingDate)}</div>`;
   const cur = mode === 'replace' && ui.sessionId ? getSession(ui.sessionId) : null;
-  ui.newSport = ui.newSport || 'run';
+  ui.newSport = ui.newSport || 'strength';
   ui.pf = {sport: cur ? cur.sport : (mode === 'new' ? ui.newSport : 'all'), cat:'all', int:'all', lvl:'all', dur:'all', q:''};
   const manual = mode === 'new' && ui.renfoManual && ui.newSport === 'strength';
   // parcours par écrans intermédiaires : les filtres sont déjà choisis → pas de barre de filtres, grande liste lisible
@@ -9678,7 +9702,7 @@ function libPlansView(aid){
     </div></section>` : ''}`;
 }
 // ===== Plans : écrans intermédiaires (IA / persos → type → durée et niveau → aperçu)
-const PW_TYPES = [['tri','Triathlon','🏊🚴🏃'],['duathlon','Duathlon','🏃🚴🏃'],['swimrun','Swimrun','🏊🏃'],['run','Course à pied','🏃'],['trail','Trail','⛰️'],['bike','Vélo','🚴'],['swim','Natation','🏊'],['renfo','Renforcement','💪'],['indef','Backyard','🔁'],['challenge','Challenges','🏅']];
+const PW_TYPES = [['renfo','Renforcement','💪']];
 const PW_W = [4, 8, 12, 16], PW_LV = ['deb', 'int', 'av'];
 const PW_IA_TXT = '<div class="iawarn">🤖 <b>Plans générés par IA.</b> L\'application est une aide à la programmation : vous restez responsable de l\'adaptation du plan à votre niveau et à votre état de santé.</div>';
 const PW_IA = '';   // v117 : la phrase n'est affichée qu'à l'entrée des plans (PW_IA_TXT)
@@ -9787,7 +9811,7 @@ function openLibGuide(){
   openModal(`<div class="mhead"><h3>📚 Séances types</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
     <label class="mt-f" style="max-width:240px;margin:0 auto 8px">📅 Date de la séance<input type="date" id="lg-date" value="${d}"></label>
     <div class="pkhead">Quel sport ?</div>
-    <div class="bigopts">${['swim', 'bike', 'run', 'strength'].map(sp => `<button class="bo" data-a="libguidesp" data-v="${sp}" style="--c:${SPORTS[sp].color}"><span class="boi">${icon(sp, 30)}</span><b>${SPORTS[sp].label}</b><small>${filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''}).length} séances</small></button>`).join('')}</div>
+    <div class="bigopts">${['strength'].map(sp => `<button class="bo" data-a="libguidesp" data-v="${sp}" style="--c:${SPORTS[sp].color}"><span class="boi">${icon(sp, 30)}</span><b>${SPORTS[sp].label}</b><small>${filterTpls({sport:sp, cat:'all', int:'all', lvl:'all', dur:'all', q:''}).length} séances</small></button>`).join('')}</div>
     <div class="mfoot" style="justify-content:space-between"><button class="btn" data-a="libguidelist">☰ Voir toute la liste</button><button class="btn" data-a="mclose">Annuler</button></div>`, true);
 }
 function libSessionsView(aid){
@@ -9835,7 +9859,7 @@ function watchView(aid){
           <input type="file" id="watchFile" multiple accept=".gpx,.tcx" style="display:none">
         </label>
         <div class="row" style="margin-top:6px;font-size:.78rem;gap:6px">Sport si non détecté :
-          <select id="defSport" style="width:auto">${SPORT_KEYS.map(k=>`<option value="${k}" ${k===(ui.defSport||'run')?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
+          <select id="defSport" style="width:auto">${SPORT_KEYS.map(k=>`<option value="${k}" ${k===(ui.defSport||'strength')?'selected':''}>${SPORTS[k].label}</option>`).join('')}</select>
         </div>
       </div>
       <ul class="steps-help">
@@ -10128,7 +10152,7 @@ function devFormHTML(){
       <div><label>Identifiant</label><input id="dv-login" autocapitalize="none" placeholder="ex. julie.m"></div>
       <div><label>Mot de passe provisoire</label><input id="dv-pw" type="password" autocomplete="new-password" placeholder="10 caractères, lettres et chiffres"></div>
       <div><label>Confirmer le mot de passe</label><input id="dv-pw2" type="password" autocomplete="new-password"></div>
-      <div><label>Accès</label><select id="dv-lic"><option value="basique">Basic</option><option value="standard">Premium (offert)</option><option value="coach">Coach (offert)</option></select></div>
+      <div><label>Accès</label><select id="dv-lic"><option value="basique">Basic</option><option value="standard">Premium (offert)</option><option value="coach">Coach (offert)</option><option value="ecole">École</option><option value="classe">Classe</option><option value="parent">Parent</option></select></div>
       <div><button class="btn primary" data-a="devcreate" ${ui.devBusy ? 'disabled' : ''}>${ui.devBusy ? 'Création…' : 'Créer le compte'}</button></div>
     </div>
     <p class="ztxt" style="margin:6px 0 0;font-size:.78rem">Le compte est validé immédiatement. La personne se connecte avec son identifiant et peut changer son mot de passe dans Paramétrage → Mon compte. Mot de passe oublié : bouton 🔑 dans la liste.</p>
@@ -10496,7 +10520,7 @@ const R3 = [
   ['memo', '🧠', 'Mémoire', '']
 ];
 /* les contenus du Kit École sont réservés aux coachs, aux clubs et au développeur ; la mémoire est ouverte à tous */
-const r3School = () => has('libFull') || isDevUser() || isClubAccount(me);
+const r3School = () => ['ecole','classe'].includes(k3Acc()) || has('libFull') || isDevUser() || isClubAccount(me);
 const R3S = {cur: 'sed', game: 'paires', g: null, timer: null};
 const r3Stop = () => { clearInterval(R3S.timer); clearTimeout(R3S.timer); R3S.timer = null; };
 const r3Shuffle = a => { const t = a.slice(); for (let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
@@ -10509,9 +10533,12 @@ function r3Box(){
 }
 function r3Open(cur){
   r3Stop(); R3S.cur = cur || R3S.cur; R3S.g = null;
-  const z = r3Box(), F = R3.find(x => x[0] === R3S.cur);
+  const L = r3List();
+  if (!L.length) return r3Close();
+  if (!L.some(x => x[0] === R3S.cur)) R3S.cur = L[0][0];
+  const z = r3Box(), F = L.find(x => x[0] === R3S.cur);
   z.innerHTML = `<header class="r3head"><button class="r3back" data-a="r3close">← Retour</button>
-    <nav>${R3.map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
+    <nav>${L.map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock');
   const body = z.querySelector('.r3body');
   if (R3S.cur === 'memo') return r3Memo();
@@ -10658,6 +10685,7 @@ function r3Status(s){ r3State = s; const e = document.querySelector('#r3box .r3s
 async function r3Push(){
   const uid = r3Uid(), local = r3Read(r3Key()), m = r3Meta();
   if (!sb || !uid || !local) return true;
+  if (realMe){ r3Status('off'); return true; }
   if (!m.dirty && m.v){ r3Status('ok'); return true; }
   r3Status('busy');
   const sent = localStorage.getItem(r3Key());
@@ -10992,9 +11020,9 @@ document.addEventListener('click', e => {
     case 'back': ui.view = me.role === 'developpeur' ? 'athlete' : 'home'; ui.sessionId = null; render(); break;
     case 'stab': ui.stab = el.dataset.v; render(); break;
     case 'new': if (isClubAid(curAid()) && !clubLead()){ toast('Seuls les dirigeants du club ajoutent des séances à l\'agenda du club.'); break; } pendingDate = el.dataset.d; openNewChooser(); break;
-    case 'newlib': ui.renfoManual = false; ui.libAll = false; DUR_DEF[ui.newSport || 'run'] ? openDurScreen('libdurgo') : TPL_GROUPS[ui.newSport || 'run'] ? openTplTypes() : openTplPicker('new'); break;
+    case 'newlib': ui.renfoManual = false; ui.libAll = false; DUR_DEF[ui.newSport || 'strength'] ? openDurScreen('libdurgo') : TPL_GROUPS[ui.newSport || 'strength'] ? openTplTypes() : openTplPicker('new'); break;
     case 'libdur': openDurScreen('libdurgo'); break;
-    case 'libtypes': TPL_GROUPS[ui.newSport || 'run'] ? openTplTypes() : openTplPicker('new'); break;
+    case 'libtypes': TPL_GROUPS[ui.newSport || 'strength'] ? openTplTypes() : openTplPicker('new'); break;
     case 'libdurgo': { const T = durSec(el); if (!T || T < 600){ toast('Temps total : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
       ui.libTot = T; ui.libAll = false; openTplTypes(); break; }
     case 'libdurall': ui.libAll = !ui.libAll; if (document.getElementById('tpllist')) openTplPicker('new'); else openTplTypes(); break;
@@ -11002,9 +11030,9 @@ document.addEventListener('click', e => {
       ui.nsfTot = T; openNewChooser(ui.newSport === 'strength' ? 'rfkind' : 'sftype'); break; }
     case 'rfcompose': ui.nsfTpl = null; ui.rf = {sel:[], ex:[], rec:'0:00:30', title:'', titleEd:false}; openNewChooser('rfpick'); break;
     case 'pkchip': { const g = el.dataset.g, L = ui[g] = ui[g] || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v); refreshPicker(); break; }
-    case 'pktype': if ((ui.newSport || 'run') === 'strength'){ ui.rfKinds = [el.dataset.v]; ui.rfZones = []; openRfZones(true); break; }
-      if (['run', 'bike'].includes(ui.newSport || 'run')){ ui.pgrps = [el.dataset.v]; openTplPicker('new'); break; }
-      ui.pgrp = el.dataset.v; if ((ui.newSport || 'run') === 'swim' && SW_EDU_TYPES.includes(ui.pgrp)){ ui.libThemes = []; openLibThemes(); break; } openTplPicker('new'); break;
+    case 'pktype': if ((ui.newSport || 'strength') === 'strength'){ ui.rfKinds = [el.dataset.v]; ui.rfZones = []; openRfZones(true); break; }
+      if (['run', 'bike'].includes(ui.newSport || 'strength')){ ui.pgrps = [el.dataset.v]; openTplPicker('new'); break; }
+      ui.pgrp = el.dataset.v; if ((ui.newSport || 'strength') === 'swim' && SW_EDU_TYPES.includes(ui.pgrp)){ ui.libThemes = []; openLibThemes(); break; } openTplPicker('new'); break;
     case 'libth': { const L = ui.libThemes = ui.libThemes || [], v = el.dataset.v, i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v);
       if (document.getElementById('tpllist')) refreshPicker(); else openLibThemes(); break; }
     case 'libthgo': openTplPicker('new'); break;
@@ -11078,7 +11106,7 @@ document.addEventListener('click', e => {
       });
       break; }
     case 'newplan': closeModal(); ui.tab = 'biblio'; ui.bsub = 'plans'; ui.pw = {step:'kind'}; ui.sessionId = null; ui.sfull = false; render(); window.scrollTo(0, 0); break;
-    case 'newsft': { ui.newSfType = el.dataset.v; ui.nsfTpl = null; ui.nsfTdef = null; const sp = ui.newSport || 'run', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
+    case 'newsft': { ui.newSfType = el.dataset.v; ui.nsfTpl = null; ui.nsfTdef = null; const sp = ui.newSport || 'strength', D = (SF_TYPES[sp] || {})[ui.newSfType] || {};
       if (D.ef){ ui.nsf = {forT:ui.newSfType, title:'', titleEd:false};
         if (ui.nsfTot){ const ns = {id:newId(), athleteId:curAid(), date:pendingDate, sport:sp, title:'', blocks:[], bilan:emptyBilan(), simpleForm:sfDefault(sp, ui.newSfType)};
           sfFit(ns, ui.nsfTot); nsfApplyTitle(ns, ui.nsf); state.sessions.push(ns); save(); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate); render();
@@ -11155,7 +11183,7 @@ document.addEventListener('click', e => {
       // passe directement à la saisie
     case 'newsfgo': { const i = document.getElementById('nsf-t'), T = i ? tSec(i.value) : 0;
       if (!T || T < 600){ toast('Durée totale : par exemple 1 (1 h), 0:45 (45 min) ou 1:15 (1 h 15).'); break; }
-      const aid = curAid(), sport = ui.newSport || 'run';
+      const aid = curAid(), sport = ui.newSport || 'strength';
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan(), simpleForm:sfDefault(sport, ui.newSfType)};
       sfFit(ns, T); nsfApplyTitle(ns, ui.nsf);
       const tp = ui.nsfTpl && state.library.sessions.find(x => x.id === ui.nsfTpl); if (tp && tp.desc) ns.note = tp.desc;
@@ -11164,9 +11192,9 @@ document.addEventListener('click', e => {
       break; }
     case 'newsimple': case 'newdetail': {
       const aid = curAid();
-      if (a === 'newsimple' && SF_TYPES[ui.newSport || 'run']){ ui.nsfTpl = null; ui.nsfTot = ui.nsfTot || null; openDurScreen('nsfdurgo'); break; }
+      if (a === 'newsimple' && SF_TYPES[ui.newSport || 'strength']){ ui.nsfTpl = null; ui.nsfTot = ui.nsfTot || null; openDurScreen('nsfdurgo'); break; }
       if (a === 'newsimple' && ui.newSport === 'strength'){ ui.nsfTpl = null; ui.renfoManual = true; openDurScreen('nsfdurgo'); break; }
-      const sport = ui.newSport || 'run', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
+      const sport = ui.newSport || 'strength', sform = a !== 'newsimple' ? null : SF_TYPES[sport] ? sfDefault(sport) : sport === 'strength' ? sfRenfo() : null;
       const ns = {id:newId(), athleteId:aid, date:pendingDate, sport, title:'', blocks:[], bilan:emptyBilan()};
       if (sform){ ns.simpleForm = sform; ns.blocks = sfBlocks(ns); } else ns.blocks = a === 'newsimple' ? [simpleBlock()] : defaultBlocks();
       if (a === 'newdetail'){ ns.dtype = 'Autre'; ns.dsig = JSON.stringify(ns.blocks.map(b => [b.title, b.reps, b.steps.map(x => [x.dur, x.dist, x.int])])); }
@@ -11653,7 +11681,7 @@ document.addEventListener('change', e => {
   if (el.id === 'newfile' && el.files.length && !has('createImport')){ el.value = ''; lockedModal('createImport'); return; }
   if (el.id === 'newfile' && el.files.length){
     const aid = curAid(), file = el.files[0];
-    const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'run', title:'', blocks:[], bilan:emptyBilan()};
+    const ns = {id:newId(), athleteId:aid, date:pendingDate, sport:ui.newSport || 'strength', title:'', blocks:[], bilan:emptyBilan()};
     state.sessions.push(ns); closeModal(); ui.sessionId = ns.id; ui.draft = ns.id; ui.sfull = true; ui.dpartSid = ns.id; ui.dpart = 'bilan'; ui.tab = 'agenda'; ui.week = mondayOf(pendingDate);
     importIntoSession(file, true).then(ok => { if (!ok){ state.sessions = state.sessions.filter(x => x !== ns); ui.sessionId = null; save(); render(); } });
   }
@@ -12177,8 +12205,9 @@ async function courseProposer(R){
   try { const r = await sb.from('courses').insert(Object.assign(crsRow(R), {statut:'a_valider', created_by:me.id, source:'proposée par ' + (me.name || 'un utilisateur')}));
     toast(r.error ? (/duplicate|cle/i.test(r.error.message) ? 'Cette course est déjà dans le calendrier' : 'Proposition non envoyée : ' + r.error.message) : '✓ Course proposée pour le calendrier : le développeur va la valider'); } catch(_){}
 }
-const pendingCourses = () => (me && me.role === 'developpeur' && !realMe) ? (state.courses || []).filter(c => c.statut === 'a_valider') : [];
+const pendingCourses = () => [] || (me && me.role === 'developpeur' && !realMe) ? (state.courses || []).filter(c => c.statut === 'a_valider') : [];
 function coursesAdminHTML(){
+  return '';
   const P = (state.courses || []).filter(c => c.statut === 'a_valider').sort((a, b) => a.date.localeCompare(b.date));
   const V = (state.courses || []).filter(c => c.statut === 'validee' && c.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date));
   const ed = c => `<tr data-cid="${c.id}">
