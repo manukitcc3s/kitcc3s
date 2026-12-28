@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DEU0fw1UVCLUF6PaF0fDQSuZ5dzXjvmHv56mmloO5PU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+q/+nmpKyB9sZAKzc6kjVijnNYmS4kuWdVpxVDrYYgA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -662,6 +662,15 @@ table.it td.na{color:#c3ccd5}
 #r3box .r3head nav{flex-wrap:wrap}
 #r3box .r3br{flex-basis:100%;height:0}
 #r3box .r3grp{font-weight:700}
+.sframe .ssec{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;background:none;border:0;font:inherit;font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;text-align:left;cursor:pointer;padding:10px 8px}
+.sframe .ssec i{font-style:normal;font-size:.9rem}
+.sframe.open .ssec{padding-bottom:5px}
+.sframe .snav:hover,.sframe .snav.on{background:#fff}
+.f-agenda{--fc:#1d4ed8;--fb:#dbeafe}.f-sed{--fc:#6d28d9;--fb:#ede9fe}.f-ap{--fc:#c2410c;--fb:#ffedd5}.f-prev{--fc:#be123c;--fb:#ffe4e6}.f-defi{--fc:#0f766e;--fb:#ccfbf1}.f-compte{--fc:#475569;--fb:#e2e8f0}
+.sframe{background:var(--fb)!important;border-color:var(--fb)!important}
+.sframe .ssec{color:var(--fc)!important}
+#r3box .r3head .r3grp{background:var(--fb);color:var(--fc);border-color:var(--fb)}
+#r3box .r3head .r3grp.on{background:var(--fc);color:#fff;border-color:var(--fc)}
 .botnav{display:none}
 @media (max-width:760px){
   .tabs{display:none}
@@ -5451,6 +5460,19 @@ document.addEventListener('click', e => {
   if (me.role === 'developpeur' && ui.view !== 'athlete') ui.view = 'home'; else { ui.tab = 'home'; ui.sessionId = null; ui.sfull = false; }
   closeModal(); render(); window.scrollTo(0, 0);
 });
+/* cadres ouverts : mémorisés sur cet appareil ; au départ, seul « Mon agenda » est déplié */
+let k3FoldState = null;
+function k3Folds(){
+  if (!k3FoldState){ try { k3FoldState = JSON.parse(localStorage.getItem('kit3s-menu')); } catch(e){} if (!k3FoldState || typeof k3FoldState !== 'object') k3FoldState = {agenda:true}; }
+  return k3FoldState;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a="k3fold"]'); if (!b) return;
+  const k = b.dataset.v, o = k3Folds(), top = b.closest('.side') ? b.closest('.side').scrollTop : 0;
+  o[k] = !o[k]; try { localStorage.setItem('kit3s-menu', JSON.stringify(o)); } catch(err){}
+  render();
+  const n = document.querySelector(`[data-a="k3fold"][data-v="${k}"]`); if (n){ const s = n.closest('.side'); if (s) s.scrollTop = top; n.focus({preventScroll:true}); }
+});
 function sideNav(){
   const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
@@ -5464,11 +5486,12 @@ function sideNav(){
   const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
   const nclub = (me.clubId && !realMe && !coach) || ca;
   const tabs = L => L.filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k, k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
-  const frame = (t, x) => x ? `<div class="sframe"><div class="ssec">${t}</div>${x}</div>` : '';
+  const frame = (k, t, x) => { if (!x) return ''; const o = k3Folds()[k];
+    return `<div class="sframe f-${k}${o ? ' open' : ''}"><button type="button" class="ssec" data-a="k3fold" data-v="${k}" aria-expanded="${!!o}"><span>${t}</span><i aria-hidden="true">${o ? '▾' : '▸'}</i></button>${o ? x : ''}</div>`; };
   if (inAth){
-    h += frame('Mon agenda', ca ? '' : tabs([['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque']]));
-    h += r3Groups().map(([g, t, l]) => frame(t.replace(/&/g, '&amp;'), l.map(([k, ic, lb]) => item('r3open', k, ic, lb, false)).join(''))).join('');
-    h += frame('Mon compte', tabs(ca ? [['club','🏟️','Mon club'],['param','⚙️','Paramétrage']] : [...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']]));
+    h += frame('agenda', 'Mon agenda', ca ? '' : tabs([['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque']]));
+    h += r3Groups().map(([g, t, l]) => frame(g, t.replace(/&/g, '&amp;'), l.map(([k, ic, lb]) => item('r3open', k, ic, lb, false)).join(''))).join('');
+    h += frame('compte', 'Mon compte', tabs(ca ? [['club','🏟️','Mon club'],['param','⚙️','Paramétrage']] : [...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']]));
   }
   if (inAth && !k3Acc().startsWith('benef')) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
   return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
@@ -10543,7 +10566,7 @@ function r3Open(cur){
   if (!L.some(x => x[0] === R3S.cur)) R3S.cur = L[0][0];
   const z = r3Box(), F = L.find(x => x[0] === R3S.cur);
   z.innerHTML = `<header class="r3head"><button class="r3back" data-a="r3close">← Retour</button>
-    <nav>${r3Groups().map(([g, t, l]) => `<button class="r3grp ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
+    <nav>${r3Groups().map(([g, t, l]) => `<button class="r3grp f-${g} ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><small class="r3sync" role="status"></small></header><div class="r3body"></div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock');
   const body = z.querySelector('.r3body');
   if (R3S.cur === 'memo') return r3Memo();
