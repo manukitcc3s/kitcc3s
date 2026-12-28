@@ -1,0 +1,3 @@
+/* le menu, l'identité et les réglages sont ceux du Kit 3S */
+#side,#userbar,#status,#kitver,.topbar,.botnav{display:none!important}
+#app{display:block!important}
