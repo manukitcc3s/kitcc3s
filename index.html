@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-6nH3BTADMZxICVvtgHvgwg941Cyv4HdyCBIc7yBZka8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HVhu0EO7mQijl/qMYk7jJoskC2vO9v65fL2ITaRuocA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -739,6 +739,21 @@ aside.side .sframe .snav:hover{background:rgba(255,255,255,.14)!important}
 aside.side .sframe .snav.on{background:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 aside.side .sframe .snav.on .slb{color:var(--fd)!important}
 aside.side .sframe .snav.on .sic{background:var(--fb)!important}
+.k3frame{border:2px solid #bfdbfe;background:#eff6ff;border-radius:16px;padding:10px;margin:0 0 10px}
+.k3frame.alt{border-color:#e9d5ff;background:#faf5ff}
+.k3pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.k3pk+.k3pk{margin-top:8px}
+.k3pk.two{grid-template-columns:1fr 1fr}
+.k3pk.three{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.k3pk .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;min-height:84px;border:2px solid var(--c,#cbd5e1);background:var(--b,#f8fafc);color:var(--c,#334155);border-radius:12px;font:inherit;cursor:pointer;padding:8px;text-align:center}
+.k3pk .bp b{font-size:.95rem;color:color-mix(in srgb,var(--c,#334155) 65%,#000)}.k3pk .bp small{color:#4b5563;font-size:.72rem}
+.k3pk .bp .bpi{font-size:1.7rem;line-height:1}.k3pk .bp:hover{filter:brightness(.97);transform:translateY(-1px)}.k3pk .bp:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.k3lib{max-width:720px}
+.k3list{list-style:none;margin:0 0 8px;padding:0}
+.k3list li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e3e9f1;padding:7px 2px}
+.k3list span{color:#5b6b7c;white-space:nowrap}
+#r3box .r3tabs .r3sub{font-size:.78rem;font-weight:500;padding:5px 10px}
+@media (min-width:1181px){.agrow{grid-template-columns:minmax(0,1fr) 224px!important}.agrow .ag{grid-template-columns:repeat(7,minmax(86px,1fr))}.agrow .wside table{width:100%;font-size:.76rem}.agrow .wside th,.agrow .wside td{padding-left:3px;padding-right:3px;white-space:nowrap}}
 .botnav{display:none}
 @media (max-width:760px){
   .tabs{display:none}
@@ -1809,6 +1824,7 @@ const SPORTS = {
   balance: {label:'Équilibre', color:'#0f766e', ink:'#0f766e', bg:'#e6f6f4'},
   health: {label:'Gym santé', color:'#be185d', ink:'#be185d', bg:'#fdeaf3'},
   chair: {label:'Gym sur chaise', color:'#6d28d9', ink:'#6d28d9', bg:'#f1ebfd'},
+  walk: {label:'Marche', color:'#15803d', ink:'#15803d', bg:'#e8f6ec'},
   routine: {label:'Routine', color:'#475569', ink:'#475569', bg:'#eef2f6'},
   dsport: {label:'Défi sport', color:'#a16207', ink:'#a16207', bg:'#fbf3df'},
   dsante: {label:'Défi santé', color:'#b91c1c', ink:'#b91c1c', bg:'#fdecec'},
@@ -1828,6 +1844,7 @@ Object.assign(SPORT_ICONS, {
   balance: '<circle cx="12" cy="4" r="2"/><path d="M4 9l8 2 8-2M12 11v5l-1 5M12 14l5 3"/>',
   health: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/><path d="M8 12h2.5l1.500-2.500 1.500 4 1-1.500H16"/>',
   chair: '<path d="M7 3v11h10M7 14v7M17 14v7M7 9h6"/>',
+  walk: '<circle cx="13" cy="4" r="2"/><path d="M12 8l-2 6 3 2 1 6M10 14l-3 7M12 9l3 3 3 1M11 9l-3 2-1 3"/>',
   routine: '<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>',
   dsport: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
   dsante: '<path d="M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6-4.500-4.200 6.100-.8z"/>'
@@ -4452,28 +4469,34 @@ function dayPage(aid){
 // ---------- tutoriel
 const TUTO = [
   ['start','🚀','Premiers pas',[
-    ['Remplissez votre profil','Paramétrage › Profil & zones : VMA, FTP, temps au 400 m, FC. Les allures et puissances de toutes les séances en dépendent.'],
-    ['Installez l\'application','Bouton « 📲 App » en haut : l\'application s\'ajoute à l\'écran d\'accueil du téléphone, comme une vraie appli.'],
-    ['Activez les notifications','🔔 en haut › « Recevoir les notifications sur cet appareil » : messages du coach, du club, fin des défis.']]],
+    ['Le menu','À gauche, des cadres de couleur : Mon agenda, Sédentarité, AP & Sport, Prévention santé, Défis santé, Mon compte. Touchez un titre pour le plier ou le déplier.'],
+    ['Revenir à l’accueil','Touchez le logo CC2S en haut.'],
+    ['Selon votre accès','Les rubriques affichées dépendent de votre licence : bénéficiaire, parent, Premium, coach, classe ou école.'],
+    ['Installer l’application','Bouton « 📲 App » en haut : elle s’ajoute à l’écran d’accueil du téléphone.']]],
   ['semaine','📅','Semaine : planifier',[
-    ['Ajouter une séance','Le « + » rond d\'une journée (ou le grand « + » d\'une case vide) : saisie manuelle, bibliothèque ou enchaînement.'],
-    ['Changer d\'affichage','Jour, Semaine, Mois ou 2 mois avec les boutons en haut de l\'agenda.'],
-    ['Déplacer, copier','Glissez une séance sur un autre jour ; Ctrl ou Alt enfoncé pour la copier.'],
-    ['PDF et montre','Dans une séance : « 📄 PDF » pour l\'imprimer, « ⬇️ » pour l\'envoyer sur une montre (fichier FIT).']]],
-  ['bilan','✅','Bilan : après la séance',[
-    ['Séance faite','Cochez la case de la séance ou « ✓ Séance faite » : le prévu devient le réalisé.'],
-    ['Corriger','Bilan › touchez une ligne pour changer sa durée ou son intensité, ou « Modifier la séance » en entier.'],
-    ['Montre','Paramétrage › Montres & fichiers : déposez un fichier GPX ou TCX, le bilan de la séance se remplit.']]],
+    ['Ajouter','Le « + » d’une journée ouvre le choix : Gym forme, Équilibre, Gym santé, Gym sur chaise, Marche, indisponibilités, plan d’entraînement.'],
+    ['Routines et défis','Dans le même écran : routine sur une période, défi sport du jour, défi santé du jour.'],
+    ['Déplacer, copier','Glissez une séance sur un autre jour ; Ctrl ou Alt enfoncé pour la copier.']]],
+  ['bilan','✅','Après la séance',[
+    ['Séance faite','Cochez la case de la séance : la durée prévue devient la durée réalisée.'],
+    ['Bilan de la semaine','Le tableau à côté de l’agenda donne, pour chaque type d’activité, le temps prévu et réalisé.']]],
   ['stats','📈','Statistiques',[
-    ['Charge et forme','Volume par sport, TSS, fraîcheur (TSB) et répartition polarisée, semaine par semaine.'],
-    ['Records et allures','Vos allures moyennes par type de séance (VMA, seuil…) pour suivre vos progrès.']]],
+    ['Durées seulement','Le nombre de séances faites et leur durée, par type, par semaine et par mois. Aucune mesure de performance.']]],
   ['biblio','📚','Bibliothèque',[
-    ['Séances types','Choisissez le temps total, le type, puis les filtres : la liste propose les séances adaptées.'],
-    ['Plans','Plans proposés ou plans persos sur 4 à 16 semaines, à poser dans l\'agenda en un clic.'],
-    ['Vos modèles','★ dans une séance : « Enregistrer comme séance type » pour la réutiliser.']]],
+    ['Choisir','Le même écran que pour ajouter une séance : touchez un type pour voir ce qui est proposé.'],
+    ['Plans et exercices','Les onglets en haut donnent accès aux plans et aux exercices.']]],
+  ['sante','💚','Santé et sédentarité',[
+    ['Sédentarité','Routines, jeux et compteur de pas (équipes, challenges, saisie, résultats).'],
+    ['AP & Sport','Récrés actives, activités physiques et sport.'],
+    ['Prévention santé','Nutrition, addiction, santé mentale, mémoire, tests et quiz.'],
+    ['Les onglets','Dans une rubrique, les onglets en haut de la page donnent accès à chaque écran. « ✕ Fermer » revient à l’agenda.']]],
+  ['defis','🏆','Défis et interdisciplinaires',[
+    ['Défis santé','Défi santé du jour, challenge du pas, défi coopération classe, défi d’écoles, défis CC2S.'],
+    ['Interdisciplinaires','Routines, fiches et leçons qui mêlent activité physique et matières scolaires.']]],
   ['coach','🤝','Coach et partage',[
-    ['Partager avec un coach','Paramétrage › Partage : tapez l\'identifiant de votre coach.'],
-    ['Échanger','Onglet « Messages » d\'une séance : votre coach est prévenu à chaque message.']]]];
+    ['Partager','Paramétrage › Partage : tapez l’identifiant de votre coach.'],
+    ['Échanger','Onglet « Messages » d’une séance : votre coach est prévenu à chaque message.']]]];
+
 document.addEventListener('input', e => {
   if (e.target.id !== 'faqq') return;
   const q = noAcc(e.target.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0;
@@ -4481,22 +4504,17 @@ document.addEventListener('input', e => {
   const z = document.getElementById('faqnone'); if (z) z.hidden = n > 0;
 });
 const FAQ = [
-  ['Mes allures et puissances ne s\'affichent pas : pourquoi ?', 'Elles sont calculées depuis votre profil. Renseignez VMA (CAP), FTP (vélo) et temps au 400 m (natation) dans Paramétrage › Profil & zones.'],
-  ['Comment ajouter une séance un autre jour que celui choisi ?', 'Glissez la séance sur le bon jour, ou ouvrez-la et changez la date dans « Modifier ». Ctrl ou Alt enfoncé pendant le glisser pour la copier.'],
-  ['Comment importer une activité de ma montre ?', 'Exportez-la en GPX ou TCX depuis votre montre ou son application, puis déposez le fichier dans Paramétrage › Montres & fichiers.'],
-  ['Le temps réalisé de ma séance est faux.', 'Ouvrez la séance › Bilan : corrigez la ligne concernée, ou « Modifier la séance ». Les totaux, le TSS et le polarisé se recalculent tout seuls.'],
-  ['Comment partager mon entraînement avec mon coach ?', 'Paramétrage › Partage : tapez l\'identifiant de votre coach. Il voit vos séances, vos bilans et peut vous écrire.'],
-  ['Comment rejoindre mon club ?', 'Paramétrage › Club : tapez le numéro du club. Un dirigeant valide votre demande et l\'onglet 🏟️ Club apparaît.'],
-  ['Pourquoi je n\'apparais pas dans le classement du club ?', 'Seules les séances validées comptent. Validez vos séances (case de l\'agenda ou « ✓ Séance faite »).'],
-  ['Comment imprimer une séance ?', 'Ouvrez la séance puis « 📄 PDF » et choisissez « Enregistrer en PDF » dans la fenêtre d\'impression.'],
-  ['Comment envoyer une séance sur ma montre ?', 'Dans la séance, bouton ⬇️ : un fichier FIT est créé. Sur Garmin, copiez-le dans GARMIN/NewFiles.'],
-  ['Je n\'ai pas les vibrations pendant les respirations.', 'Sur iPhone, un site web ne peut pas faire vibrer le téléphone : le guidage se fait au son. Sur Android, les vibrations fonctionnent.'],
-  ['Quelle est la différence entre Basic et Premium ?', 'Basic donne l\'agenda, les séances simples et quelques contenus types. Premium ouvre toute la bibliothèque, les plans, la duplication et le coaching mental complet.'],
-  ['Les plans et séances proposés sont-ils adaptés à moi ?', 'Ce sont des contenus générés par IA à adapter : l\'application est une aide à la programmation, vous restez responsable de votre pratique et de votre santé.'],
+  ['Je ne vois pas certaines rubriques : pourquoi ?', 'Le menu dépend de votre licence. Paramétrage › Abonnement indique votre accès et ce qu’il comprend.'],
+  ['Comment ajouter une séance un autre jour ?', 'Touchez le « + » du jour voulu, ou glissez une séance sur un autre jour.'],
+  ['Comment enregistrer les pas ?', 'Sédentarité › Compteur de pas › Saisie des pas. Avec un accès parent, l’écran de saisie s’affiche dès la connexion.'],
+  ['Les pas saisis par un parent remontent-ils à l’école ?', 'Pas encore : ils restent sur le compte du parent.'],
+  ['Comment partager mon agenda avec mon coach ?', 'Paramétrage › Partage : tapez l’identifiant de votre coach. Il voit vos séances et peut vous écrire.'],
+  ['Comment rejoindre mon club ?', 'Paramétrage › Club : tapez le numéro du club. Un dirigeant valide votre demande.'],
+  ['Comment imprimer une séance ?', 'Ouvrez la séance puis « 📄 PDF ».'],
   ['Comment supprimer mon compte ou récupérer mes données ?', 'Paramétrage › Mon compte : « Télécharger mes données » ou « Supprimer mon compte ».']];
-const tutoNav = k => `<div class="tutonav"><button class="${k === 'schemas' ? 'on' : ''}" data-a="tuto" data-v="schemas"><span>🗺️</span>Schémas</button>${TUTO.map(([id, ic, t]) => `<button class="${k === id ? 'on' : ''}" data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}<button class="${k === 'faq' ? 'on' : ''}" data-a="tuto" data-v="faq"><span>❓</span>Questions fréquentes</button></div>`;
+const tutoNav = k => `<div class="tutonav">${TUTO.map(([id, ic, t]) => `<button class="${k === id ? 'on' : ''}" data-a="tuto" data-v="${id}"><span>${ic}</span>${t}</button>`).join('')}<button class="${k === 'faq' ? 'on' : ''}" data-a="tuto" data-v="faq"><span>❓</span>Questions fréquentes</button></div>`;
 function tutoView(){
-  const k = ui.tuto || 'schemas';
+  const k = ui.tuto && (ui.tuto === 'faq' || TUTO.some(x => x[0] === ui.tuto)) ? ui.tuto : 'start';
   if (k === 'schemas') return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4>${tutoNav(k)}
     <h5 style="margin-top:14px">🧭 Accéder aux fonctionnalités</h5>
     <p class="ztxt" style="margin:6px 0 0">Touchez un schéma pour l'agrandir.</p></div></div>`;
@@ -4865,19 +4883,20 @@ new MutationObserver(() => { if (!_lockRaf) _lockRaf = requestAnimationFrame(() 
 function lockedModal(f){ openModal(`<h3>Licence ${STATUS_LABEL[tierFor(f)]}</h3>${lockBox(f)}<div style="text-align:right;margin-top:10px"><button class="btn" data-a="mclose">Fermer</button></div>`); }
 const trialBar = () => '';
 // Comparatif Basic / Premium / Coach
-function offerTable(st){
-  const cur = st === 'admin' ? 'coach' : st, cols = ['gratuit','standard','coach'];
-  const rows = Object.keys(FEATURES).map(f => `<tr><td>${esc(FEATURES[f])}</td>${cols.map(c => `<td style="text-align:center" class="${cur === c ? 'curcol' : ''}">${TIER_FEATURES[c].includes(f) ? '✓' : '—'}</td>`).join('')}</tr>`).join('');
-  return `<table class="rep lictab"><thead><tr><th></th>${cols.map(c => `<th style="text-align:center" class="${cur === c ? 'curcol' : ''}">${STATUS_LABEL[c]}</th>`).join('')}</tr></thead><tbody>${rows}
-    </tbody></table>`;
+function offerTable(){
+  const cols = [['basique','Bénéf.'],['standard','Premium'],['coach','Coach'],['classe','Classe'],['ecole','École'],['parent','Parent']];
+  const rows = [['Agenda, routines, défis du jour', 'bscle'], ['Statistiques et bibliothèque', 'scle'], ['Mémoire', 'scle'], ['Sédentarité, Prévention santé, Défis santé', 'cle'], ['AP & Sport, Interdisciplinaires', 'le'], ['Suivi d’autres personnes', 'c'], ['Saisie des pas seule', 'p']];
+  const key = {basique:'b', standard:'s', coach:'c', classe:'l', ecole:'e', parent:'p'}, mine = k3Acc() === 'mss' ? 'coach' : k3Acc() === 'beneficiaire' ? 'basique' : k3Acc() || 'standard';
+  return `<div style="overflow-x:auto"><table class="rep lictab"><thead><tr><th></th>${cols.map(([c, l]) => `<th style="text-align:center" class="${mine === c ? 'curcol' : ''}">${l}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, s]) =>
+    `<tr><td>${l}</td>${cols.map(([c]) => `<td style="text-align:center" class="${mine === c ? 'curcol' : ''}">${s.includes(key[c]) ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 // Écran « Abonnement » (Paramétrage)
 function aboView(aid){
   const u = getUser(aid), st = subStatus(u), mine = aid === me.id && me.role !== 'developpeur';
   return `<div class="pane dense"><h4>Abonnement</h4>
-    <div class="licrow"><span>${mine ? 'Votre accès' : esc(u.name)} : ${statusBadge(u)} ${st !== 'gratuit' && u.licenseUntil ? `<span class="ztxt">jusqu'au ${frDate(u.licenseUntil)}</span>` : ''}</span>
-      ${mine && st === 'gratuit' ? `<button class="btn primary" data-a="upgrade" data-v="standard">Passer en Premium</button>` : ''}
-      ${mine && st !== 'coach' ? `<button class="btn ${st === 'gratuit' ? '' : 'primary'}" data-a="upgrade" data-v="coach">Passer en Coach</button>` : ''}
+    <div class="licrow"><span>${mine ? 'Votre accès' : esc(u.name)} : ${['ecole','classe','parent'].includes(u.license) ? `<b>Offre ${{ecole:'École', classe:'Classe', parent:'Parent'}[u.license]}</b>` : statusBadge(u)} ${st !== 'gratuit' && u.licenseUntil ? `<span class="ztxt">jusqu'au ${frDate(u.licenseUntil)}</span>` : ''}</span>
+      ${mine && st === 'gratuit' && !['ecole','classe','parent'].includes(u.license) ? `<button class="btn primary" data-a="upgrade" data-v="standard">Passer en Premium</button>` : ''}
+      ${mine && st !== 'coach' && !['ecole','classe','parent'].includes(u.license) ? `<button class="btn ${st === 'gratuit' ? '' : 'primary'}" data-a="upgrade" data-v="coach">Passer en Coach</button>` : ''}
       ${mine && st !== 'gratuit' && CFG.portailAbonnement ? `<a class="btn" href="${esc(CFG.portailAbonnement)}" target="_blank" rel="noopener">Gérer ou résilier</a>` : ''}
       ${!mine && me.role === 'developpeur' && u.role !== 'developpeur' ? '<span class="ztxt">L\'accès se modifie dans l\'écran Comptes.</span>' : ''}</div>
     ${mine && !CFG.paiementAbonnement && !CFG.paiementCoach ? `<p class="ztxt" style="margin:6px 0 0">ℹ️ Pour l'instant, le changement de formule se fait auprès de l'administrateur${CFG.contactRgpd ? ` (<a href="mailto:${esc(CFG.contactRgpd)}">${esc(CFG.contactRgpd)}</a>)` : ''}. Le paiement en ligne par carte (Stripe) arrivera bientôt.</p>` : ''}
@@ -4886,20 +4905,23 @@ function aboView(aid){
   </div>${tarifsHTML()}`;
 }
 const TARIFS = [
-  ['basique', 'Basic', 'Gratuit', 'Agenda : séances simples et détaillées, routines, défis santé et sport du jour.'],
-  ['standard', 'Premium', '80 € / an', 'Tout Basic, plus la bibliothèque : 1 séance par type et 1 plan par discipline (tirés au hasard), tous les exercices, la duplication et les plans persos.'],
-  ['coach', 'Coach', '180 € / an', 'Tout Premium, plus toute la bibliothèque (toutes les séances types et tous les plans), le suivi et la programmation des séances d\'autres sportifs.'],
-  ['club', 'Club', '300 € / an', '2 licences Coach, et les licences Dirigeant : gestion de l\'agenda club (séances proposées à tous les membres, qu\'ils ajoutent à leur agenda en un clic), paramétrage des défis, classements du club (semaine, défis, année), événements sur l\'agenda de tous les membres, messages du club. Les adhérents gardent l\'offre Basic, sauf ceux qui ont pris un abonnement Premium de leur côté.']];
+  ['basique', 'Bénéficiaire', 'Gratuit', 'Agenda personnel : activités, routines, défi sport et défi santé du jour.'],
+  ['standard', 'Premium', '40 € / an', 'Pour un particulier : agenda, statistiques, bibliothèque de séances et d’exercices, Mémoire.'],
+  ['coach', 'Coach · Maison Sport Santé', '240 € / an', 'Un intervenant : toute la bibliothèque, suivi des personnes accompagnées, Sédentarité, Prévention santé, Défis santé.'],
+  ['classe', 'Classe', '90 € / an', 'Un enseignant et sa classe : toutes les rubriques, dont AP & Sport et Interdisciplinaires.'],
+  ['ecole', 'École', '390 € / an', 'Toutes les classes de l’école : toutes les rubriques, compteur de pas et défis.'],
+  ['parent', 'Parent', 'Inclus', 'Avec l’offre École ou Classe : saisie des pas seulement.'],
+  ['club', 'Club ou structure', '490 € / an', '2 licences Coach et la gestion du club : agenda commun, défis, classements, événements et messages.']];
 function tarifsHTML(){
   return `<div class="pane dense" style="margin-top:8px"><h4>Offres et tarifs</h4>
-    <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' ? '' : `<button class="btn sm" data-a="devis" data-v="${k}">Demander un devis</button>`}</div>`).join('')}</div>
-    <p class="ztxt" style="margin:6px 0 0">Dirigeant : inclus dans la licence Club (gestion de l'agenda club, des défis, des événements et des messages). Les tarifs sont sur devis ; la licence est activée par l'administrateur pour la durée prévue.</p></div>`;
+    <div class="tarifs">${TARIFS.map(([k, l, p, d]) => `<div class="tarif ${k}"><b>${l}</b><span class="tprix">${p}</span><small>${d}</small>${k === 'basique' || k === 'parent' ? '' : `<button class="btn sm" data-a="devis" data-v="${['classe','ecole'].includes(k) ? 'autre' : k}">Demander un devis</button>`}</div>`).join('')}</div>
+    <p class="ztxt" style="margin:6px 0 0">Prix indicatifs par an. La licence est activée par l’administrateur, sur devis, pour la durée prévue.</p></div>`;
 }
 function openDevis(offre){
   const mail = CFG.contactDevis || CFG.contactRgpd || '';
   openModal(`<h3>Demande de devis</h3><div class="frm dense">
     <div class="two"><div class="field"><label>Nom</label><input id="dv-nom" value="${esc(me.name || '')}"></div><div class="field"><label>E-mail de réponse</label><input id="dv-mail" type="email" value="${esc(ui.myEmail || '')}"></div></div>
-    <div class="two"><div class="field"><label>Offre</label><select id="dv-offre">${[['standard','Premium'],['coach','Coach'],['club','Club'],['autre','Autre / je ne sais pas']].map(([k, l]) => `<option value="${k}" ${k === offre ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="two"><div class="field"><label>Offre</label><select id="dv-offre">${[['standard','Premium'],['coach','Coach · Maison Sport Santé'],['club','Club ou structure'],['autre','Classe, École ou autre']].map(([k, l]) => `<option value="${k}" ${k === offre ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="field"><label>Nombre de licences ou de membres</label><input id="dv-nb" type="number" min="1" max="10000" value="1"></div></div>
     <div class="field"><label>Club ou structure (facultatif)</label><input id="dv-struct" maxlength="160"></div>
     <div class="field"><label>Message (facultatif)</label><textarea id="dv-msg" rows="3" maxlength="2000"></textarea></div>
@@ -5541,6 +5563,30 @@ document.addEventListener('click', e => {
   render();
   const n = document.querySelector(`[data-a="k3fold"][data-v="${k}"]`); if (n){ const s = n.closest('.side'); if (s) s.scrollTop = top; n.focus({preventScroll:true}); }
 });
+/* ===================== Kit 3S : écran de choix commun (ajout de séance et bibliothèque) ===================== */
+function k3PickHTML(lib, okInd){
+  const b = (k, attrs, label, small, ic) => `<button type="button" class="bp" style="--c:${SPORTS[k] ? SPORTS[k].color : '#475569'};--b:${SPORTS[k] ? SPORTS[k].bg : '#eef2f6'}" ${attrs}>${ic || icon(k, 30)}<b>${label}</b>${small ? `<small>${small}</small>` : ''}</button>`;
+  const types = ['strength', ...K3_ACT].map(k => b(k, lib ? `data-a="k3lib" data-v="${k}"` : k === 'strength' ? `data-a="pksp" data-v="${k}"` : `data-a="k3open" data-m="act" data-v="${k}"`, SPORTS[k].label)).join('');
+  return `<div class="k3frame"><div class="k3pk">${types}</div><div class="k3pk two">
+      ${b('x', `data-a="newindispo" ${okInd ? '' : 'disabled title="Seule la personne concernée peut déclarer ses indisponibilités"'}`, 'Indisponibilités', 'blessure, maladie, déplacement…', '<span class="bpi">🚫</span>')}
+      ${b('x', 'data-a="newplan"', 'Plan d’entraînement', has('plans') ? 'sur plusieurs semaines' : 'consulter les plans', '<span class="bpi">📅</span>')}</div></div>
+    <div class="k3frame alt"><div class="k3pk three">${[['routine', 'Routine', 'sur une période'], ['dsport', 'Défi sport du jour', '5 minutes'], ['dsante', 'Défi santé du jour', 'eau, sommeil, écrans…']].map(([m, l, d]) => b(m, `data-a="k3open" data-m="${m}" data-v="${m}"`, l, d)).join('')}</div></div>`;
+}
+/* bibliothèque : même écran de choix, puis le contenu du type choisi */
+function k3LibView(aid){
+  if (!ui.libType) return `<div class="k3lib">${k3PickHTML(true, canIndispo(aid))}</div>`;
+  const k = ui.libType, back = '<div style="margin:0 0 8px"><button class="btn sm" data-a="k3lib" data-v="">← Retour au choix</button></div>';
+  if (k === 'strength'){ ui.lf = ui.lf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''}; return back + libSessionsView(aid); }
+  return `${back}<div class="pane dense"><h4>${icon(k, 16)} ${SPORTS[k].label} : activités proposées</h4>
+    <ul class="k3list">${K3_EX[k].map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
+    <p class="ztxt">${esc(K3_NOTE)}</p><button class="btn primary" data-a="k3open" data-m="act" data-v="${k}">＋ Ajouter à l’agenda</button></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'k3lib'){ ui.libType = b.dataset.v || null; if (ui.libType === 'strength') ui.lf = Object.assign({cat:'all', int:'all', lvl:'all', dur:'all', q:''}, ui.lf, {sport:'strength'}); render(); window.scrollTo(0, 0); return; }
+  if (a === 'tab' && b.dataset.v === 'biblio') ui.libType = null;
+  if (ui.tab === 'biblio' && !b.closest('.modal') && ['newindispo', 'newplan', 'k3open'].includes(a)) pendingDate = todayStr();
+}, true);
 function sideNav(){
   const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
@@ -5632,7 +5678,7 @@ function athleteView(){
   } else if (ui.tab === 'biblio'){
     if (!['seances','plans','exercices'].includes(ui.bsub)) ui.bsub = 'seances';
     body = subNav('bsub', [['seances','Séances types'],['plans','Plans'],['exercices','Exercices']]) +
-      (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + libSessionsView(aid));
+      (ui.bsub === 'accueil' ? libHomeView() : ui.bsub === 'astuces' ? tipsView() : ui.bsub === 'plans' ? (has('plans') ? '' : '<div class="lockbox sm"><b>👀 Plans en consultation</b><span>Avec l\'offre Basic, vous pouvez consulter tous les plans proposés. Pour les ajouter à votre agenda, passez à l\'offre Premium. <a href="#" data-a="upgrade" data-v="standard">Passer en Premium</a></span></div>') + pwView(aid) : ui.bsub === 'exercices' ? (has('exercises') ? '' : lockBox('exercises', true)) + exercisesView() : (has('library') ? '' : lockBox('library', true)) + k3LibView(aid));
     if (!has('library')) body = subNav('bsub', [['seances','Bibliothèque']]) + libPromoView();
   } else if (ui.tab === 'mental'){
     body = mentalView(aid);
@@ -5783,7 +5829,7 @@ function weekSide(aid){
   const tsr = weekTSS(aid, ui.week, 'realise'), tsp = weekTSS(aid, ui.week, 'prevu');
   return `<div class="wsh">Total semaine</div>
     <table class="wcmp"><thead><tr><th></th><th class="wr">Réalisé</th><th class="wp">Prévu</th></tr></thead><tbody>
-      ${usedKeys(real.t, plan.t).map(sp => row(`${icon(sp, 11)} ${SPORTS[sp].label}`, dz(spT(real.t, sp)), dz(spT(plan.t, sp)), 'wsp', `color:${SPORTS[sp].ink}`)).join('')}
+      ${[...new Set(['strength', ...K3_ACT, ...usedKeys(real.t, plan.t)])].map(sp => row(`${icon(sp, 11)} ${SPORTS[sp].label}`, dz(spT(real.t, sp)), dz(spT(plan.t, sp)), 'wsp', `color:${SPORTS[sp].ink}`)).join('')}
       ${row('Total', dz(R), dz(P), 'wtot')}
       ${row('Séances', ob.filter(isDone).length, ob.length)}
       ${fac.length ? row('Facultatives', fac.filter(isDone).length, fac.length) : ''}
@@ -9614,13 +9660,7 @@ function openNewChooser(step){
       ${ui.newSport === 'bike' ? '<button class="bo bo-route" data-a="newroute"><span class="boi">🗺️</span><b>Parcours</b><small>tracer sur la carte, fichier GPX</small></button>' : ''}
       <button class="bo bo-lib ${has('createLib') ? '' : 'bo-lock'}" data-a="newlib"><span class="boi">📚</span><b>Bibliothèque${has('createLib') ? '' : ' 🔒'}</b><small>${has('createLib') ? 'partir d\'une séance type' : 'avec l\'abonnement Premium'}</small></button>
     </div>${foot}`, true); }
-  openModal(`${head(false)}<div class="sect">Que voulez-vous ajouter ?</div>
-    <div class="bigpick four">${['strength'].map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="pksp" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}${K3_ACT.map(k => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="k3open" data-m="act" data-v="${k}">${icon(k, 34)}<b>${SPORTS[k].label}</b></button>`).join('')}</div>
-    <div class="bigpick">${[['routine', 'routine', 'Routine', 'sur une période : exercices ou vidéos'], ['dsport', 'dsport', 'Défi sport du jour', '5 minutes'], ['dsante', 'dsante', 'Défi santé du jour', 'eau, sommeil, écrans, mouvement…']].map(([m, k, l, d]) => `<button class="bp" style="--c:${SPORTS[k].color};--b:${SPORTS[k].bg}" data-a="k3open" data-m="${m}" data-v="${k}">${icon(k, 28)}<b>${l}</b><small>${d}</small></button>`).join('')}</div>
-    <div class="bigpick">
-      <button class="bp bp-off" data-a="newindispo" ${okInd ? '' : 'disabled title="Seul le sportif peut déclarer ses indisponibilités"'}><span class="bpi">🚫</span><b>Indisponibilité</b><small>blessure, maladie, déplacement…</small></button>
-      <button class="bp bp-plan" data-a="newplan"><span class="bpi">📅</span><b>Plan d'entraînement</b><small>${has('plans') ? 'appliquer un plan sur plusieurs semaines' : 'consulter les plans'}</small></button>
-    </div>${foot}`, true);
+  openModal(`${head(false)}<div class="sect">Que voulez-vous ajouter ?</div>${k3PickHTML(false, okInd)}${foot}`, true);
 }
 // 1er écran (CAP, vélo, natation) : temps total de la séance — saisie manuelle (go = 'nsfdurgo') ou bibliothèque (go = 'libdurgo')
 const DUR_CHIPS = {strength:[1200, 1800, 2700, 3600, 4500, 5400], run:[1800, 2700, 3600, 4500, 5400, 7200], bike:[2700, 3600, 5400, 7200, 10800, 14400], swim:[1800, 2700, 3600, 4500, 5400]};
@@ -10460,10 +10500,12 @@ function confirmBox(text, fn){
 let pendingDate = null;
 
 /* ===================== KIT 3S : activités, routines, défis du jour ===================== */
-const K3_ACT = ['balance', 'health', 'chair'];
+const K3_ACT = ['balance', 'health', 'chair', 'walk'];
 const K3_NOTE = 'Chacun fait à sa mesure : assis, debout, avec un appui, ou passe son tour. Arrêtez en cas de douleur, de malaise ou d\'essoufflement inhabituel.';
 // Exercices proposés : [titre, dose]
 const K3_EX = {
+  walk: [['Marche tranquille', '10 min'], ['Marche active (on peut encore parler)', '15 min'], ['Marche nordique avec bâtons', '20 min'], ['Marche en groupe', '30 min'],
+    ['Montée d’escaliers à son rythme', '5 min'], ['Trajet à pied du quotidien', '10 min']],
   balance: [['Debout sur un pied (avec appui)', '3 × 20 s par pied'], ['Marche talon-pointe', '5 allers'], ['Transfert de poids d\'un pied à l\'autre', '2 × 10'], ['L\'arbre', '30 s par pied'],
     ['L\'avion', '20 s par pied'], ['Monter sur la pointe des pieds', '2 × 12'], ['Marche en arrière près d\'un mur', '4 allers'], ['Attraper un foulard en équilibre', '10 attrapés']],
   health: [['Marche sur place', '2 min'], ['Cercles d\'épaules', '10 dans chaque sens'], ['Se lever d\'une chaise', '2 × 8'], ['Pompes contre le mur', '2 × 8'],
@@ -10579,7 +10621,7 @@ function k3CardHTML(s){
   return `<div class="k3card">${v.map(x => `<figure><video controls playsinline preload="none" src="videos/${x.id}.mp4" poster="videos/${x.id}.jpg"></video><figcaption>${esc(x.t)}</figcaption></figure>`).join('')}<p class="ztxt k3safe">🛟 ${esc(K3_NOTE)}</p></div>`;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a.slice(0, 2) !== 'k3') return;
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (!['k3open','k3go','k3wd','k3ex','k3vid','k3tab','k3preset','k3cat','k3defi','k3add'].includes(a)) return;
   const v = b.dataset.v, K = ui.k3;
   if (a === 'k3open') return k3Open(b.dataset.m, v);
   if (!K) return;
@@ -10619,13 +10661,30 @@ const R3 = [
 const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']]; return {
   rout: [['s-routines', 'Routines'], ['s-videos', 'Pauses actives']],
   pas: [['u-teams', 'Créer les équipes'], ['u-compose', 'Composer les équipes'], ['p-challenges', 'Créer les challenges'], ['p-composech', 'Composer les challenges'], ['pas', 'Saisie des pas'], ['k-feuilles', 'Importer les pas'], ['classement', 'Résultats challenges'], ['podium', 'Résultats animations'], ['medailles', 'Classement médailles']],
-  sport: [['a-sport', 'Séances sport'], ['seances', 'Générateur de séances'], ['a-cycles', 'Cycles'], ['cycles', 'Planificateur de cycle'], ['srav', 'Savoir rouler à vélo']],
+  sport: [['a-sport', 'Séances sport'], ['a-cycles', 'Cycles'], ['srav', 'Savoir rouler à vélo']],
   nutri: q('h-nutri'), addic: q('h-ecran'), mental: q('h-mental'), qsed: q('h-sed'),
   tests: [['h-tests', 'Bibliothèque'], ['h-tests-imp', 'Import'], ['h-tests-res', 'Résultats']],
   memo: [['paires', 'Paires'], ['suite', 'Suite de couleurs'], ['mots', 'Liste de mots'], ['geste', 'Mémoire en mouvement'], ['fiches', 'Fiches à imprimer']],
-  defis: [['d-cal', 'Défis santé et AP'], ['d-pas', 'Challenge pas'], ['d-coop', 'Coopération classe'], ['d-inter', 'Défi écoles : choix'], ['d-inter-r', 'Défi écoles : résultats'], ['d-cc2s', 'Défi CC2S : inscription'], ['d-cc2s-r', 'Défi CC2S : en cours']],
-  inter: [['routines', 'Routines'], ['i-lecons', 'Leçons'], ['i-fr', 'Générateurs par discipline'], ['i-maths', 'Mathématiques'], ['i-ang', 'Anglais'], ['i-svt', 'SVT'], ['i-hist', 'Histoire'], ['i-geo', 'Géographie'], ['i-emc', 'EMC'], ['i-arts', 'Arts'], ['i-mus', 'Musique'], ['i-jeux', 'Jeux'], ['apq-maths', 'Maths à projeter'], ['apq-ang', 'Anglais à projeter']]
+  defis: [['d-cal', 'Défi santé du jour'], ['d-pas', 'Challenge du pas'], ['d-coop', 'Défi coopération classe'], ['d-inter', 'Défi d’écoles'], ['d-cc2s', 'Défis CC2S']],
+  inter: [['routines', 'Routines'], ['i-jeux', 'Fiches'], ['i-lecons', 'Leçons']]
 }; })();
+/* onglets rangés sur plusieurs lignes, et seconde rangée propre à certains onglets */
+const R3ROWS = {pas: [['u-teams', 'u-compose', 'p-challenges', 'p-composech'], ['pas', 'k-feuilles'], ['classement', 'podium', 'medailles']]};
+const R3SUB = {
+  'd-inter': [['d-inter', 'Choix des défis'], ['d-inter-r', 'Résultats et badges']],
+  'd-cc2s': [['d-cc2s', 'Inscription'], ['d-cc2s-r', 'Résultats en cours']],
+  'i-jeux': [['i-jeux', 'Jeux'], ['apq-maths', 'Maths à projeter'], ['apq-ang', 'Anglais à projeter']],
+  'i-lecons': [['i-lecons', 'Bibliothèque'], ['i-fr', 'Générateurs par discipline'], ['i-maths', 'Mathématiques'], ['i-ang', 'Anglais'], ['i-svt', 'SVT'], ['i-hist', 'Histoire'], ['i-geo', 'Géographie'], ['i-emc', 'EMC'], ['i-arts', 'Arts'], ['i-mus', 'Musique']]
+};
+const r3Main = (k, p) => (R3K[k] || []).find(x => x[0] === p || (R3SUB[x[0]] || []).some(y => y[0] === p));
+function r3TabsHTML(k, page){
+  const kids = R3K[k] || []; if (kids.length < 2) return '';
+  const main = r3Main(k, page), btn = ([p, lb], on, cls) => `<button class="${cls || ''} ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} data-a="r3open" data-v="${k}:${p}">${lb}</button>`;
+  const one = x => btn(x, main && main[0] === x[0]);
+  const rows = R3ROWS[k] ? R3ROWS[k].map(r => r.map(p => one(kids.find(x => x[0] === p))).join('')).join('<i class="r3br"></i>') : kids.map(one).join('');
+  const sub = main && R3SUB[main[0]];
+  return rows + (sub ? '<i class="r3br"></i>' + sub.map(x => btn(x, x[0] === page, 'r3sub')).join('') : '');
+}
 const r3Cur = () => { const z = document.getElementById('r3box'); return z && z.classList.contains('on') ? z.dataset.cur : ''; };
 const r3Page = () => r3Cur() ? document.getElementById('r3box').dataset.page : '';
 function r3Menu(l){
@@ -10675,7 +10734,7 @@ function r3Open(v){
     body.innerHTML = `<iframe title="${F[2]}" src="ecole/index.html?u=${encodeURIComponent(me.id || '')}&p=${page}#${page}"></iframe>`;
     r3Status(r3State);
     const fr = body.querySelector('iframe');
-    fr.addEventListener('load', () => { try { const w = fr.contentWindow; w.addEventListener('hashchange', () => { const p = w.location.hash.slice(1); const own = Object.keys(R3K).find(k => R3K[k].some(x => x[0] === p));
+    fr.addEventListener('load', () => { try { const w = fr.contentWindow; w.addEventListener('hashchange', () => { const p = w.location.hash.slice(1); const own = Object.keys(R3K).find(k => r3Main(k, p));
       if (p && fr.isConnected && p !== z.dataset.page){ if (own) z.dataset.cur = R3S.cur = own; z.dataset.page = p; r3Sync(p); } }); } catch(e){} });
   });
 }
@@ -10700,7 +10759,7 @@ function r3Sync(page){
   const k = (R3K[F[0]] || []).find(x => x[0] === page), t = z.querySelector('.r3ti b');
   if (t) t.textContent = F[2];
   const tabs = z.querySelector('.r3tabs'), kids = R3K[F[0]] || [];
-  if (tabs) tabs.innerHTML = kids.length > 1 ? kids.map(([p, lb]) => `<button class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''} data-a="r3open" data-v="${F[0]}:${p}">${lb}</button>`).join('') : '';
+  if (tabs) tabs.innerHTML = r3TabsHTML(F[0], page);
   z.querySelector('.r3body').classList.toggle('tabbed', kids.length > 1);
   r3Side();
 }
