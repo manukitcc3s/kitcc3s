@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HVhu0EO7mQijl/qMYk7jJoskC2vO9v65fL2ITaRuocA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Ijcl/DPPxuSlrv3guzha9OS+30BG4VaJbZRHl5pcu8I='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -754,6 +754,14 @@ aside.side .sframe .snav.on .sic{background:var(--fb)!important}
 .k3list span{color:#5b6b7c;white-space:nowrap}
 #r3box .r3tabs .r3sub{font-size:.78rem;font-weight:500;padding:5px 10px}
 @media (min-width:1181px){.agrow{grid-template-columns:minmax(0,1fr) 224px!important}.agrow .ag{grid-template-columns:repeat(7,minmax(86px,1fr))}.agrow .wside table{width:100%;font-size:.76rem}.agrow .wside th,.agrow .wside td{padding-left:3px;padding-right:3px;white-space:nowrap}}
+@media (max-width:760px){#r3box.on{bottom:calc(58px + env(safe-area-inset-bottom))!important;height:auto!important}.botnav{z-index:350!important}}
+.mdrawer{position:fixed;inset:0;z-index:400}
+.mdrawer .mdback{position:absolute;inset:0;background:rgba(8,16,30,.55)}
+.mdrawer aside.side{display:flex!important;position:absolute!important;top:0;bottom:0;left:0;width:min(86vw,320px);max-height:none!important;overflow:auto;border-radius:0 16px 16px 0;padding:calc(10px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom))}
+.mdrawer aside.side>*{flex:0 0 auto}
+.mdrawer .snav{min-height:42px}
+.mdrawer .mdx{background:#24385a;color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+@media (min-width:761px){.mdrawer{display:none}}
 .botnav{display:none}
 @media (max-width:760px){
   .tabs{display:none}
@@ -5587,6 +5595,23 @@ document.addEventListener('click', e => {
   if (a === 'tab' && b.dataset.v === 'biblio') ui.libType = null;
   if (ui.tab === 'biblio' && !b.closest('.modal') && ['newindispo', 'newplan', 'k3open'].includes(a)) pendingDate = todayStr();
 }, true);
+/* ----- menu complet sur téléphone ----- */
+function mMenuClose(){ const d = document.querySelector('.mdrawer'); if (d) d.remove(); }
+function mMenuDraw(){
+  let d = document.querySelector('.mdrawer');
+  if (!d){ d = document.createElement('div'); d.className = 'mdrawer'; document.body.appendChild(d); }
+  const y = d.querySelector('aside') ? d.querySelector('aside').scrollTop : 0;
+  d.innerHTML = `<div class="mdback" data-a="mclosemenu"></div><aside class="side" aria-label="Menu"><button type="button" class="mdx" data-a="mclosemenu">✕ Fermer le menu</button>${sideNav()}</aside>`;
+  d.querySelector('aside').scrollTop = y;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'mmenu'){ document.querySelector('.mdrawer') ? mMenuClose() : mMenuDraw(); return; }
+  if (!document.querySelector('.mdrawer') && !b.closest('.botnav')) return;
+  if (a === 'k3fold') return void setTimeout(mMenuDraw, 0);
+  if (a === 'tab' && typeof r3Cur === 'function' && r3Cur()) r3Close();
+  setTimeout(mMenuClose, 0);
+}, true);
 function sideNav(){
   const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
   const first = String(me.name || '').trim().split(/\s+/)[0] || '';
@@ -5697,8 +5722,8 @@ function athleteView(){
   } else body = weekPage(aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio'],...(hasClub ? [['club','🏟️','Club']] : []),['param','⚙️','Réglages']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
-      `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${clubAcc || !r3List().length ? '' : '<button data-a="r3open"><span class="bi">🧭</span><span class="bl">Santé</span></button>'}</nav>`;
+    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
+      `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${false ? '' : '<button data-a="mmenu" aria-haspopup="true"><span class="bi">☰</span><span class="bl">Menu</span></button>'}</nav>`;
 }
 
 function monthNav(){
