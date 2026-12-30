@@ -744,7 +744,7 @@ async function pdfGo(){
   render();
 }
 function viewWeek(){
-  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves dans « Projets › Challenges pas › Élèves ».</div></div>`;
+  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer et composer une équipe », étape « ① Inscrire ».</div></div>`;
   const p = weekPlayer(), ps = filteredPlayers(), days = weekDates();
   if (!p) return `<section class="panel wk">${weekFilters()}<div class="empty"><strong>Aucun joueur pour ce filtre</strong>Change le filtre ou clique sur « Tout afficher ».</div></section>`;
   const idx = ps.indexOf(p);
@@ -817,7 +817,7 @@ function entryRow(p, d){
 }
 function viewManual(){
   const e = ui.entry, d = e.date;
-  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves dans « Projets › Challenges pas › Élèves ».</div></div>`;
+  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer et composer une équipe », étape « ① Inscrire ».</div></div>`;
   const groups = groupsForEntry();
   return `<section class="panel">
     <div class="daybar">
@@ -7188,7 +7188,7 @@ function viewLibrary(key, o){
   <div class="lbwrap ${o.solo ? 'solo' : ''}"><section class="lbbox lbres"><h3 class="lbbh">Résultats <small>${L.length}</small></h3><ul class="lblist" role="listbox" aria-label="Fiches">${L.map(it => { const ok = isValid(it.id); return `<li><button class="lbrow ${z.sel === it.id ? 'on' : ''} ${ok ? '' : 'nv'}" data-act="lb-sel" data-key="${key}" data-id="${it.id}" role="option" aria-selected="${z.sel === it.id}">
       <span class="lbtop"><strong>${esc(it.t)}</strong>${ok ? '<span class="vok">Validée</span>' : '<span class="vno">Non validée</span>'}</span><span class="lbres">${esc(it.resume || '')}</span>
       <span class="ktags"><span class="tag">${esc(LIB_TYPES[it.type])}</span>${(it.cyc || []).map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}${it.min ? `<span class="tag">${it.min} min</span>` : ''}${offList().includes(it.id) ? '<span class="tag off">hors ligne</span>' : ''}</span></button>${o.solo && F2_TYPES.includes(it.type) ? `<div class="row lbsolo">${it.type === 'jsed' || it.dia ? `<button class="btn gold sm" data-act="dia-open" data-id="${it.id}">▶ Lancer le diaporama</button>` : ''}<a class="btn ghost sm" href="${esc(f2path(it, 'pdf'))}" download target="_blank" rel="noopener">PDF</a><a class="btn ghost sm" href="${esc(f2path(it, 'odp'))}" download>Impress</a></div>` : ''}</li>`; }).join('') || '<li class="empty"><strong>Aucune fiche</strong>Changez la recherche ou les filtres.</li>'}</ul></section>
-  ${o.solo ? '' : `<section class="lbbox lbdetail"><h3 class="lbbh">Aperçu de la fiche</h3>${sel ? libDetail(sel) : '<p class="muted">Choisissez une fiche dans la liste.</p>'}</section>`}</div>`;
+  ${o.solo ? '' : `<section class="lbbox lbdetail"><h3 class="lbbh">Aperçu de la fiche</h3>${sel ? libDetail(sel) : '<p class="muted">Choisissez une fiche dans la liste.</p>'}</section>`}</div>${lbPopHTML()}`;
 }
 function libDetail(it){
   const ok = isValid(it.id), saved = offList().includes(it.id);
@@ -7222,7 +7222,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t) return; const d = t.dataset;
   switch (d.act){
-    case 'lb-sel': ui.lb[d.key].sel = d.id; render(); if (innerWidth < 900){ const el = document.querySelector('.lbdetail'); if (el) el.scrollIntoView({behavior: 'smooth'}); } break;
+    case 'lb-sel': ui.lb[d.key].sel = d.id; ui.lbPop = ui.tab === 'a-recre' ? d.id : null; render(); if (innerWidth < 900){ const el = document.querySelector('.lbdetail'); if (el) el.scrollIntoView({behavior: 'smooth'}); } break;
     case 'lb-f': { const f = ui.lb[d.key].f; f[d.k] = String(f[d.k] || '') === d.v ? '' : d.v; render(); break; }
     case 'lb-unf': ui.lb[d.key].f[d.k] = ''; render(); break;
     case 'lb-clear': ui.lb[d.key].f = {}; ui.lb[d.key].q = ''; render(); break;
@@ -8689,6 +8689,20 @@ document.addEventListener('drop', e => {
 /* ---------- Démarrage ---------- */
 /* Crochet de rendu hors ligne (utilisé pour fabriquer les vidéos côté serveur) */
 window.__oiscl = {mods: () => ({EXOS, generateSheet, generateSession, ACTIVITES, FAMILLES, filterActs, MATERIEL, schemaSVG, FIG}), VW, VH, SCENES, drawVideoFrame, podiumItems, ui, makeEvents, preloadLogos, load: d => { state = normalize(d); }};
+/* Récrés actives : l'aperçu de la fiche s'ouvre dans une fenêtre */
+function lbPopHTML(){
+  if (!ui.lbPop || ui.tab !== 'a-recre') return '';
+  const it = libItem(ui.lbPop); if (!it) return '';
+  return `<div class="lbpop" data-act="lb-popx"><div class="lbpopw" role="dialog" aria-modal="true" aria-label="Aperçu de la fiche" data-act="lb-popin"><header><h3>Aperçu de la fiche</h3><button class="btn sm" data-act="lb-popx">Fermer ✕</button></header><div class="lbpopc">${libDetail(it)}</div></div></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-act="lb-popx"]');
+  /* un clic dans la fenêtre ne la ferme pas : seuls le fond et le bouton le font */
+  if (!t || (t.classList.contains('lbpop') && e.target !== t)) return;
+  ui.lbPop = null; render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.lbPop){ ui.lbPop = null; render(); } });
+render = (f => (...a) => { if (ui.tab !== 'a-recre') ui.lbPop = null; return f(...a); })(render);
 /* compteur de pas : 4 animations par équipe (classement, tour du monde, premier à X pas, barre des 5 000) */
 ui.ka = {k: 'classement', cible: 100000};
 function kaTeams(){ return allTeamTotals().slice().sort((a, b) => b.total - a.total); }

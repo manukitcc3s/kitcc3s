@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-wYGtayg2XMAs11qdIBYqPB1oj9rc7GBCRqELUG/2QJQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-IL6zKEOZEfkP+bW3eZX3VgZta0PBqxuYS6h/b0DEkC4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1924,7 +1924,21 @@ html:has(.modal-bg){overflow:hidden}
 #r3box .r3tabs .k3pasf button.on,#r3box .r3tabs .k3pass button.on{font-size:14px;padding:9px 12px}
 .k3pass{display:flex;gap:6px;margin-top:8px}
 #r3box .r3tabs .k3pass button{flex:0 0 auto}
-#r3box.k3eqmode .k3pas,#r3box.k3eqmode .k3pass{display:none}
+.k3open{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;color:inherit}
+.k3open small{display:block}
+#k3pv{position:fixed;inset:0;z-index:2147483000;background:rgba(15,33,48,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+.k3pvw{background:#fff;border-radius:16px;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.k3pvw>header,.k3pvw>footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px}
+.k3pvw>header{border-bottom:1px solid #e3e8ee}
+.k3pvw>footer{border-top:1px solid #e3e8ee}
+.k3pvw h3{margin:0}
+.k3pvc{overflow:auto;padding:10px 14px}
+.k3pvc svg{width:100%;height:auto;border:1px solid #e3e8ee;border-radius:8px}
+.k3grp{margin-bottom:12px}
+#r3box .k3grp{--fam:#6b3fd0;display:block;max-height:none;overflow:visible;padding:0}
+#r3box .k3grp button{border:2px solid transparent;border-radius:10px;padding:9px 12px;font:600 14px inherit;font-family:inherit;flex:1 1 auto;background:color-mix(in srgb,var(--fam) 12%,#fff);color:var(--fam);cursor:pointer}
+#r3box .k3grp button.on{background:var(--fam);color:#fff}
+#r3box .k3grp .k3pass button{flex:0 0 auto}
 .k3f3{display:flex;gap:8px 18px;flex-wrap:wrap;width:100%;margin-top:6px;align-items:center}
 .k3fb3{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .k3fb3 b{font-size:13px}
@@ -5829,7 +5843,8 @@ document.addEventListener('click', e => {
 function k3PickHTML(lib, okInd){
   const b = (k, attrs, label, small, ic) => `<button type="button" class="bp" style="--c:${SPORTS[k] ? SPORTS[k].color : '#475569'};--b:${SPORTS[k] ? SPORTS[k].bg : '#eef2f6'}" ${attrs}>${ic || icon(k, 30)}<b>${label}</b>${small ? `<small>${small}</small>` : ''}</button>`;
   const types = ['strength', ...K3_ACT].map(k => b(k, lib ? `data-a="k3lib" data-v="${k}"` : k === 'strength' ? `data-a="pksp" data-v="${k}"` : K3W_GYM[k] ? `data-a="k3w" data-v="${k}"` : `data-a="k3open" data-m="act" data-v="${k}"`, SPORTS[k].label)).join('');
-  return `<div class="k3frame">${me && me.license === 'ecole' ? '' : `<div class="k3pk">${types}</div>`}<div class="k3pk two">
+  const ec = me && me.license === 'ecole';
+  return `<div class="k3frame" ${ec ? 'hidden style="display:none"' : ''}><div class="k3pk">${types}</div><div class="k3pk two">
       ${b('x', `data-a="newindispo" ${okInd ? '' : 'disabled title="Seule la personne concernée peut déclarer ses indisponibilités"'}`, 'Indisponibilités', 'blessure, maladie, déplacement…', '<span class="bpi">🚫</span>')}
       ${b('x', 'data-a="newplan"', 'Plan d’entraînement', has('plans') ? 'sur plusieurs semaines' : 'consulter les plans', '<span class="bpi">📅</span>')}</div></div>
     <div class="k3frame alt"><div class="k3pk three">${[['routine', 'Routine', 'sur une période'], ['dsport', 'Défi sport du jour', '5 minutes'], ['dsante', 'Défi santé du jour', 'eau, sommeil, écrans…']].map(([m, l, d]) => b(m, `data-a="k3open" data-m="${m}" data-v="${m}"`, l, d)).join('')}</div></div>`;
@@ -12732,8 +12747,21 @@ function k3pInter(){
   const L = SRC.map((x, i) => [x, i]).filter(([x]) => (!disc || x[0] === disc) && (!niv || x[1] === niv));
   k3Screen('inter', 'Interdisciplinaires', 'inter', `${big}<nav class="k3disc" aria-label="Disciplines"><button type="button" style="--d:#14233a" class="${disc ? '' : 'on'}" data-a="k3i-disc" data-v="">Toutes</button>${K3INTER.map(([k, l, c]) => `<button type="button" style="--d:${c}" class="${k === disc ? 'on' : ''}" data-a="k3i-disc" data-v="${k}">${l}</button>`).join('')}</nav>
     <div class="k3dbox" style="--d:${disc ? K3INTER.find(x => x[0] === disc)[2] : '#14233a'}"><div class="k3chips" role="group" aria-label="Niveau">${K3IN_N.map(([v, l]) => `<button type="button" class="${niv === v ? 'on' : ''}" data-a="k3i-niv" data-v="${v}">${l}</button>`).join('')}</div>
-    <ul class="k3rows">${L.map(([x, i]) => { const d = k3Sheet(mode, i), D = K3INTER.find(y => y[0] === d.disc); return `<li class="k3cod"><details><summary><b>${esc(d.t)}</b><small>${D[1]} · ${K3LVL.find(y => y[0] === d.lv)[1]}</small></summary>${d.blocks.map(([h, v]) => `<h4>${h}</h4>${v.map(z => `<p>${esc(z)}</p>`).join('')}`).join('')}${d.ans ? `<p class="k3ans"><b>Réponses (enseignant) :</b> ${esc(d.ans)}</p>` : ''}</details><div class="k3f3">${k3Fbtns('k3sh', `${mode}|${i}`, mode === 'fiches' ? 'Fiche' : 'Leçon')}</div></li>`; }).join('')}</ul></div>`);
+    <ul class="k3rows">${L.map(([x, i]) => { const d = k3Sheet(mode, i), D = K3INTER.find(y => y[0] === d.disc); return `<li class="k3cod"><button type="button" class="k3open" data-a="k3pv" data-v="${mode}|${i}" aria-haspopup="dialog"><b>${esc(d.t)}</b><small>${D[1]} · ${K3LVL.find(y => y[0] === d.lv)[1]} · voir l’aperçu</small></button><div class="k3f3">${k3Fbtns('k3sh', `${mode}|${i}`, mode === 'fiches' ? 'Fiche' : 'Leçon')}</div></li>`; }).join('')}</ul></div>`);
 }
+/* aperçu dans une fenêtre : la page telle qu'elle sera imprimée */
+function k3PvClose(){ const e = document.getElementById('k3pv'); if (e) e.remove(); }
+async function k3PvOpen(mode, i){
+  k3PvClose(); await k3LoadLogo(); const d = k3Sheet(mode, i);
+  const e = document.createElement('div'); e.id = 'k3pv';
+  e.innerHTML = `<div class="k3pvw" role="dialog" aria-modal="true" aria-label="Aperçu"><header><h3>Aperçu : ${esc(d.t)}</h3><button class="btn sm primary" data-a="k3pv-x">Fermer ✕</button></header>
+    <div class="k3pvc">${k3SheetPage(mode, d).replace('width="1123" height="794"', 'width="100%"')}${d.ans ? `<p class="k3ans"><b>Réponses (enseignant, non imprimées) :</b> ${esc(d.ans)}</p>` : ''}</div>
+    <footer>${k3Fbtns('k3sh', `${mode}|${i}`, mode === 'fiches' ? 'Fiche' : 'Leçon')}</footer></div>`;
+  e.addEventListener('click', ev => { if (ev.target === e) k3PvClose(); });
+  document.body.appendChild(e);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') k3PvClose(); });
+
 /* boutons choisis, en haut de l'accueil / agenda */
 function k3HomeBar(){
   const old = document.getElementById('k3homebar'); if (old) old.remove();
@@ -12753,7 +12781,9 @@ document.addEventListener('click', e => {
   if (m && K3N.page === 'inter'){ const p = m.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(m.getScreenCTM().inverse()); K3RS.guess = [Math.max(-85, Math.min(85, -q.y)), q.x]; k3Draw(); return; }
   const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v || '';
   const reset = () => { K3RS.show = false; K3RS.guess = null; };
-  if (a === 'k3r-sel'){ K3N.r = v; K3RS.off = 0; reset(); k3Draw(); }
+  if (a === 'k3pv'){ const [m, i] = v.split('|'); k3PvOpen(m, +i); }
+  else if (a === 'k3pv-x') k3PvClose();
+  else if (a === 'k3r-sel'){ K3N.r = v; K3RS.off = 0; reset(); k3Draw(); }
   else if (a === 'k3r-lvl'){ k3Set('lvl', v); reset(); k3Draw(); }
   else if (a === 'k3r-next'){ K3RS.off++; reset(); k3Draw(); }
   else if (a === 'k3r-show'){ K3RS.show = !K3RS.show; k3Draw(); }
@@ -12934,6 +12964,58 @@ function r3Box(){
   if (!z){ z = document.createElement('div'); z.id = 'r3box'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', 'Santé et sédentarité'); document.body.appendChild(z); }
   return z;
 }
+/* ===================== Kit 3S : défis de groupes, mêmes cadres que le compteur de pas ===================== */
+K3PAS[0][1][0][1] = [['u-players', '① Inscrire'], ['u-teams', '② Créer'], ['u-compose', '③ Composer']];
+const K3GRP = [['Équipes et défis', [['Créer et composer une équipe', [['e:u-players', '① Inscrire'], ['e:u-teams', '② Créer'], ['e:u-compose', '③ Composer']], 'eq'], ['Créer et composer un défi', [['param', '① Paramétrer'], ['sel', '② Choisir les défis']]]]],
+  ['Les scores', [['Saisie des scores', [['res', '']]]]],
+  ['Résultats', [['Classement', [['class', '']]], ['Médailles', [['med', '']]], ['En ligne', [['o:defis:d-inter', 'Défis d’écoles'], ['o:defis:d-inter-r', 'Résultats et badges']], 'online']]]];
+function k3GrpCards(cur){
+  const btn = (v, l, on, cls) => `<button type="button" class="${cls || ''} ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} data-a="k3gg" data-v="${v}">${l}</button>`;
+  let steps = null;
+  const frames = K3GRP.map(([t, L]) => `<div class="k3pasf"><small>${t}</small><div>${L.map(([l, S, home]) => { const on = home === cur || S.some(s => s[0] === cur); if (on && S.length > 1) steps = S; return btn(home || S[0][0], l, on); }).join('')}</div></div>`).join('');
+  return `<div class="k3pas">${frames}</div>` + (steps ? `<div class="k3pass">${steps.map(([v, l]) => btn(v, l, v === cur, 'r3sub')).join('')}</div>` : '');
+}
+/* écrans des équipes ouverts depuis les défis de groupes : les cadres des défis restent en haut */
+const k3PasTabsPas = k3PasTabs;
+k3PasTabs = page => K3Back.startsWith('defi|') ? k3GrpCards('e:' + page) : k3PasTabsPas(page);
+function k3GrpScores(){
+  const st = k3DfState('groupes'), teams = k3Teams(), who = [...new Set([...teams.map(t => t.name), ...st.who.split('\n').map(x => x.trim()).filter(Boolean)])];
+  return K3GC.filter(c => st.sel.includes(c.name)).map(c => {
+    const rows = who.map(w => { const s = st.sc[c.name + '|' + w] || {}, t = teams.find(x => x.name === w), n = s.n || (t && t.members.length) || 1; return {w, v: s.p === undefined || s.p === '' ? null : c.per ? Math.floor(s.p / c.per) : Math.round(s.p / n * 100) / 100}; }).filter(r => r.v !== null);
+    rows.forEach(r => r.rang = 1 + rows.filter(o => o.v > r.v).length);
+    return {c, rows: rows.sort((a, b) => a.rang - b.rang)};
+  }).filter(x => x.rows.length);
+}
+const k3pDefiBase = k3pDefi;
+k3pDefi = function(){
+  if (K3N.arg !== 'groupes') return k3pDefiBase();
+  const tab = K3N.tab || 'eq';
+  if (tab === 'class' || tab === 'med'){
+    K3Back = '';
+    const R = k3GrpScores(), empty = '<p>Aucun score pour l’instant : choisissez des défis, puis utilisez « Saisie des scores ».</p>';
+    let body = empty;
+    if (R.length && tab === 'class') body = R.map(({c, rows}) => `<section class="k3group"><h3>${esc(c.name)}</h3><div class="k3scroll"><table class="k3tb"><tr><th>Rang</th><th>Participant</th><th>${c.per ? 'Points' : 'Score par personne'}</th></tr>${rows.map(r => `<tr><td>${r.rang}</td><td>${esc(r.w)}</td><td>${r.v}</td></tr>`).join('')}</table></div></section>`).join('');
+    if (R.length && tab === 'med'){
+      const M = {}; R.forEach(({rows}) => rows.forEach(r => { M[r.w] = M[r.w] || [0, 0, 0]; if (r.rang <= 3) M[r.w][r.rang - 1]++; }));
+      body = `<div class="k3scroll"><table class="k3tb"><tr><th>Participant</th><th>🥇 Or</th><th>🥈 Argent</th><th>🥉 Bronze</th></tr>${Object.entries(M).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2]).map(([w, m]) => `<tr><td>${esc(w)}</td><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join('')}</table></div>`;
+    }
+    return k3Screen('defi', K3DF.groupes.label, K3DF.groupes.icon, `<div class="r3tabs k3grp">${k3GrpCards(tab)}</div><div class="k3body">${body}</div>`);
+  }
+  /* les autres écrans existants, avec les cadres à la place des onglets */
+  K3N.tab = tab === 'eq' ? '' : tab; k3pDefiBase();
+  const box = document.querySelector('#r3box .k3tabs'); if (box) box.outerHTML = `<div class="r3tabs k3grp">${k3GrpCards(tab)}</div>`;
+  const z = document.querySelector('#r3box .k3body');
+  if (z){ const e = z.querySelector('.k3eq'); if (e) e.remove(); const n = z.querySelector('.k3links'); if (n) n.remove(); }
+  K3N.tab = tab === 'eq' ? '' : tab;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a="k3gg"]'); if (!b) return; const v = b.dataset.v;
+  if (v.startsWith('e:')){ K3Back = 'defi|groupes'; r3Open('pas:' + v.slice(2)); }
+  else if (v.startsWith('o:')){ K3Back = 'defi|groupes'; r3Open(v.slice(2)); }
+  else { K3Back = ''; const t = v === 'online' ? 'o' : v;
+    if (t === 'o'){ K3Back = 'defi|groupes'; r3Open('defis:d-inter'); return; }
+    K3N = {page: 'defi', arg: 'groupes', tab: t === 'eq' ? '' : t}; k3Draw(); window.scrollTo(0, 0); }
+});
 function r3Open(v){
   const [cur, sub] = String(v || '').split(':');
   if (cur === 'hub') return r3Hub(sub);
