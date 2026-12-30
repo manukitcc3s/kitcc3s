@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-i+FXsD1fFvUCCsezVJIaRYsUGLBHb8QZ+VR/9O5HWcw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-0cXrIXo8DZl0d3jkj4z+62qd6BnAG/9c4jGjjGOlJVM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1854,6 +1854,49 @@ aside.side .snav .slb{color:inherit!important;flex:1}
 .k3body{border:2px solid var(--fam);border-radius:16px;background:#fff;padding:14px;min-width:0;margin-bottom:16px}
 #r3box .r3body{border:2px solid var(--fam)!important;border-radius:16px!important;background:#fff!important;margin:0 12px 10px 0;overflow:hidden;flex:1;min-height:320px}
 #r3box .r3mob{display:none!important}
+
+.k3wz .mhead{display:flex;align-items:center;gap:10px}.k3wz .mhead h3{flex:1;margin:0}
+.k3steps{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.k3wz h4{margin:6px 0 8px}
+.k3opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.k3opts.small{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.k3opt{display:grid;gap:4px;text-align:left;border:2px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:14px;padding:14px;min-height:56px;cursor:pointer;font-size:15px}
+.k3opts.small .k3opt{text-align:center}.k3opt small{color:var(--muted)}.k3opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.k3step{display:flex;align-items:center;gap:14px;margin-bottom:12px}.k3step b{font-size:20px;min-width:28px;text-align:center}.k3step .btn{min-width:44px;min-height:44px}
+.k3chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.k3chips button{border:1.5px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer}
+.k3chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.k3rows{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.k3rows li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:0 10px}
+.k3rows li>div,.k3rows li>button:not(.btn),.k3rows li>details{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0}
+.k3rows li>details{display:block}.k3rows summary{cursor:pointer;min-height:30px}.k3rows summary small{margin-left:8px}
+.k3rows li>button:not(.btn){border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;font-size:15px}
+.k3rows small{color:var(--muted)}.k3rows.check li>button small{flex:1}
+.k3ck{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:inline-grid;place-items:center;align-self:center;flex:none;font-weight:700}
+.k3rows button.on .k3ck{background:var(--accent);border-color:var(--accent);color:#fff}
+.k3dl{display:flex;gap:6px;flex:none}.k3dl a{border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;color:var(--fam,var(--accent));text-decoration:none}
+.k3foot{position:sticky;bottom:-2px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card,#fff);padding:10px 0}
+.k3ex{display:grid;gap:8px}.k3ex fieldset{display:flex;flex-wrap:wrap;gap:8px;align-items:end;border:1px solid var(--line);border-radius:12px;margin:0;padding:10px;min-width:0}
+.k3ex legend{font-weight:700;font-size:13px}.k3ex select,.k3ex input{min-height:38px}.k3ex>fieldset>select{flex:1 1 220px;min-width:0}
+.k3ex label{display:grid;font-size:12px;color:var(--muted)}.k3ex input{width:76px}
+.k3fl{display:grid;gap:4px;margin:8px 0;font-weight:600}.k3fl input,.k3fl select,.k3fl textarea{min-height:40px;font-weight:400;max-width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px}
+.k3row{margin-bottom:12px}
+.k3group h3{margin:16px 0 4px}
+.k3nt{margin-bottom:0}
+.k3body{background:#fff;border:2px solid color-mix(in srgb,var(--fam,#1E4FD8) 35%,var(--line));border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.k3qq{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:8px 12px;min-width:0}.k3qq legend{font-weight:700;padding:0 4px}
+.k3qq label{display:inline-flex;gap:6px;align-items:center;margin:4px 16px 4px 0;min-height:32px}.k3fb{display:block;color:var(--muted)}
+.k3scroll{overflow-x:auto}.k3tb{border-collapse:collapse;width:100%;font-size:14px}.k3tb th,.k3tb td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.k3tb td[style]{background:linear-gradient(90deg,color-mix(in srgb,var(--fam) 22%,transparent) var(--p),transparent var(--p))}.k3tb input{width:80px;min-height:34px}
+.k3links{display:flex;flex-wrap:wrap;gap:8px}
+.k3big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.k3big button{border:2px solid var(--fam);background:#fff;color:var(--fam);border-radius:12px;padding:12px 6px;font-weight:700;font-size:16px;min-height:48px;cursor:pointer}
+.k3big button.on{background:var(--fam);color:#fff}
+.k3disc{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end}
+.k3disc button{border:2px solid var(--d);border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--d) 14%,#fff);color:var(--d);font-weight:700;padding:9px 12px;min-height:42px;cursor:pointer}
+.k3disc button.on{background:var(--d);color:#fff}
+.k3dbox{background:#fff;border:3px solid var(--d);border-radius:0 14px 14px 14px;padding:10px 14px}
+@media(max-width:600px){.k3rows li{flex-wrap:wrap}.k3rows.check li>button small{flex:1 1 100%}.k3opts{grid-template-columns:1fr}.k3opts.small{grid-template-columns:repeat(3,1fr)}}
 .k3docs{margin-top:14px;background:#fff;border:2px solid color-mix(in srgb,var(--fam) 30%,var(--line));border-radius:14px;padding:0 14px}
 .k3docs summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}.k3docs summary small{font-weight:400;color:var(--muted);margin-left:6px}
 .k3docs ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
@@ -5713,7 +5756,7 @@ document.addEventListener('click', e => {
 /* ===================== Kit 3S : écran de choix commun (ajout de séance et bibliothèque) ===================== */
 function k3PickHTML(lib, okInd){
   const b = (k, attrs, label, small, ic) => `<button type="button" class="bp" style="--c:${SPORTS[k] ? SPORTS[k].color : '#475569'};--b:${SPORTS[k] ? SPORTS[k].bg : '#eef2f6'}" ${attrs}>${ic || icon(k, 30)}<b>${label}</b>${small ? `<small>${small}</small>` : ''}</button>`;
-  const types = ['strength', ...K3_ACT].map(k => b(k, lib ? `data-a="k3lib" data-v="${k}"` : k === 'strength' ? `data-a="pksp" data-v="${k}"` : `data-a="k3open" data-m="act" data-v="${k}"`, SPORTS[k].label)).join('');
+  const types = ['strength', ...K3_ACT].map(k => b(k, lib ? `data-a="k3lib" data-v="${k}"` : k === 'strength' ? `data-a="pksp" data-v="${k}"` : K3W_GYM[k] ? `data-a="k3w" data-v="${k}"` : `data-a="k3open" data-m="act" data-v="${k}"`, SPORTS[k].label)).join('');
   return `<div class="k3frame"><div class="k3pk">${types}</div><div class="k3pk two">
       ${b('x', `data-a="newindispo" ${okInd ? '' : 'disabled title="Seule la personne concernée peut déclarer ses indisponibilités"'}`, 'Indisponibilités', 'blessure, maladie, déplacement…', '<span class="bpi">🚫</span>')}
       ${b('x', 'data-a="newplan"', 'Plan d’entraînement', has('plans') ? 'sur plusieurs semaines' : 'consulter les plans', '<span class="bpi">📅</span>')}</div></div>
@@ -5806,7 +5849,7 @@ const K3H = (() => {
 })();
 const k3Tile = (g, page) => (K3H[g] || []).find(t => t[4].some(x => x[0] === page));
 const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile" ${attrs}><span class="hubic">${k3Svg(ic)}</span><b>${label}</b><small>${desc}</small></button>`;
-const k3Allowed = g => { const L = r3List(); return (K3H[g] || []).filter(t => L.some(x => x[0] === t[0])); };
+const k3AllowedOld = g => { const L = r3List(); return (K3H[g] || []).filter(t => L.some(x => x[0] === t[0])); };
 function k3Tabs(g, btns){ return `<nav class="k3tabs f-${g}" aria-label="${K3G[g][0]}">${btns}</nav>`; }
 /* écran intermédiaire d'une famille */
 const K3DOCS = [["sedentarite", "sedentarite/temps-assis-adulte.odt", "Mon temps assis (adulte)", "Adultes"], ["sedentarite", "sedentarite/sedentarite-eleve.odt", "Ma journée d’élève : assis ou en mouvement ?", "Élèves (cycles 2 et 3, avec l’aide d’un adulte)"], ["sedentarite", "sedentarite/ecrans-famille.odt", "Les écrans à la maison", "Familles"], ["sedentarite", "sedentarite/sedentarite-travail.odt", "Rompre la position assise au travail", "Adultes en activité"], ["sedentarite", "sedentarite/sedentarite-seniors.odt", "Ma journée : bouger après 60 ans", "Seniors"], ["questionnaires", "questionnaires/activite-adulte.odt", "Mon activité physique", "Adultes"], ["questionnaires", "questionnaires/activite-eleve.odt", "Moi et l’activité physique", "Élèves"], ["questionnaires", "questionnaires/motivation.odt", "Ce qui m’aide ou me freine", "Tous publics"], ["questionnaires", "questionnaires/bien-etre.odt", "Mon bien-être ces deux dernières semaines", "Adultes et adolescents"], ["questionnaires", "questionnaires/sommeil.odt", "Mon sommeil", "Tous publics"], ["questionnaires", "questionnaires/alimentation.odt", "Mes habitudes à table", "Tous publics"], ["questionnaires", "questionnaires/satisfaction-cycle.odt", "Mon avis sur le programme", "Fin de cycle"], ["tests-physiques", "tests-physiques/assis-debout-30s.odt", "Lever de chaise en 30 secondes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/appui-unipodal.odt", "Tenir sur un pied", "Tous publics"], ["tests-physiques", "tests-physiques/leve-toi-et-marche.odt", "Se lever, marcher 3 mètres et revenir", "Seniors"], ["tests-physiques", "tests-physiques/marche-6-minutes.odt", "Marche de 6 minutes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/marche-en-ligne.odt", "Marche talon-pointe", "Tous publics"], ["tests-physiques", "tests-physiques/flexion-avant.odt", "Souplesse assise", "Tous publics"], ["tests-physiques", "tests-physiques/mains-dos.odt", "Souplesse des épaules", "Adultes et seniors"], ["tests-physiques", "tests-physiques/flexion-bras.odt", "Flexions de bras en 30 secondes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/marche-sur-place-2min.odt", "Marche sur place pendant 2 minutes", "Seniors et publics peu actifs"], ["tests-physiques", "tests-physiques/saut-longueur.odt", "Saut en longueur sans élan", "Enfants et adultes entraînés"], ["tests-physiques", "tests-physiques/gainage.odt", "Gainage sur les avant-bras", "Adolescents et adultes"], ["tests-physiques", "tests-physiques/sprint-30m.odt", "Vitesse sur 30 mètres", "Enfants et adolescents"], ["tests-physiques", "tests-physiques/lancer-ballon.odt", "Lancer de ballon lesté assis", "Tous publics"], ["sedentarite", "sedentarite/journal-7-jours.odt", "Mon journal de 7 jours", "Tous publics"], ["questionnaires", "questionnaires/avant-de-commencer.odt", "Avant de commencer : faire le point", "Adultes"]];
@@ -5816,7 +5859,7 @@ function k3Docs(g){
   return cats.map(([c, t]) => { const L = K3DOCS.filter(x => x[0] === c);
     return `<details class="k3docs"><summary>📄 ${t} à imprimer <small>${L.length} fiches ODT</small></summary><ul>${L.map(x => `<li><a href="documents/${x[1]}" download>${esc(x[2])}</a><span>${esc(x[3])}</span></li>`).join('')}</ul></details>`; }).join('');
 }
-function r3Hub(g){
+function r3HubOld(g){
   const list = k3Allowed(g); if (!list.length) return r3Close();
   r3Stop();
   const z = r3Box();
@@ -10925,6 +10968,526 @@ const R3 = [
   ['defis', '🏆', 'Défis santé', 'd-cal', 'defi'],
   ['inter', '🧩', 'Interdisciplinaires', 'routines', 'inter']
 ];
+const K3QCM = [{"id": "temps-assis-adulte", "title": "Mon temps assis (adulte)", "who": "Adultes", "intro": "Pour une journée ordinaire des 7 derniers jours, indiquez le temps passé assis dans chaque situation.", "scale": ["< 1 h", "1 à 2 h", "3 à 4 h", "5 h et +"], "parts": [["Temps assis par jour", ["Au travail ou en formation", "Dans les transports", "Pendant les repas", "Devant la télévision", "Devant un ordinateur ou un téléphone pour les loisirs", "À lire ou à d’autres activités calmes"]]], "path": "sedentarite/temps-assis-adulte"}, {"id": "sedentarite-eleve", "title": "Ma journée d’élève : assis ou en mouvement ?", "who": "Élèves (cycles 2 et 3, avec l’aide d’un adulte)", "intro": "Coche la case qui ressemble le plus à ta semaine.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["À l’école", ["Je reste assis longtemps sans bouger en classe", "Je bouge pendant la récréation", "Nous faisons une pause active en classe"]], ["En dehors de l’école", ["Je vais à l’école à pied ou en roulant", "Je joue dehors après l’école", "Je reste devant un écran avant l’école", "Je reste devant un écran pendant les repas", "Je joue à des jeux où l’on bouge"]]], "path": "sedentarite/sedentarite-eleve"}, {"id": "ecrans-famille", "title": "Les écrans à la maison", "who": "Familles", "intro": "À remplir ensemble, en pensant à la dernière semaine.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Nos habitudes", ["La télévision reste allumée sans que personne la regarde", "Les repas se prennent devant un écran", "Les enfants ont un écran dans leur chambre", "Un écran est utilisé dans l’heure avant de dormir", "Nous avons des règles claires sur les écrans", "Nous proposons une activité à la place d’un écran", "Les adultes montrent l’exemple", "Nous faisons une sortie active le week-end"]]], "path": "sedentarite/ecrans-famille"}, {"id": "sedentarite-travail", "title": "Rompre la position assise au travail", "who": "Adultes en activité", "intro": "Indiquez à quelle fréquence cela vous arrive.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Pendant la journée", ["Je me lève au moins une fois par heure", "Je téléphone debout", "Je vais voir un collègue au lieu d’écrire", "Je prends les escaliers", "Je marche pendant la pause de midi", "Je fais des étirements à mon poste"]], ["Autour de moi", ["Des réunions courtes se font debout", "Mon organisation encourage les pauses actives"]]], "path": "sedentarite/sedentarite-travail"}, {"id": "sedentarite-seniors", "title": "Ma journée : bouger après 60 ans", "who": "Seniors", "intro": "Répondez en pensant à une semaine habituelle.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Au quotidien", ["Je reste assis plus d’une heure d’affilée", "Je me lève pendant les publicités ou entre deux activités", "Je marche pour faire des courses", "Je jardine, bricole ou fais le ménage", "Je fais des exercices d’équilibre", "Je fais des exercices de renforcement", "Je sors voir des proches ou participer à un groupe"]]], "path": "sedentarite/sedentarite-seniors"}, {"id": "activite-adulte", "title": "Mon activité physique", "who": "Adultes", "intro": "Pensez aux 4 dernières semaines.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Ce que je fais", ["Je marche au moins 30 minutes dans la journée", "Je fais une activité qui m’essouffle un peu", "Je fais des exercices de force deux fois par semaine", "Je travaille mon équilibre ou ma souplesse", "Je me déplace à pied ou en roulant pour les petits trajets", "Je participe à une activité encadrée"]]], "path": "questionnaires/activite-adulte"}, {"id": "activite-eleve", "title": "Moi et l’activité physique", "who": "Élèves", "intro": "Dis si tu es d’accord.", "scale": ["Pas du tout", "Plutôt non", "Plutôt oui", "Tout à fait"], "parts": [["Ce que je pense", ["J’aime bouger", "Je me sens capable de réussir les jeux proposés", "Je bouge avec des camarades", "Je sais pourquoi bouger est bon pour moi", "J’ai envie d’essayer une nouvelle activité"]], ["Ce que je ressens après", ["Je me concentre mieux", "Je me sens de bonne humeur"]]], "path": "questionnaires/activite-eleve"}, {"id": "motivation", "title": "Ce qui m’aide ou me freine", "who": "Tous publics", "intro": "Dites si ces phrases vous ressemblent.", "scale": ["Pas du tout", "Plutôt non", "Plutôt oui", "Tout à fait"], "parts": [["Ce qui m’aide", ["Être en groupe", "Avoir un objectif", "Voir mes progrès", "Avoir un horaire fixe"]], ["Ce qui me freine", ["Le manque de temps", "La fatigue", "La peur de me faire mal", "Le coût ou l’éloignement"]]], "path": "questionnaires/motivation"}, {"id": "bien-etre", "title": "Mon bien-être ces deux dernières semaines", "who": "Adultes et adolescents", "intro": "Cochez ce qui correspond le mieux. Si vous allez mal, parlez-en à un proche ou à un professionnel de santé.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Ces deux dernières semaines", ["Je me suis senti plein d’énergie", "Je me suis senti détendu", "J’ai pris plaisir à mes activités", "Je me suis senti entouré", "J’ai réussi à me concentrer", "J’ai eu confiance en moi"]]], "path": "questionnaires/bien-etre"}, {"id": "sommeil", "title": "Mon sommeil", "who": "Tous publics", "intro": "Pensez aux 7 derniers jours.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Le soir et le matin", ["Je me couche à heure régulière", "Je m’endors facilement", "J’utilise un écran juste avant de dormir", "Je me réveille pendant la nuit", "Je me réveille reposé", "Je suis somnolent dans la journée"]]], "path": "questionnaires/sommeil"}, {"id": "alimentation", "title": "Mes habitudes à table", "who": "Tous publics", "intro": "Pensez à une semaine habituelle.", "scale": ["Jamais", "Parfois", "Souvent", "Toujours"], "parts": [["Mes repas", ["Je prends un petit-déjeuner", "Je mange des fruits", "Je mange des légumes", "Je bois de l’eau dans la journée", "Je bois des boissons sucrées", "Je mange en prenant mon temps", "Je grignote devant un écran"]]], "path": "questionnaires/alimentation"}, {"id": "satisfaction-cycle", "title": "Mon avis sur le programme", "who": "Fin de cycle", "intro": "Votre avis aide à préparer le prochain cycle.", "scale": ["Pas du tout", "Plutôt non", "Plutôt oui", "Tout à fait"], "parts": [["Les séances", ["Les séances étaient adaptées à mon niveau", "Les consignes étaient claires", "Je me suis senti en sécurité", "J’ai eu plaisir à venir"]], ["Les effets que je remarque", ["Je bouge plus qu’avant", "Je me sens plus à l’aise dans mon corps", "J’ai envie de continuer"]]], "path": "questionnaires/satisfaction-cycle"}];
+const K3TH = {"ecrans": {"label": "Addiction aux écrans", "icon": "ecran", "ecole": "addic:h-ecran-q", "quiz": [["Le soir, quand vaut-il mieux éteindre les écrans ?", "Au moins une heure avant de dormir", "Au moment de fermer les yeux", "Peu importe"], ["Que peut-on faire quand on regarde un écran longtemps ?", "Faire une pause et regarder au loin", "Approcher l’écran", "Éteindre la lumière de la pièce"], ["Pendant un repas en famille, le mieux est…", "de laisser les écrans de côté", "de poser le téléphone près de l’assiette", "d’allumer la télévision"], ["Comment savoir si un écran prend trop de place ?", "Il remplace le sommeil, les repas ou les jeux", "La batterie se vide vite", "L’écran est grand"], ["Pour couper une envie de regarder son téléphone, on peut…", "se lever et faire une autre activité", "activer plus de notifications", "le garder dans la main"]], "travail": [["ecrans-journal", "Mon journal des écrans"], ["ecrans-plan", "Mon plan pour la semaine"]], "jeux": [["ecrans-bingo", "Bingo sans écran"], ["ecrans-defi-des", "Le dé des pauses"]]}, "nutrition": {"label": "Nutrition", "icon": "nutri", "ecole": "nutri:h-nutri-q", "quiz": [["Quelle boisson désaltère sans apporter de sucre ?", "L’eau", "Le soda", "Le sirop"], ["Combien de portions de fruits et légumes par jour sont conseillées ?", "Au moins cinq", "Une seule", "Aucune en particulier"], ["Lequel de ces aliments est un féculent ?", "Les lentilles", "La fraise", "Le beurre"], ["Au petit-déjeuner, un bon choix est…", "du pain, un fruit et un produit laitier ou un équivalent", "uniquement des bonbons", "un soda"], ["Pour manger à sa faim, il est utile de…", "prendre son temps et manger assis", "manger devant un écran", "finir toujours très vite"]], "travail": [["nutrition-assiette", "Composer mon repas"], ["nutrition-semaine", "Fruits et légumes de la semaine"]], "jeux": [["nutrition-bingo", "Bingo des saveurs"], ["nutrition-familles", "Le jeu des familles d’aliments"]]}, "mental": {"label": "Santé mentale", "icon": "mental", "ecole": "mental:h-mental-q", "quiz": [["Quand quelque chose ne va pas depuis plusieurs jours, on peut…", "en parler à une personne de confiance", "attendre seul sans rien dire", "faire comme si de rien n’était"], ["Qu’est-ce qui aide souvent à se calmer ?", "Respirer lentement en soufflant longtemps", "Retenir son souffle très longtemps", "Crier sur quelqu’un"], ["Une émotion comme la colère ou la tristesse est…", "normale, on peut apprendre à l’exprimer", "interdite", "réservée aux enfants"], ["Bouger régulièrement…", "peut aider à se sentir mieux", "n’a aucun lien avec le moral", "est réservé aux sportifs"], ["Si un camarade semble aller mal, le mieux est…", "de l’écouter et de prévenir un adulte", "de se moquer", "de garder un secret inquiétant"]], "travail": [["mental-meteo", "Ma météo des émotions"], ["mental-ressources", "Mes personnes et mes moyens ressources"]], "jeux": [["mental-cartes", "Les cartes des émotions"], ["mental-merci", "La ronde des mercis"]]}, "memoire": {"label": "Jeux de mémoire", "icon": "memo", "ecole": "", "quiz": [["Qu’est-ce qui aide la mémoire à retenir ?", "Un sommeil suffisant", "Des nuits très courtes", "Ne jamais faire de pause"], ["Pour retenir une liste, on peut…", "regrouper les mots par famille", "la lire une seule fois très vite", "penser à autre chose"], ["Revoir une leçon plusieurs jours de suite…", "aide à la retenir plus longtemps", "ne change rien", "la fait oublier"], ["Inventer une petite histoire avec des mots…", "aide à les retrouver", "les efface", "ne sert qu’aux acteurs"], ["Faire deux choses à la fois pendant qu’on apprend…", "rend la mémorisation plus difficile", "double la mémoire", "ne change jamais rien"]], "travail": [["memoire-liste", "Retenir une liste"], ["memoire-parcours", "Mémoire du parcours"]], "jeux": [["memoire-paires", "Cartes à paires"], ["memoire-gestes", "La chaîne des gestes"]]}};
+const K3DEFIS = [[1, "Défi santé du jour", "1 geste réussi = 1 point", "Individuel santé", "1-01"], [1, "Hydratation", "1 verre d'eau = 1 point (6 maximum par jour)", "Individuel santé", "1-02"], [1, "Fruits et légumes", "1 variété différente goûtée = 1 point (5 maximum par jour)", "Individuel santé", "1-03"], [1, "Sommeil régulier", "Couché à l'heure prévue = 1 point", "Individuel santé", "1-04"], [1, "Soirée sans écran", "1 heure sans écran avant de dormir = 1 point", "Individuel santé", "1-05"], [1, "Moins d’assis", "1 pause debout = 1 point (6 maximum par jour)", "Individuel santé", "1-06"], [1, "Minute calme", "1 séance calme = 1 point (2 maximum par jour)", "Individuel santé", "1-07"], [1, "Trajet actif", "1 trajet à pied ou en roulant = 1 point (aller, retour)", "Individuel santé", "1-08"], [1, "Petit-déjeuner complet", "Petit-déjeuner complet = 1 point", "Individuel santé", "1-09"], [1, "Bingo santé", "1 case = 1 point ; 1 ligne complète = 4 points de plus", "Individuel santé", "1-10"], [1, "5 fruits et légumes", "1 portion = 1 point (5 maximum par jour)", "Individuel santé", "1-11"], [1, "Légume découverte", "1 légume goûté = 1 point ; 2 points s'il est nouveau", "Individuel santé", "1-12"], [1, "Fruit de saison", "Fruit de saison au goûter = 1 point", "Individuel santé", "1-13"], [1, "Arc-en-ciel", "1 couleur nouvelle dans la semaine = 1 point", "Individuel santé", "1-14"], [1, "Eau au repas", "1 repas avec de l'eau = 1 point", "Individuel santé", "1-15"], [1, "Gourde du jour", "Gourde remplie apportée = 1 point", "Individuel santé", "1-16"], [1, "Goûter maison", "Goûter maison ou peu transformé = 1 point", "Individuel santé", "1-17"], [1, "Cuisiner ensemble", "1 repas préparé avec un adulte = 2 points", "Individuel santé", "1-18"], [1, "Manger lentement", "Repas d'au moins 20 minutes = 1 point", "Individuel santé", "1-19"], [1, "Repas à table", "1 repas à table sans écran = 1 point", "Individuel santé", "1-20"], [1, "Nuit complète", "Durée de sommeil conseillée atteinte = 1 point", "Individuel santé", "1-21"], [1, "Lecture avant de dormir", "15 minutes de lecture = 1 point", "Individuel santé", "1-22"], [1, "Matin sans écran", "Matin sans écran = 1 point", "Individuel santé", "1-23"], [1, "Mercredi sans écran", "1 demi-journée sans écran de loisir = 3 points", "Individuel santé", "1-24"], [1, "Brossage des dents", "1 brossage de 2 minutes = 1 point", "Individuel santé", "1-25"], [1, "Mains propres", "Lavage avant de manger = 1 point", "Individuel santé", "1-26"], [1, "Prendre l’air", "30 minutes dehors = 1 point", "Individuel santé", "1-27"], [1, "Trois bonnes choses", "1 bonne chose notée = 1 point", "Individuel santé", "1-28"], [1, "Geste gentil", "1 geste d'entraide = 1 point (3 maximum par jour)", "Individuel santé", "1-29"], [1, "Respiration carrée", "1 séance de 3 minutes = 1 point", "Individuel santé", "1-30"], [1, "Étirement du réveil", "5 minutes d'étirements = 1 point", "Individuel santé", "1-31"], [1, "Bonne posture", "1 vérification de posture = 1 point", "Individuel santé", "1-32"], [1, "Cartable léger", "Sac vérifié = 1 point", "Individuel santé", "1-33"], [1, "Repos des yeux", "1 pause en regardant au loin = 1 point", "Individuel santé", "1-34"], [1, "Son modéré", "Journée à volume raisonnable = 1 point", "Individuel santé", "1-35"], [1, "Protection solaire", "Journée protégée = 1 point", "Individuel santé", "1-36"], [1, "Tenue adaptée", "Tenue complète le jour de sport = 1 point", "Individuel santé", "1-37"], [1, "Sortir en famille", "1 promenade après un repas = 2 points", "Individuel santé", "1-38"], [1, "Météo des émotions", "Météo notée = 1 point (aucune réponse n'est meilleure)", "Individuel santé", "1-39"], [1, "Semaine équilibre", "Manger, bouger, dormir : 1 point chacun", "Individuel santé", "1-40"], [1, "Mon objectif santé", "Geste choisi réussi = 1 point", "Individuel santé", "1-41"], [2, "Défi sport du jour", "Exercice du jour fait = 1 point", "Individuel activité", "2-01"], [2, "Mes pas", "Objectif personnel de pas atteint = 1 point", "Individuel activité", "2-02"], [2, "Progression personnelle", "1 essai = 1 point ; record battu = 2 points de plus", "Individuel activité", "2-03"], [2, "Équilibre", "5 secondes tenues = 1 point ; record battu = 2 points de plus", "Individuel activité", "2-04"], [2, "Lever de chaise", "1 lever en 30 secondes = 1 point", "Individuel activité", "2-05"], [2, "Gainage évolutif", "5 secondes tenues = 1 point ; record battu = 2 points de plus", "Individuel activité", "2-06"], [2, "Corde à sauter", "10 sauts enchaînés = 1 point", "Individuel activité", "2-07"], [2, "Marche du mois", "10 minutes de marche = 1 point", "Individuel activité", "2-08"], [2, "Passeport 10 activités", "1 activité validée = 5 points", "Individuel activité", "2-09"], [2, "30 minutes de marche", "1 tranche de 10 minutes = 1 point (3 = objectif)", "Individuel activité", "2-10"], [2, "60 minutes actives", "1 tranche de 10 minutes = 1 point (6 = objectif)", "Individuel activité", "2-11"], [2, "6 000 pas", "1 000 pas = 1 point (6 = objectif)", "Individuel activité", "2-12"], [2, "Escaliers", "1 étage monté = 1 point", "Individuel activité", "2-13"], [2, "Vélo du jour", "10 minutes de vélo = 1 point (2 = objectif)", "Individuel activité", "2-14"], [2, "Danse", "1 musique dansée = 1 point", "Individuel activité", "2-15"], [2, "Réveil musculaire", "10 minutes le matin = 1 point", "Individuel activité", "2-16"], [2, "Pause assise active", "5 minutes sur chaise = 1 point", "Individuel activité", "2-17"], [2, "Flamant rose", "5 secondes par pied = 1 point", "Individuel activité", "2-18"], [2, "Yeux fermés", "5 secondes près d'un appui = 1 point", "Individuel activité", "2-19"], [2, "La chaise au mur", "10 secondes = 1 point", "Individuel activité", "2-20"], [2, "Planche", "5 secondes = 1 point", "Individuel activité", "2-21"], [2, "Squats", "1 flexion correcte = 1 point (20 maximum)", "Individuel activité", "2-22"], [2, "Pompes au mur", "1 pompe correcte = 1 point (15 maximum)", "Individuel activité", "2-23"], [2, "Montées de genoux", "10 montées = 1 point", "Individuel activité", "2-24"], [2, "Pantins", "5 pantins = 1 point", "Individuel activité", "2-25"], [2, "Saut sans élan", "1 essai = 1 point ; record battu = 2 points de plus", "Individuel activité", "2-26"], [2, "Lancer-rattraper", "1 réception en 1 minute = 1 point", "Individuel activité", "2-27"], [2, "Jonglage", "1 contact enchaîné = 1 point", "Individuel activité", "2-28"], [2, "Dribble", "5 secondes sans perdre le ballon = 1 point", "Individuel activité", "2-29"], [2, "Tirs au panier", "1 panier sur 10 essais = 1 point", "Individuel activité", "2-30"], [2, "Souplesse", "1 essai = 1 point ; record battu = 2 points de plus", "Individuel activité", "2-31"], [2, "Yoga", "1 posture tenue = 1 point", "Individuel activité", "2-32"], [2, "Jeu dehors", "10 minutes de jeu actif = 1 point", "Individuel activité", "2-33"], [2, "Coup de main actif", "10 minutes de ménage ou jardinage = 1 point", "Individuel activité", "2-34"], [2, "Marche nature", "1 balade de 45 minutes = 5 points", "Individuel activité", "2-35"], [2, "Roule ou glisse", "10 minutes = 1 point", "Individuel activité", "2-36"], [2, "Cardio tranquille", "10 minutes en pouvant parler = 1 point", "Individuel activité", "2-37"], [2, "Calendrier 30 jours", "Exercice du jour fait = 1 point", "Individuel activité", "2-38"], [2, "Record personnel", "1 essai = 1 point ; record battu = 3 points de plus", "Individuel activité", "2-39"], [2, "Nouveau sport", "1 sport jamais pratiqué = 5 points", "Individuel activité", "2-40"], [3, "Tour du monde en pas", "1 case = 10 000 pas de la classe", "Classe en coopération", "3-01"], [3, "Objectif minutes actives", "1 case = 30 minutes cumulées", "Classe en coopération", "3-02"], [3, "Passes sans faute", "Meilleure série de passes sans chute = score de la classe", "Classe en coopération", "3-03"], [3, "Relais des exercices", "1 case = 10 répétitions", "Classe en coopération", "3-04"], [3, "Chaîne d’équilibre", "Secondes tenues par toute la classe en même temps", "Classe en coopération", "3-05"], [3, "Parcours coopératif", "100 points moins 1 point par seconde au-delà du temps fixé, moins 5 par faute", "Classe en coopération", "3-06"], [3, "Parachute", "1 point par tranche de 10 secondes sans perdre de balle", "Classe en coopération", "3-07"], [3, "Puzzle actif", "1 défi réussi = 1 pièce", "Classe en coopération", "3-08"], [3, "Arbre de la classe", "1 pause active = 1 feuille", "Classe en coopération", "3-09"], [3, "30 minutes par jour", "1 journée à 30 minutes actives = 1 case", "Classe en coopération", "3-10"], [3, "Entraide", "1 jeu appris à un camarade = 1 case", "Classe en coopération", "3-11"], [3, "Module d’équilibre 50 × 10″", "1 maintien de 10 secondes = 1 case (objectif 50)", "Classe en coopération", "3-12"], [3, "100 traversées de poutre", "1 traversée sans pied au sol = 1 case", "Classe en coopération", "3-13"], [3, "La rivière", "Temps de traversée ; pied dans la rivière = 10 secondes de plus", "Classe en coopération", "3-14"], [3, "Ronde du ballon", "1 tour complet sans chute = 1 case", "Classe en coopération", "3-15"], [3, "Ballon de baudruche", "1 point par tranche de 10 secondes, multiplié par le nombre de ballons", "Classe en coopération", "3-16"], [3, "200 passes", "1 case = 5 passes réussies", "Classe en coopération", "3-17"], [3, "1 000 sauts à la corde", "1 case = 10 sauts", "Classe en coopération", "3-18"], [3, "La grande corde", "Nombre de passages enchaînés", "Classe en coopération", "3-19"], [3, "100 paniers", "1 panier = 1 case", "Classe en coopération", "3-20"], [3, "Cible collective", "1 case = 5 points marqués sur la cible", "Classe en coopération", "3-21"], [3, "Relais sans fin", "1 tour de boucle = 1 case", "Classe en coopération", "3-22"], [3, "Marche à 1 000 km", "1 case = 10 km cumulés", "Classe en coopération", "3-23"], [3, "Ascension d’un sommet", "1 case = 100 marches montées", "Classe en coopération", "3-24"], [3, "Chenille", "1 point par mètre parcouru sans se séparer", "Classe en coopération", "3-25"], [3, "Ski à plusieurs", "Temps du parcours ; chute = 5 secondes de plus", "Classe en coopération", "3-26"], [3, "Transport du blessé imaginaire", "1 trajet sans chute de l'objet = 1 case", "Classe en coopération", "3-27"], [3, "Guide et guidé", "1 parcours guidé sans toucher = 1 case", "Classe en coopération", "3-28"], [3, "La tour", "Hauteur de la tour en fin de temps : 1 point par 10 cm", "Classe en coopération", "3-29"], [3, "Mémory actif", "2 points par paire trouvée", "Classe en coopération", "3-30"], [3, "Orientation collective", "1 balise = 5 points", "Classe en coopération", "3-31"], [3, "Chorégraphie", "Note sur 20", "Classe en coopération", "3-32"], [3, "Cirque collectif", "1 numéro réussi = 10 points", "Classe en coopération", "3-33"], [3, "Yoga de classe", "1 point par 5 secondes tenues par tous", "Classe en coopération", "3-34"], [3, "10 jours de pauses actives", "1 jour avec pause active = 1 case", "Classe en coopération", "3-35"], [3, "Classe à pied", "1 trajet actif d'un élève = 1 point (noter le total de la classe)", "Classe en coopération", "3-36"], [3, "Semaine des 5 fruits", "1 case = 5 portions de la classe", "Classe en coopération", "3-37"], [3, "Zéro oubli de gourde", "1 jour où toutes les gourdes sont là = 1 case", "Classe en coopération", "3-38"], [3, "Récré sans exclu", "1 récréation où chacun a joué = 1 case", "Classe en coopération", "3-39"], [3, "Tuteurs de jeux", "1 séance de tutorat = 1 case", "Classe en coopération", "3-40"], [3, "Roue des défis", "1 défi tiré et réussi = 1 case", "Classe en coopération", "3-41"], [4, "Total de pas par équipe", "1 000 pas = 1 point", "Inter-écoles", "4-01"], [4, "Kilomètres entre villes", "1 km = 1 point", "Inter-écoles", "4-02"], [4, "Balle au capitaine", "Victoire 3 points, nul 2, défaite 1, fair-play +1", "Inter-écoles", "4-03"], [4, "Passe à dix", "10 passes sans interception = 1 point", "Inter-écoles", "4-04"], [4, "Déménageurs", "1 objet rapporté = 1 point", "Inter-écoles", "4-05"], [4, "Lancer sur cibles", "Points de la zone touchée", "Inter-écoles", "4-06"], [4, "Marelle et jeux au sol", "1 parcours réussi = 1 point", "Inter-écoles", "4-07"], [4, "Olympiades de récré", "À chaque atelier : 1er 5 points, 2e 3, 3e 2, participation 1", "Inter-écoles", "4-08"], [4, "Corde collective", "10 sauts = 1 point", "Inter-écoles", "4-09"], [4, "Régularité", "1 jour actif (objectif atteint) = 1 point par élève", "Inter-écoles", "4-10"], [4, "Progression d’école", "1 point par % gagné depuis la semaine de départ", "Inter-écoles", "4-11"], [4, "Fair-play", "Note sur 20", "Inter-écoles", "4-12"], [4, "Quiz santé actif", "1 bonne réponse = 1 point", "Inter-écoles", "4-13"], [4, "Dans le mille", "Centre 10, milieu 5, bord 2, à côté 0", "Inter-écoles", "4-14"], [4, "Panier des récrés", "1 panier = 1 point", "Inter-écoles", "4-15"], [4, "Chamboule-tout", "1 boîte tombée = 1 point (entourer le nombre tombé)", "Inter-écoles", "4-16"], [4, "Palet", "Points de la zone où s'arrête le palet", "Inter-écoles", "4-17"], [4, "Molkky", "Victoire 3 points, défaite 1 ; premier à 50 points exactement", "Inter-écoles", "4-18"], [4, "Anneaux", "Points du plot atteint", "Inter-écoles", "4-19"], [4, "But précis", "Lucarne 5, côté 3, centre 1, à côté 0", "Inter-écoles", "4-20"], [4, "Ballon prisonnier", "Victoire 3 points, nul 2, défaite 1, fair-play +1", "Inter-écoles", "4-21"], [4, "Épervier", "1 joueur non touché à la fin = 1 point", "Inter-écoles", "4-22"], [4, "Béret", "1 foulard rapporté = 1 point", "Inter-écoles", "4-23"], [4, "Poules, renards, vipères", "1 capture = 1 point", "Inter-écoles", "4-24"], [4, "Course en sac", "Meilleur temps 5 points, puis 3, 2, 1", "Inter-écoles", "4-25"], [4, "Relais navette", "Meilleur temps 5 points, puis 3, 2, 1", "Inter-écoles", "4-26"], [4, "Endurance solidaire", "1 tour = 1 point", "Inter-écoles", "4-27"], [4, "Corde à sauter des récrés", "10 sauts = 1 point", "Inter-écoles", "4-28"], [4, "Équilibre des écoles", "1 maintien de 10 secondes = 1 point", "Inter-écoles", "4-29"], [4, "Parcours chronométré", "Temps + 5 secondes par faute ; meilleur temps 5 points, puis 3, 2, 1", "Inter-écoles", "4-30"], [4, "Orientation des écoles", "1 balise = 1 point", "Inter-écoles", "4-31"], [4, "Minutes actives", "10 minutes actives = 1 point", "Inter-écoles", "4-32"], [4, "Venir en bougeant", "1 trajet actif = 1 point", "Inter-écoles", "4-33"], [4, "Fruits des écoles", "1 portion = 1 point", "Inter-écoles", "4-34"], [4, "Semaine sans écran", "1 soir sans écran de loisir = 1 point", "Inter-écoles", "4-35"], [4, "Création de jeu", "Note sur 20", "Inter-écoles", "4-36"], [4, "Affiche santé", "Note sur 20", "Inter-écoles", "4-37"], [4, "Danse des écoles", "Note sur 20", "Inter-écoles", "4-38"], [4, "Défi surprise", "Barème annoncé avec le défi de la semaine", "Inter-écoles", "4-39"], [4, "Grand décathlon", "À chaque épreuve : 1er 5 points, 2e 3, 3e 2, participation 1", "Inter-écoles", "4-40"], [5, "Week-end en mouvement", "1 sortie active = 5 points", "Familles", "5-01"], [5, "Pas en famille", "1 000 pas = 1 point", "Familles", "5-02"], [5, "Repas sans écran", "1 repas partagé sans écran = 1 point", "Familles", "5-03"], [6, "Inter-services ou inter-groupes", "1 000 pas ou 10 minutes actives = 1 point", "Clubs et structures", "6-01"], [6, "Seniors équilibre", "1 présence = 2 points ; progrès au test = 3 points", "Clubs et structures", "6-02"], [6, "Quartier ou commune", "1 000 pas = 1 point", "Clubs et structures", "6-03"]];
+const K3INTER = [["fr", "Français", "#1E4FD8", {"routines": [["Lettres en corps", "former des lettres avec le corps puis les nommer."], ["Verbes en action", "un verbe est tiré, on le mime puis on le conjugue."], ["Débat debout", "se placer d’un côté ou l’autre de la salle et argumenter."]], "fiches": [["Course aux syllabes", "rapporter les syllabes et reconstituer des mots."], ["Relais des phrases", "chaque passage ajoute un groupe à la phrase."], ["Jeu de piste des figures de style", "une balise, un exemple à identifier."]], "lecons": [["Le corps et ses mots", "vocabulaire des mouvements et des sensations."], ["Raconter un match", "passé composé, imparfait et connecteurs."], ["Sport et médias", "lire et comparer deux comptes rendus."]]}], ["maths", "Maths", "#6D3FD0", {"routines": [["Sauts de nombres", "compter de 2 en 2 ou de 5 en 5 en sautant."], ["Calcul en mouvement", "la réponse se donne en nombre de flexions."], ["Angles avec les bras", "montrer aigu, droit, obtus."]], "fiches": [["Marelle des additions", "avancer selon le résultat trouvé."], ["Mesurer ses pas", "estimer puis mesurer une distance dans la cour."], ["Vitesse moyenne", "chronométrer 30 m et calculer."]], "lecons": [["Longueurs et durées", "mesurer un parcours et son temps."], ["Proportionnalité", "passer des pas aux mètres."], ["Statistiques", "moyenne et médiane des résultats de la classe."]]}], ["ang", "Anglais", "#B82A52", {"routines": [["Simon says", "suivre des consignes de mouvement en anglais."], ["Action verbs", "mimer et nommer des verbes d’action."], ["Fitness coach", "un élève guide l’échauffement en anglais."]], "fiches": [["Colour run", "courir vers la couleur annoncée."], ["Directions", "guider un camarade les yeux ouverts dans un parcours."], ["Sports interview", "interroger un camarade et noter les réponses."]], "lecons": [["My body", "les parties du corps."], ["Hobbies and sports", "dire ce qu’on aime et à quelle fréquence."], ["Healthy habits", "conseiller avec should et shouldn’t."]]}], ["svt", "Sciences / SVT", "#0C705C", {"routines": [["Mon cœur", "poser la main sur la poitrine avant et après avoir sauté."], ["Muscles au travail", "nommer le muscle pendant chaque mouvement."], ["Fréquence cardiaque", "prendre son pouls au repos et après 1 minute d’effort."]], "fiches": [["Vivant ou non", "courir vers la bonne zone."], ["Le trajet de l’air", "parcours qui mime la respiration."], ["Courbe de récupération", "relever le pouls chaque minute et tracer."]], "lecons": [["Les cinq sens en mouvement."], ["Os, articulations et muscles", "comment on bouge."], ["Effort, respiration et circulation", "les échanges dans le corps."]]}], ["hist", "Histoire", "#A84E0C", {"routines": [["Avant / après", "sauter en avant ou en arrière selon la date annoncée."], ["Statues de l’histoire", "mimer une scène et la situer."], ["Frise vivante", "se ranger dans l’ordre des événements."]], "fiches": [["Jeux d’autrefois", "essayer la marelle ou les osselets."], ["Course à la frise", "replacer des vignettes sur une ligne du temps."], ["Enquête olympique", "des indices placés dans la cour."]], "lecons": [["Jouer hier et aujourd’hui."], ["Les jeux olympiques de l’Antiquité."], ["Sport et société au XXe siècle."]]}], ["geo", "Géographie", "#855D00", {"routines": [["Les points cardinaux", "se tourner vers la direction annoncée."], ["Carte au sol", "se déplacer d’un continent à l’autre."], ["Capitales en relais", "toucher la bonne carte."]], "fiches": [["Plan de la cour", "placer des balises sur un plan simple."], ["Orientation", "un parcours à la boussole."], ["Itinéraire actif", "tracer un trajet à pied et calculer sa distance."]], "lecons": [["Se repérer à l’école et dans le quartier."], ["Habiter et se déplacer", "les mobilités actives."], ["Aménager la ville pour la marche et le vélo."]]}], ["emc", "EMC", "#46596A", {"routines": [["Le bonjour en mouvement", "saluer sans les mots."], ["D’accord / pas d’accord", "se déplacer puis expliquer."], ["Le point fair-play", "dire un geste positif observé."]], "fiches": [["Jeu coopératif", "traverser ensemble avec peu d’appuis."], ["Les rôles", "arbitre, observateur, joueur."], ["Règles à inventer", "modifier un jeu pour que chacun participe."]], "lecons": [["Respecter les règles et les autres."], ["Coopérer et régler un désaccord."], ["Égalité filles-garçons dans le sport."]]}], ["arts", "Arts plastiques", "#B0306F", {"routines": [["Dessin dans l’air", "tracer de grandes formes avec le bras."], ["Sculptures vivantes", "prendre et tenir une pose."], ["Trace du geste", "dessiner debout en suivant un rythme."]], "fiches": [["Land art dans la cour", "ramasser et composer."], ["Silhouettes en action", "tracer le contour d’un camarade qui pose."], ["Chronophotographie dessinée", "décomposer un saut."]], "lecons": [["Formes et couleurs dans le jeu."], ["Représenter le mouvement."], ["Corps et performance dans l’art."]]}], ["mus", "Musique", "#2F6B2F", {"routines": [["Marcher au tempo", "suivre lent et rapide."], ["Percussions corporelles", "reproduire une phrase rythmique."], ["Créer un ostinato en se déplaçant."]], "fiches": [["Chaises musicales coopératives", "personne n’est éliminé."], ["Relais des rythmes", "transmettre un motif."], ["Inventer une chorégraphie de 32 temps."]], "lecons": [["Pulsation et rythme."], ["Formes musicales et déplacements."], ["Musique et effort", "l’effet du tempo."]]}]];
+/* ===================== Kit 3S 1.12 : parcours pas à pas et écrans demandés ===================== */
+const k3L = s => s.trim().split('\n').map(l => l.split('|'));
+const k3Get = (k, d) => { try { const v = localStorage.getItem('kit3s-n-' + me.id + '-' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const k3Set = (k, v) => { try { localStorage.setItem('kit3s-n-' + me.id + '-' + k, JSON.stringify(v)); } catch(e){ toast('Enregistrement impossible sur cet appareil.'); } };
+
+/* ---------- exercices : [nom | zone ou famille | type] ---------- */
+const K3W_GYM = {
+  balance: k3L(`Debout sur un pied avec appui|bas|Statique
+Debout sur un pied sans appui|bas|Statique
+L’arbre|bas|Statique
+L’avion|tout|Statique
+Pieds l’un devant l’autre|bas|Statique
+Sur la pointe des pieds|bas|Renforcement
+Sur les talons|bas|Renforcement
+Lever latéral de jambe|bas|Renforcement
+Lever de chaise sans les mains|bas|Renforcement
+Marche talon-pointe|bas|Déplacement
+Marche en arrière près d’un mur|bas|Déplacement
+Pas chassés|bas|Déplacement
+Enjamber de petits obstacles|bas|Déplacement
+Marche avec demi-tours|tout|Déplacement
+Transfert de poids d’un pied à l’autre|tout|Mobilité
+Cercles de hanches|tout|Mobilité
+Attraper un foulard en équilibre|haut|Coordination
+Passer un ballon autour de la taille|haut|Coordination
+Tendre les bras loin devant|haut|Coordination
+Tourner la tête en marchant|haut|Coordination
+Bras en croix sur un pied|haut|Statique
+Ballon lancé en appui sur un pied|tout|Coordination
+Toucher des plots avec le pied|bas|Coordination
+Équilibre sur coussin avec appui|tout|Statique`),
+  health: k3L(`Marche sur place|tout|Cardio
+Montées de genoux douces|bas|Cardio
+Talons-fesses doux|bas|Cardio
+Pas de côté|bas|Cardio
+Boxe debout légère|haut|Cardio
+Se lever d’une chaise|bas|Renforcement
+Demi-flexions au mur|bas|Renforcement
+Pointes de pieds|bas|Renforcement
+Extension de hanche debout|bas|Renforcement
+Pompes contre le mur|haut|Renforcement
+Tirage d’élastique|haut|Renforcement
+Flexion de bras avec bouteilles|haut|Renforcement
+Élévations latérales des bras|haut|Renforcement
+Gainage debout au mur|tout|Renforcement
+Pont sur le dos|bas|Renforcement
+Chat et dos rond|tout|Mobilité
+Cercles d’épaules|haut|Mobilité
+Ouverture de la poitrine|haut|Mobilité
+Rotations douces du buste|tout|Mobilité
+Étirement des mollets|bas|Mobilité
+Étirement des cuisses|bas|Mobilité
+Se grandir bras au ciel|tout|Mobilité
+Respiration lente|tout|Respiration
+Relâchement nuque et épaules|haut|Respiration`),
+  chair: k3L(`Marche assise|bas|Cardio
+Boxe assise|haut|Cardio
+Jumping jack assis|tout|Cardio
+Pédalage assis|bas|Cardio
+Extension de jambe assis|bas|Renforcement
+Lever de genou assis|bas|Renforcement
+Pointes et talons|bas|Renforcement
+Coussin serré entre les genoux|bas|Renforcement
+Écarter les genoux contre élastique|bas|Renforcement
+Lever les bras au ciel|haut|Renforcement
+Flexion de bras assis avec bouteilles|haut|Renforcement
+Rowing assis avec élastique|haut|Renforcement
+Pompes sur les accoudoirs|haut|Renforcement
+Serrer une balle dans la main|haut|Renforcement
+Gainage assis sans dossier|tout|Renforcement
+Rouler les épaules|haut|Mobilité
+Cercles de poignets|haut|Mobilité
+Cercles de chevilles|bas|Mobilité
+Rotation du buste assis|tout|Mobilité
+Inclinaison sur le côté|tout|Mobilité
+S’enlacer puis ouvrir les bras|haut|Mobilité
+Étirement de l’arrière de la cuisse|bas|Mobilité
+Se grandir et respirer|tout|Respiration
+Souffler longuement|tout|Respiration`)
+};
+const K3W_ZONES = [['tout', 'Tout le corps'], ['haut', 'Haut du corps'], ['bas', 'Bas du corps']];
+const K3W_AXES = [['ath', 'Athlétique', 'courir, sauter, lancer, nager'], ['nat', 'Pleine nature', 's’orienter, grimper, rouler'], ['art', 'Artistique ou acrobatique', 'danse, cirque, gymnastique'], ['col', 'Collectif ou inter-individuel', 'jeux, ballons, raquettes, combat']];
+const K3W_AP = {
+  ath: k3L(`Course en aisance respiratoire|Course
+Relais navette|Course
+Départs au signal|Course
+Course en variant l’allure|Course
+Parcours de haies basses|Course
+Bonds dans des cerceaux|Saut
+Saut en longueur sans élan|Saut
+Corde à sauter|Saut
+Sauter par-dessus une rivière au sol|Saut
+Lancer de balle lestée|Lancer
+Lancer d’anneaux à distance|Lancer
+Lancer de précision sur cible|Lancer`),
+  nat: k3L(`Chasse aux balises dans la cour|Orientation
+Suivre un plan simple|Orientation
+Jeu de piste en équipe|Orientation
+Marche découverte|Randonnée
+Marche avec observation de la nature|Randonnée
+Traversée de blocs au ras du sol|Grimpe
+Grimper à l’espalier|Grimpe
+Parcours à trottinette|Roule et glisse
+Parcours d’équilibre à vélo|Roule et glisse
+Franchir des obstacles naturels|Parcours
+Porter et déplacer des objets|Parcours
+Marcher sur terrain varié|Parcours`),
+  art: k3L(`Danser sur trois tempos|Danse
+Créer une phrase de 8 temps|Danse
+Miroir dansé par deux|Danse
+Mime en mouvement|Expression
+Statues et équilibres à deux|Expression
+Roulade avant sur tapis|Gymnastique
+Roue ou passage d’appuis mains|Gymnastique
+Poutre basse : aller et demi-tour|Gymnastique
+Jonglage avec foulards|Cirque
+Assiette chinoise|Cirque
+Pyramides simples à trois|Acrosport
+Enchaînement gymnique au sol|Gymnastique`),
+  col: k3L(`Passe à dix|Ballon
+Balle au capitaine|Ballon
+Ballon prisonnier mousse|Ballon
+Dribble en slalom|Ballon
+Passes en mouvement|Ballon
+Béret|Jeu collectif
+Épervier coopératif|Jeu collectif
+Thèque simplifiée|Jeu collectif
+Échanges avec raquettes|Raquettes
+Ballon de baudruche au filet|Raquettes
+Jeu de lutte : sortir du cercle|Combat
+Jeu de lutte : prendre le foulard|Combat`)
+};
+const K3W_SPORT = {
+  ath: k3L(`Gammes de course|Athlétisme
+Fractionné court|Athlétisme
+Départs en blocs|Athlétisme
+Saut en hauteur découverte|Athlétisme
+Multibonds|Athlétisme
+Lancer de vortex|Athlétisme
+Lancer de médecine-ball|Athlétisme
+Relais avec témoin|Athlétisme
+Battements avec planche|Natation
+Respiration dans l’eau|Natation
+Nage sur le dos|Natation
+Plongeon depuis le bord|Natation`),
+  nat: k3L(`Course d’orientation en étoile|Orientation
+Lecture de carte et azimut|Orientation
+Escalade en bloc|Escalade
+Grimpe en moulinette|Escalade
+Randonnée avec sac léger|Randonnée
+Marche nordique|Randonnée
+Maniabilité à vélo|VTT
+Freinage et trajectoires|VTT
+Slalom à roller|Roller
+Pagaie en ligne droite|Canoë-kayak
+Demi-tour en kayak|Canoë-kayak
+Tir à l’arc découverte|Tir à l’arc`),
+  art: k3L(`Atelier barres|Gymnastique
+Atelier sol|Gymnastique
+Saut au mini-trampoline|Gymnastique
+Poutre : enchaînement|Gymnastique
+Chorégraphie hip-hop|Danse
+Danse contemporaine : improviser|Danse
+Figures d’acrosport à trois|Acrosport
+Parades et sécurité|Acrosport
+Jonglage à trois balles|Cirque
+Boule d’équilibre|Cirque
+Ruban et cerceau|GR
+Kata simple|Arts martiaux`),
+  col: k3L(`Passes et réceptions au handball|Handball
+Tir en appui au handball|Handball
+Dribble et tir au basket|Basket-ball
+Conduite de balle au football|Football
+Passes au rugby à toucher|Rugby
+Manchette au volley|Volley-ball
+Service au volley|Volley-ball
+Échanges au badminton|Badminton
+Coup droit au tennis de table|Tennis de table
+Randori au judo|Judo
+Déplacements en boxe éducative|Boxe
+Ultimate : lancer le disque|Ultimate`)
+};
+/* séances complètes : [famille | titre | exercices séparés par ;] */
+const K3W_SEA = {
+  ap: k3L(`ath|Courir, sauter, lancer : découverte|Course en aisance respiratoire;Bonds dans des cerceaux;Lancer de balle lestée
+ath|Atelier vitesse|Départs au signal;Relais navette;Parcours de haies basses
+ath|Sauter et lancer loin|Corde à sauter;Saut en longueur sans élan;Lancer d’anneaux à distance;Lancer de précision sur cible
+nat|S’orienter dans la cour|Suivre un plan simple;Chasse aux balises dans la cour;Jeu de piste en équipe
+nat|Parcours aventure|Franchir des obstacles naturels;Traversée de blocs au ras du sol;Porter et déplacer des objets
+nat|Marcher et rouler|Marche découverte;Parcours à trottinette;Parcours d’équilibre à vélo
+art|Danse et expression|Danser sur trois tempos;Miroir dansé par deux;Créer une phrase de 8 temps
+art|Arts du cirque|Jonglage avec foulards;Assiette chinoise;Pyramides simples à trois
+art|Gymnastique au sol|Roulade avant sur tapis;Poutre basse : aller et demi-tour;Enchaînement gymnique au sol
+col|Jeux de ballon|Passes en mouvement;Passe à dix;Balle au capitaine
+col|Grands jeux|Béret;Épervier coopératif;Thèque simplifiée
+col|Raquettes et opposition|Échanges avec raquettes;Jeu de lutte : sortir du cercle;Jeu de lutte : prendre le foulard`),
+  sport: k3L(`ath|Athlétisme : vitesse|Gammes de course;Départs en blocs;Relais avec témoin
+ath|Athlétisme : sauts et lancers|Multibonds;Saut en hauteur découverte;Lancer de vortex;Lancer de médecine-ball
+ath|Natation : se déplacer|Respiration dans l’eau;Battements avec planche;Nage sur le dos
+nat|Course d’orientation|Lecture de carte et azimut;Course d’orientation en étoile
+nat|Initiation escalade|Escalade en bloc;Grimpe en moulinette
+nat|Sortie vélo maîtrise|Maniabilité à vélo;Freinage et trajectoires
+art|Gymnastique : ateliers|Atelier sol;Atelier barres;Poutre : enchaînement
+art|Acrosport|Parades et sécurité;Figures d’acrosport à trois
+art|Danse|Danse contemporaine : improviser;Chorégraphie hip-hop
+col|Handball|Passes et réceptions au handball;Tir en appui au handball
+col|Volley-ball|Manchette au volley;Service au volley
+col|Multi-sports collectifs|Conduite de balle au football;Dribble et tir au basket;Passes au rugby à toucher`)
+};
+/* séances de gym de la bibliothèque : composées par zone */
+function k3GymSeances(sp, zone){
+  const all = K3W_GYM[sp], fit = all.filter(e => zone === 'tout' ? true : e[1] === zone);
+  const pick = (types, from) => fit.filter(e => types.includes(e[2])).slice(from, from + 6).map(e => e[0]);
+  const Z = K3W_ZONES.find(z => z[0] === zone)[1];
+  const L = [['Découverte en douceur', fit.filter((e, i) => i % 2 === 0).slice(0, 5).map(e => e[0])],
+    ['Mobilité et coordination', pick(['Mobilité', 'Coordination', 'Respiration', 'Déplacement'], 0)],
+    ['Force et tonus', pick(['Renforcement', 'Statique', 'Cardio'], 0)],
+    ['Séance complète', fit.slice(-7).map(e => e[0])]];
+  return L.filter(x => x[1].length >= 2).map(([t, ex]) => ({t: `${Z} : ${t.toLowerCase()}`, ex}));
+}
+
+/* ---------- assistant de création de séance ---------- */
+let KW = null;
+const k3S = (dur, int, extra) => step(dur, INT_BY[int].z, Object.assign({int}, extra));
+const k3wPool = () => KW.kind === 'gym' ? K3W_GYM[KW.sp].map(e => ({t: e[0], z: e[1], f: e[2]})) : (KW.kind === 'ap' ? K3W_AP : K3W_SPORT)[KW.axis].map(e => ({t: e[0], f: e[1]}));
+const k3wName = () => KW.kind === 'gym' ? SPORTS[KW.sp].label : KW.kind === 'ap' ? 'AP / EPS' : 'Sport';
+function k3wStart(kind, sp){
+  KW = {kind, sp: sp || 'routine', step: 'mode', mode: '', T: kind === 'gym' ? 30 : 45, n: 6, zone: '', axis: '', what: 'seance', filt: [], sel: [], ex: [], title: ''};
+  if (!pendingDate) pendingDate = todayStr();
+  k3wShow();
+}
+function k3wOpt(act, v, label, small, on){ return `<button type="button" class="k3opt${on ? ' on' : ''}" data-a="k3w-${act}" data-v="${esc(v)}" aria-pressed="${!!on}"><b>${esc(label)}</b>${small ? `<small>${esc(small)}</small>` : ''}</button>`; }
+function k3wShow(){
+  const S = KW.step, gym = KW.kind === 'gym';
+  const order = gym ? ['mode', 'time', 'zone', 'list', 'detail'] : ['mode', 'time', 'axis', 'list', 'detail'];
+  const names = {mode: 'manuelle ou bibliothèque', time: 'temps de séance', zone: 'zone travaillée', axis: 'type d’activité', list: KW.mode === 'lib' && (gym || KW.what === 'seance') ? 'séances de la bibliothèque' : 'choix des exercices', detail: gym ? 'répétitions et séries' : 'exercices de la séance'};
+  const i = order.indexOf(S);
+  let body = '';
+  if (S === 'mode') body = `<div class="k3opts">${k3wOpt('mode', 'man', '✏️ Manuelle', 'je choisis les exercices')}${k3wOpt('mode', 'lib', '📚 Bibliothèque', 'des séances et exercices prêts')}</div>${KW.kind === 'sport' ? '<p><button class="btn sm" data-a="k3w-cycles">Cycles complets et savoir rouler à vélo</button></p>' : ''}${KW.kind === 'ap' ? '<p><button class="btn sm" data-a="k3w-apq">Fiches de séances du Kit École</button></p>' : ''}`;
+  if (S === 'time') body = `<h4>Temps de la séance</h4><div class="k3opts small">${[15, 20, 30, 45, 60, 90].map(m => k3wOpt('time', m, m + ' min', '', KW.T === m)).join('')}</div>
+    ${!gym && KW.mode === 'man' ? `<h4>Nombre d’exercices</h4><div class="k3step"><button class="btn" data-a="k3w-n" data-v="-1">−</button><b>${KW.n}</b><button class="btn" data-a="k3w-n" data-v="1">＋</button></div>` : ''}
+    ${!gym && KW.mode === 'lib' ? `<h4>Que voulez-vous choisir ?</h4><div class="k3opts">${k3wOpt('what', 'seance', 'Une séance complète', '', KW.what === 'seance')}${k3wOpt('what', 'ex', 'Des exercices', '', KW.what === 'ex')}</div>` : ''}
+    <p><button class="btn primary" data-a="k3w-go" data-v="${order[2]}">Continuer →</button></p>`;
+  if (S === 'zone') body = `<div class="k3opts">${K3W_ZONES.map(([k, l]) => k3wOpt('zone', k, l, K3W_GYM[KW.sp].filter(e => k === 'tout' || e[1] === k).length + ' exercices')).join('')}</div>`;
+  if (S === 'axis') body = `<div class="k3opts">${K3W_AXES.map(([k, l, d]) => k3wOpt('axis', k, l, d)).join('')}</div>`;
+  if (S === 'list' && KW.mode === 'lib' && (gym || KW.what === 'seance')){
+    const L = k3wSeances();
+    const types = [...new Set(L.flatMap(s => s.f))];
+    const show = L.filter(s => !KW.filt.length || s.f.some(f => KW.filt.includes(f)));
+    body = `${k3wChips(types)}<ul class="k3rows">${show.map(s => `<li><button type="button" data-a="k3w-sea" data-v="${L.indexOf(s)}"><b>${esc(s.t)}</b><small>${s.ex.length} exercices · ${esc(s.ex.join(', '))}</small></button></li>`).join('')}</ul>`;
+  } else if (S === 'list'){
+    const all = k3wPool().filter(e => !gym || KW.zone === 'tout' || e.z === KW.zone), types = [...new Set(all.map(e => e.f))];
+    const show = all.filter(e => !KW.filt.length || KW.filt.includes(e.f));
+    body = `${k3wChips(types)}<ul class="k3rows check">${show.map(e => { const on = KW.sel.includes(e.t); return `<li><button type="button" class="${on ? 'on' : ''}" data-a="k3w-tog" data-v="${esc(e.t)}" aria-pressed="${on}"><span class="k3ck">${on ? '✓' : ''}</span><b>${esc(e.t)}</b><small>${esc(e.f)}</small></button></li>`; }).join('')}</ul>
+      <div class="k3foot"><span>${KW.sel.length} choisi${KW.sel.length > 1 ? 's' : ''}${KW.kind !== 'gym' && KW.mode === 'man' ? ' sur ' + KW.n + ' prévus' : ''}</span><button class="btn primary" data-a="k3w-next" ${KW.sel.length ? '' : 'disabled'}>Suivant →</button></div>`;
+  }
+  if (S === 'detail'){
+    const pool = k3wPool().map(e => e.t);
+    body = `<div class="k3ex">${KW.ex.map((e, j) => `<fieldset><legend>${j + 1}</legend>
+      <select data-k3f="t" data-i="${j}" aria-label="Exercice ${j + 1}">${[...new Set([e.t, ...pool])].map(t => `<option ${t === e.t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      <label>Séries <input type="number" min="1" max="10" value="${e.sets}" data-k3f="sets" data-i="${j}"></label>
+      <label>Mode <select data-k3f="mode" data-i="${j}"><option value="reps" ${e.mode === 'reps' ? 'selected' : ''}>répétitions</option><option value="min" ${e.mode === 'min' ? 'selected' : ''}>minutes</option><option value="sec" ${e.mode === 'sec' ? 'selected' : ''}>secondes</option></select></label>
+      <label>Valeur <input type="number" min="1" max="600" value="${e.val}" data-k3f="val" data-i="${j}"></label>
+      <button type="button" class="ib red" data-a="k3w-del" data-v="${j}" title="Supprimer" aria-label="Supprimer l’exercice ${j + 1}">✕</button></fieldset>`).join('')}</div>
+      <p><button class="btn sm" data-a="k3w-add">＋ Ajouter un exercice</button></p>
+      <label class="k3fl">Titre<input id="k3w-title" maxlength="80" value="${esc(KW.title)}"></label>
+      <label class="k3fl">Date<input id="k3w-date" type="date" value="${esc(pendingDate)}"></label>
+      <p id="k3w-dur">Durée estimée : <b>${Math.round(k3wDur() / 60)} min</b> (visé ${KW.T} min)</p>
+      <div class="k3foot"><span></span><button class="btn primary" data-a="k3w-save" ${KW.ex.length ? '' : 'disabled'}>Ajouter à l’agenda ✓</button></div>`;
+  }
+  openModal(`<div class="k3wz"><div class="mhead">${i > 0 ? '<button class="btn sm" data-a="k3w-back">← Retour</button>' : ''}<h3>${esc(k3wName())}</h3><button class="mx" data-a="mclose" title="Fermer">✕</button></div>
+    <div class="k3steps">Étape ${i + 1} sur ${order.length} · <b>${names[S]}</b></div>${body}</div>`, true);
+}
+const k3wChips = types => types.length > 1 ? `<div class="k3chips" role="group" aria-label="Filtrer par type">${types.map(t => `<button type="button" class="${KW.filt.includes(t) ? 'on' : ''}" data-a="k3w-filt" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '';
+function k3wSeances(){
+  if (KW.kind === 'gym'){
+    const tag = ex => [...new Set(ex.map(t => (K3W_GYM[KW.sp].find(e => e[0] === t) || [])[2]).filter(Boolean))];
+    return k3GymSeances(KW.sp, KW.zone).map(s => ({t: s.t, ex: s.ex, f: tag(s.ex)}));
+  }
+  const src = KW.kind === 'ap' ? K3W_AP : K3W_SPORT;
+  return K3W_SEA[KW.kind].filter(s => s[0] === KW.axis).map(s => { const ex = s[2].split(';'); return {t: s[1], ex, f: [...new Set(ex.map(t => (src[KW.axis].find(e => e[0] === t) || [])[1]).filter(Boolean))]}; });
+}
+const k3wOne = e => e.mode === 'min' ? e.val * 60 : e.mode === 'sec' ? +e.val : e.val * 4;
+const k3wDur = () => 360 + KW.ex.reduce((a, e) => a + e.sets * (k3wOne(e) + 20), 0);
+function k3wFill(list){
+  const n = list.length, per = Math.max(60, (KW.T * 60 - 360) / Math.max(1, n));
+  KW.ex = list.map(t => KW.kind === 'gym' ? {t, sets: Math.max(1, Math.min(4, Math.round(per / 60))), mode: 'reps', val: 10} : {t, sets: 1, mode: 'min', val: Math.max(1, Math.round((per - 20) / 60))});
+}
+function k3wBuild(){
+  const m = x => hms3(x).replace(/^0:/, '');
+  const blocks = [block('Échauffement', 1, [k3S('3:00', 'I1', {autre: 'mise en route progressive, mobilité des articulations'})])];
+  KW.ex.forEach(e => {
+    const dose = e.mode === 'reps' ? e.val + ' répétitions' : e.val + (e.mode === 'min' ? ' min' : ' s');
+    blocks.push(block(e.t, e.sets, [k3S(m(k3wOne(e)), 'I2', {autre: `${e.t} · ${dose}`}), k3S('0:20', 'I1', {autre: 'récupération'})]));
+  });
+  blocks.push(block('Retour au calme', 1, [k3S('3:00', 'I1', {autre: 'respiration lente et étirements doux'})]));
+  return {id: newId(), sport: KW.kind === 'gym' ? KW.sp : 'routine', athleteId: curAid(), date: pendingDate, title: KW.title || k3wName(), note: K3_NOTE, blocks, bilan: emptyBilan()};
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !KW) return;
+  if (t.id === 'k3w-title'){ KW.title = t.value.trim(); return; }
+  if (t.id === 'k3w-date'){ if (t.value) pendingDate = t.value; return; }
+  if (!t.dataset.k3f) return;
+  const x = KW.ex[+t.dataset.i], k = t.dataset.k3f; if (!x) return;
+  if (k === 't' || k === 'mode') x[k] = t.value; else x[k] = Math.max(1, Math.min(k === 'sets' ? 10 : 600, parseInt(t.value) || 1));
+  const d = document.getElementById('k3w-dur'); if (d) d.innerHTML = `Durée estimée : <b>${Math.round(k3wDur() / 60)} min</b> (visé ${KW.T} min)`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v;
+  if (a === 'k3w'){ k3wStart('gym', v); return; }
+  if (!a.startsWith('k3w-') || !KW) return;
+  const k = a.slice(4), go = s => { KW.step = s; KW.filt = []; k3wShow(); };
+  if (k === 'mode'){ KW.mode = v; go('time'); }
+  else if (k === 'time'){ KW.T = +v; k3wShow(); }
+  else if (k === 'n'){ KW.n = Math.max(2, Math.min(12, KW.n + +v)); k3wShow(); }
+  else if (k === 'what'){ KW.what = v; k3wShow(); }
+  else if (k === 'go') go(v);
+  else if (k === 'zone'){ KW.zone = v; KW.sel = []; go('list'); }
+  else if (k === 'axis'){ KW.axis = v; KW.sel = []; go('list'); }
+  else if (k === 'filt'){ const i = KW.filt.indexOf(v); if (i < 0) KW.filt.push(v); else KW.filt.splice(i, 1); k3wShow(); }
+  else if (k === 'tog'){ const i = KW.sel.indexOf(v); if (i < 0) KW.sel.push(v); else KW.sel.splice(i, 1); const m = document.querySelector('.k3wz').closest('.modal'), y = m.scrollTop; k3wShow(); document.querySelector('.k3wz').closest('.modal').scrollTop = y; }
+  else if (k === 'sea'){ const s = k3wSeances()[+v]; KW.title = `${k3wName()} · ${s.t}`; k3wFill(s.ex); go('detail'); }
+  else if (k === 'next'){ const ax = K3W_AXES.find(x => x[0] === KW.axis); KW.title = `${k3wName()} · ${KW.kind === 'gym' ? K3W_ZONES.find(x => x[0] === KW.zone)[1] : ax[1]}`; k3wFill(KW.sel); go('detail'); }
+  else if (k === 'del'){ KW.ex.splice(+v, 1); k3wShow(); }
+  else if (k === 'add'){ const e2 = k3wPool().find(p => !KW.ex.some(x => x.t === p.t) && (KW.kind !== 'gym' || KW.zone === 'tout' || p.z === KW.zone)); if (!e2) return toast('Tous les exercices sont déjà dans la séance.'); const last = KW.ex[KW.ex.length - 1] || {sets: 2, mode: 'reps', val: 10}; KW.ex.push({t: e2.t, sets: last.sets, mode: last.mode, val: last.val}); k3wShow(); }
+  else if (k === 'back'){ const order = KW.kind === 'gym' ? ['mode', 'time', 'zone', 'list', 'detail'] : ['mode', 'time', 'axis', 'list', 'detail']; go(order[Math.max(0, order.indexOf(KW.step) - 1)]); }
+  else if (k === 'cycles'){ closeModal(); KW = null; r3Open('sport:a-cycles'); }
+  else if (k === 'apq'){ closeModal(); KW = null; r3Open('ap:a-apq'); }
+  else if (k === 'save'){ const s = k3wBuild(); state.sessions.push(s); save(); closeModal(); KW = null; r3Close(); ui.tab = 'agenda'; ui.week = mondayOf(s.date); ui.sessionId = s.id; ui.sfull = false; render(); toast('Séance ajoutée à l’agenda'); }
+});
+
+/* ---------- écrans natifs (dans la même présentation que les rubriques) ---------- */
+let K3N = {page: '', arg: '', tab: ''};
+function k3Screen(g, title, ic, body){
+  r3Stop(); const z = r3Box(), same = z.dataset.page === 'n:' + K3N.page + K3N.arg, old = same ? z.scrollTop : 0;
+  z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = 'n:' + K3N.page + K3N.arg; R3S.turn = (R3S.turn || 0) + 1;
+  z.innerHTML = `<div class="k3hub f-${g}"><header class="k3top"><button class="r3back k3b" data-a="r3open" data-v="hub:${g}">← Retour</button><span class="k3tic">${k3Svg(ic)}</span><h2>${esc(title)}</h2></header>${body}</div>`;
+  z.classList.add('on'); document.documentElement.classList.add('r3lock'); z.scrollTop = old; r3Side();
+}
+const k3TabBar = (list, cur) => `<nav class="k3tabs k3nt">${list.map(([k, l]) => `<button type="button" class="${k === cur ? 'on' : ''}" data-a="k3t" data-v="${k}">${esc(l)}</button>`).join('')}</nav>`;
+const k3Both = (path) => `<span class="k3dl"><a href="documents/${path}.pdf" target="_blank" rel="noopener">PDF</a><a href="documents/${path}.odt" download>ODT</a></span>`;
+function k3Nav(page, arg){ K3N = {page, arg: arg || '', tab: ''}; k3Draw(); window.scrollTo(0, 0); }
+function k3Draw(){ ({routines: k3pRoutines, phys: k3pPhys, tests: k3pTests, theme: k3pTheme, defi: k3pDefi, inter: k3pInter}[K3N.page] || (() => r3Close()))(); }
+
+/* fiches routines : liste par type, sans aperçu */
+const K3R = [['Respiration et détente', 'La respiration carrée|Inspirer, bloquer, souffler, bloquer : 4 temps chacun.|3\nLe ballon|Gonfler le ventre comme un ballon puis le dégonfler lentement.|2\nLa bougie|Souffler longuement sur une bougie imaginaire.|2\nLes épaules lourdes|Monter les épaules puis les laisser tomber.|2\nLa pluie sur le dos|Par deux, tapoter doucement le dos du camarade.|3'],
+  ['Réveil et cardio', 'La météo du corps|Marche, pluie, vent, orage : l’intensité change au signal.|3\nLes animaux|Imiter cinq animaux, 20 secondes chacun.|3\nLes 4 coins|Un exercice par coin, on change au signal.|5\nStop et go|Courir sur place, s’arrêter au signal.|3\nLa danse éclair|Danser sur une chanson, se figer au silence.|3'],
+  ['Renforcement', 'La chaise invisible|Position assise sans chaise, dos au mur.|2\nLes pompes au bureau|Mains sur la table, fléchir les bras.|3\nLa statue gainée|Tenir droit et tonique quand on est poussé doucement.|3\nLever sans les mains|Se lever et s’asseoir dix fois.|2\nSur la pointe des pieds|Monter, tenir, redescendre.|2'],
+  ['Mobilité et étirements', 'Le chat assis|Dos rond puis dos creux sur la chaise.|2\nCueillir les pommes|S’étirer vers le haut, un bras après l’autre.|2\nLes cercles|Chevilles, poignets, épaules, cou.|3\nLe moulin|Rotations douces du buste.|2\nToucher ses pieds|Descendre lentement, genoux souples.|2'],
+  ['Coordination et concentration', 'Le miroir|Par deux, reproduire les gestes lents.|3\nMain gauche, pied droit|Toucher en croisant, de plus en plus vite.|3\nLe flamant rose|Tenir sur un pied en comptant à rebours.|2\nJacques a dit|Consignes de mouvements à suivre ou non.|5\nLa chaîne de gestes|Chacun ajoute un geste à la suite.|5']];
+function k3pRoutines(){
+  k3Screen('sed', 'Fiches routines', 'routine', `<p><button class="btn sm" data-a="r3open" data-v="rout:s-routines">Fiches détaillées du Kit École</button></p>${K3R.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3rows">${k3L(l).map(([n, d, m]) => `<li><div><b>${n}</b><small>${m} min · ${d}</small></div></li>`).join('')}</ul></section>`).join('')}`);
+}
+/* tests physiques par qualité */
+const K3PH = [['souplesse', 'Souplesse', ['flexion-avant', 'mains-dos']], ['force', 'Force', ['assis-debout-30s', 'flexion-bras', 'gainage', 'saut-longueur', 'lancer-ballon']], ['aerobie', 'Aérobie', ['marche-6-minutes', 'marche-sur-place-2min']], ['equilibre', 'Équilibre et vitesse', ['appui-unipodal', 'marche-en-ligne', 'leve-toi-et-marche', 'sprint-30m']]];
+function k3pPhys(){
+  const t = K3N.tab || 'souplesse', F = K3PH.find(x => x[0] === t);
+  k3Screen('ap', 'Tests physiques', 'test', `${k3TabBar(K3PH.map(x => [x[0], x[1]]), t)}<div class="k3body"><ul class="k3rows">${F[2].map(s => { const d = K3DOCS.find(x => x[1] === 'tests-physiques/' + s + '.odt'); return d ? `<li><div><b>${esc(d[2])}</b><small>${esc(d[3])}</small></div>${k3Both('tests-physiques/' + s)}</li>` : ''; }).join('')}</ul></div><p><button class="btn sm" data-a="r3open" data-v="tests:h-tests-res">Saisie et résultats des tests</button></p>`);
+}
+/* questionnaires : QCM, import des réponses, résultats (gardés sur cet appareil) */
+const k3QFind = id => K3QCM.find(q => q.id === id) || K3QCM[0];
+const k3QList = q => q.parts.flatMap(p => p[1]);
+function k3QStats(q){
+  const rows = k3Get('q-' + q.id, []), Q = k3QList(q);
+  return {rows, per: Q.map((t, i) => q.scale.map((s, j) => rows.filter(r => r.a[i] === j + 1).length))};
+}
+function k3pTests(){
+  const tab = K3N.tab || 'fiches', q = k3QFind(K3N.arg);
+  const sel = `<label class="k3fl">Questionnaire<select id="k3q-sel">${K3QCM.map(x => `<option value="${x.id}" ${x.id === q.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>`;
+  let body = '';
+  if (tab === 'fiches') body = `<ul class="k3rows">${K3QCM.map(x => `<li><div><b>${esc(x.title)}</b><small>${esc(x.who)} · ${k3QList(x).length} questions</small></div><button class="btn sm" data-a="k3q-fill" data-v="${x.id}">Remplir à l’écran</button>${k3Both(x.path)}</li>`).join('')}
+    ${['questionnaires/avant-de-commencer', 'sedentarite/journal-7-jours'].map(p => { const d = K3DOCS.find(x => x[1] === p + '.odt'); return d ? `<li><div><b>${esc(d[2])}</b><small>${esc(d[3])}</small></div>${k3Both(p)}</li>` : ''; }).join('')}</ul>`;
+  if (tab === 'qcm') body = `${sel}<p>${esc(q.intro)}</p><label class="k3fl">Code du participant (pas de nom)<input id="k3q-code" maxlength="20"></label>${k3QList(q).map((t, i) => `<fieldset class="k3qq"><legend>${i + 1}. ${esc(t)}</legend>${q.scale.map((s, j) => `<label><input type="radio" name="q${i}" value="${j + 1}"> ${esc(s)}</label>`).join('')}</fieldset>`).join('')}<p><button class="btn primary" data-a="k3q-save">Enregistrer les réponses</button></p>`;
+  if (tab === 'import') body = `${sel}<p>Un participant par ligne : <b>code ; réponse 1 ; réponse 2 ; …</b><br>Chaque réponse est un numéro : ${q.scale.map((s, j) => `${j + 1} = ${esc(s)}`).join(', ')}.</p>
+    <p><button class="btn sm" data-a="k3q-model">Télécharger le modèle (tableur)</button></p>
+    <label class="k3fl">Choisir le fichier rempli (.csv)<input type="file" id="k3q-file" accept=".csv,.txt,text/csv,text/plain"></label>
+    <label class="k3fl">ou coller les lignes ici<textarea id="k3q-text" rows="6" placeholder="A01;1;3;2;…"></textarea></label><p><button class="btn primary" data-a="k3q-import">Importer</button></p>`;
+  if (tab === 'res'){
+    const st = k3QStats(q), n = st.rows.length;
+    body = `${sel}<p><b>${n}</b> réponse${n > 1 ? 's' : ''}. Les réponses restent sur cet appareil.</p>${n ? `<div class="k3scroll"><table class="k3tb"><tr><th>Question</th>${q.scale.map(s => `<th>${esc(s)}</th>`).join('')}</tr>${k3QList(q).map((t, i) => `<tr><td>${i + 1}. ${esc(t)}</td>${st.per[i].map(c => `<td style="--p:${Math.round(c * 100 / n)}%">${c}<small> ${Math.round(c * 100 / n)} %</small></td>`).join('')}</tr>`).join('')}</table></div>
+      <p><button class="btn sm" data-a="k3q-export">Exporter les résultats (tableur)</button> <button class="btn sm" data-a="k3q-clear">Effacer ces réponses</button></p>` : '<p>Aucune réponse : remplissez le questionnaire à l’écran ou importez un fichier.</p>'}`;
+  }
+  k3Screen('prev', 'Tests : questionnaires', 'test', `${k3TabBar([['fiches', 'Questionnaires'], ['qcm', 'QCM à l’écran'], ['import', 'Import des réponses'], ['res', 'Résultats']], tab)}<div class="k3body">${body}</div><p><button class="btn sm" data-a="k3n" data-v="phys">Tests physiques</button> <button class="btn sm" data-a="r3open" data-v="qsed:h-sed-q">Quiz sédentarité (Kit École)</button> <button class="btn sm" data-a="r3open" data-v="tests:h-tests">Bibliothèque de tests (Kit École)</button></p>`);
+}
+function k3Csv(name, rows){
+  const u = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+function k3QImport(q, text){
+  const n = k3QList(q).length, rows = k3Get('q-' + q.id, []); let ok = 0, bad = 0;
+  text.replace(/^\ufeff/, '').split(/\r?\n/).forEach(l => {
+    if (!l.trim()) return; const c = l.split(/[;\t,]/).map(x => x.trim().replace(/^"|"$/g, ''));
+    if (/^code$/i.test(c[0])) return;
+    const a = c.slice(1, n + 1).map(x => { const k = q.scale.findIndex(s => s.toLowerCase() === x.toLowerCase()); if (k >= 0) return k + 1; const v = /^\d+$/.test(x) ? +x : 0; return v >= 1 && v <= q.scale.length ? v : 0; });
+    if (!a.some(Boolean)){ bad++; return; }
+    const i = rows.findIndex(r => r.code === c[0]); if (i >= 0) rows[i] = {code: c[0], a}; else rows.push({code: c[0], a}); ok++;
+  });
+  k3Set('q-' + q.id, rows); toast(`${ok} réponse(s) importée(s)${bad ? `, ${bad} ligne(s) ignorée(s)` : ''}`); if (ok){ K3N.tab = 'res'; k3Draw(); }
+}
+/* thèmes santé et mémoire : quiz, fiches de travail, fiches jeux */
+function k3pTheme(){
+  const T = K3TH[K3N.arg], tab = K3N.tab || 'quiz', mem = K3N.arg === 'memoire';
+  let body = '';
+  if (tab === 'quiz') body = `${T.quiz.map((q, i) => `<fieldset class="k3qq"><legend>${i + 1}. ${esc(q[0])}</legend>${q.slice(1).map((c, j) => ({c, j})).sort((a, b) => ((a.j * 7 + i * 3) % 5) - ((b.j * 7 + i * 3) % 5)).map(o => `<label><input type="radio" name="z${i}" value="${o.j}"> ${esc(o.c)}</label>`).join('')}<small class="k3fb" id="k3fb${i}"></small></fieldset>`).join('')}<p><button class="btn primary" data-a="k3z-check">Voir mon score</button> <b id="k3z-score" role="status"></b></p>`;
+  if (tab === 'travail' || tab === 'jeux') body = `<ul class="k3rows">${T[tab].map(([slug, title]) => `<li><div><b>${esc(title)}</b></div>${k3Both('themes/' + slug)}</li>`).join('')}</ul>`;
+  const extra = mem ? `<p><b>Jeux à l’écran :</b> ${[['paires', 'Paires'], ['suite', 'Suite de couleurs'], ['mots', 'Liste de mots'], ['geste', 'Mémoire en mouvement']].map(([p, l]) => `<button class="btn sm" data-a="r3open" data-v="memo:${p}">${l}</button>`).join(' ')}</p>`
+    : `<p><button class="btn sm" data-a="r3open" data-v="${T.ecole}">Quiz avec import des réponses (Kit École)</button></p>`;
+  k3Screen('prev', T.label, T.icon, `${k3TabBar([['quiz', 'Quiz'], ['travail', 'Fiches de travail'], ['jeux', 'Fiches jeux']], tab)}<div class="k3body">${body}</div>${extra}`);
+}
+/* défis : paramétrage, sélection, résultats */
+const K3DF = {
+  pas: {label: 'Défis challenge de pas', icon: 'pas', pick: d => /\bpas\b|march|\bkm\b|kilom|trajet/i.test(d[1]), links: {param: [['Créer les équipes', 'pas:u-teams'], ['Composer les équipes', 'pas:u-compose'], ['Créer les challenges', 'pas:p-challenges'], ['Composer les challenges', 'pas:p-composech']], sel: [['Saisie des pas', 'pas:pas'], ['Importer les pas', 'pas:k-feuilles']], res: [['Résultats challenges', 'pas:classement'], ['Résultats animations', 'pas:podium'], ['Classement médailles', 'pas:medailles']]}},
+  groupes: {label: 'Défis de groupes', icon: 'ecoles', pick: d => d[0] >= 4, links: {sel: [['Défis d’écoles en ligne', 'defis:d-inter']], res: [['Résultats et badges', 'defis:d-inter-r']]}},
+  jour: {label: 'Défis individuels quotidiens', icon: 'nutri', pick: d => d[0] <= 2, links: {sel: [['Défi santé du jour (agenda)', 'defis:d-cal']]}},
+  coop: {label: 'Défis coopération classe', icon: 'coop', pick: d => d[0] === 3, links: {sel: [['Fiches coopération du Kit École', 'defis:d-coop']]}},
+  cc2s: {label: 'Défis CC2S', icon: 'cc2s', pick: d => d[0] === 4, links: {sel: [['Inscription au défi CC2S', 'defis:d-cc2s']], res: [['Résultats en cours', 'defis:d-cc2s-r']]}}
+};
+const k3DfState = k => Object.assign({from: '', to: '', goal: '', who: '', sel: [], sc: {}}, k3Get('defi-' + k, {}));
+const k3DfLinks = (D, t) => (D.links[t] || []).length ? `<p class="k3links">${D.links[t].map(([l, v]) => `<button class="btn sm" data-a="r3open" data-v="${v}">${l}</button>`).join(' ')}</p>` : '';
+function k3pDefi(){
+  const key = K3N.arg, D = K3DF[key], tab = K3N.tab || 'param', st = k3DfState(key), L = K3DEFIS.filter(D.pick), who = st.who.split('\n').map(x => x.trim()).filter(Boolean);
+  let body = k3DfLinks(D, tab);
+  if (tab === 'param') body += `<p>Réglages de vos défis, gardés sur cet appareil.</p><label class="k3fl">Du<input type="date" data-k3d="from" value="${st.from}"></label><label class="k3fl">Au<input type="date" data-k3d="to" value="${st.to}"></label>
+    <label class="k3fl">Objectif ou règle particulière<input data-k3d="goal" maxlength="120" value="${esc(st.goal)}"></label>
+    <label class="k3fl">Participants : un par ligne (classe, équipe ou numéro)<textarea data-k3d="who" rows="6" placeholder="CM1 A\nCM2 B">${esc(st.who)}</textarea></label><p><button class="btn primary" data-a="k3t" data-v="sel">Suivant : sélectionner les défis →</button></p>`;
+  if (tab === 'sel') body += `<label class="k3fl">Rechercher<input id="k3d-q" type="search"></label><p><b id="k3d-n">${st.sel.length}</b> défi(s) sélectionné(s) sur ${L.length}.</p><ul class="k3rows check">${L.map(d => { const on = st.sel.includes(d[1]); return `<li data-s="${esc((d[1] + ' ' + d[2]).toLowerCase())}"><button type="button" class="${on ? 'on' : ''}" data-a="k3d-tog" data-v="${esc(d[1])}" aria-pressed="${on}"><span class="k3ck">${on ? '✓' : ''}</span><b>${esc(d[1])}</b><small>${esc(d[2])} <em>${esc(d[3])}</em></small></button><span class="k3dl"><a href="documents/defis/${d[4]}.pdf" target="_blank" rel="noopener">Fiche PDF</a></span></li>`; }).join('')}</ul>`;
+  if (tab === 'res'){
+    const sel = L.filter(d => st.sel.includes(d[1]));
+    body += !sel.length || !who.length ? '<p>Ajoutez des participants dans « Paramétrage » et choisissez des défis dans « Sélection ».</p>' : sel.map(d => {
+      const rows = who.map(w => { const s = st.sc[d[1] + '|' + w] || {}; return {w, p: s.p, n: s.n || 1, v: s.p === undefined || s.p === '' ? null : Math.round(s.p / (s.n || 1) * 100) / 100}; });
+      return `<section class="k3group"><h3>${esc(d[1])}</h3><small>${esc(d[3])}</small><div class="k3scroll"><table class="k3tb"><tr><th>Participant</th><th>Points</th><th>Personnes</th><th>Score par personne</th><th>Rang</th></tr>${rows.map(r => `<tr><td>${esc(r.w)}</td><td><input type="number" min="0" data-k3s="p" data-d="${esc(d[1])}" data-w="${esc(r.w)}" value="${r.p === undefined ? '' : r.p}"></td><td><input type="number" min="1" data-k3s="n" data-d="${esc(d[1])}" data-w="${esc(r.w)}" value="${r.n}"></td><td>${r.v === null ? '' : r.v}</td><td>${r.v === null ? '' : 1 + rows.filter(o => o.v !== null && o.v > r.v).length}</td></tr>`).join('')}</table></div></section>`; }).join('');
+  }
+  k3Screen('defi', D.label, D.icon, `${k3TabBar([['param', 'Paramétrage'], ['sel', 'Sélection'], ['res', 'Résultats']], tab)}<div class="k3body">${body}</div>`);
+}
+/* interdisciplinaires : routines, fiches, leçons × matières × niveaux */
+const K3IN_M = [['routines', 'Routines'], ['fiches', 'Fiches'], ['lecons', 'Leçons']];
+const K3IN_N = [['', 'Tous niveaux'], ['2', 'CP · CE1 · CE2'], ['3', 'CM1 · CM2 · 6e'], ['4', '5e · 4e · 3e']];
+const K3IN_TOOL = {fr: 'i-fr', maths: 'i-maths', ang: 'i-ang', svt: 'i-svt', hist: 'i-hist', geo: 'i-geo', emc: 'i-emc', arts: 'i-arts', mus: 'i-mus'};
+function k3pInter(){
+  const mode = K3N.arg || 'routines', disc = K3N.disc || 'fr', niv = K3N.niv || '', D = K3INTER.find(x => x[0] === disc);
+  const L = D[3][mode].map((x, i) => ({n: ['2', '3', '4'][i], t: x[0], d: x[1]})).filter(x => !niv || x.n === niv);
+  k3Screen('inter', 'Interdisciplinaires', 'inter', `<div class="k3big">${K3IN_M.map(([k, l]) => `<button type="button" class="${k === mode ? 'on' : ''}" data-a="k3i-mode" data-v="${k}">${l}</button>`).join('')}</div>
+    <nav class="k3disc" aria-label="Matières">${K3INTER.map(([k, l, c]) => `<button type="button" style="--d:${c}" class="${k === disc ? 'on' : ''}" data-a="k3i-disc" data-v="${k}">${l}</button>`).join('')}</nav>
+    <div class="k3dbox" style="--d:${D[2]}"><div class="k3chips" role="group" aria-label="Niveau">${K3IN_N.map(([v, l]) => `<button type="button" class="${niv === v ? 'on' : ''}" data-a="k3i-niv" data-v="${v}">${l}</button>`).join('')}</div>
+    <ul class="k3rows">${L.map(x => `<li><details><summary><b>${esc(x.t)}</b><small>${K3IN_N.find(n => n[0] === x.n)[1]}</small></summary><p>${esc(x.d)}</p></details></li>`).join('')}</ul>
+    <p><button class="btn sm" data-a="r3open" data-v="inter:${K3IN_TOOL[disc]}">Générateur ${D[1]}</button>${mode === 'routines' ? ' <button class="btn sm" data-a="r3open" data-v="inter:routines">Routine à projeter (dictée, problème, anglais)</button>' : ''}${mode === 'fiches' ? ' <button class="btn sm" data-a="r3open" data-v="inter:i-jeux">Fiches jeux du Kit École</button>' : ''}${mode === 'lecons' ? ' <button class="btn sm" data-a="r3open" data-v="inter:i-lecons">Leçons du Kit École</button>' : ''}</p></div>`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v;
+  if (a === 'k3n'){ const [p, x] = v.split('|'); if (p === 'ap' || p === 'sport'){ r3Close(); pendingDate = todayStr(); k3wStart(p); } else k3Nav(p, x); return; }
+  if (a === 'k3t'){ K3N.tab = v; k3Draw(); }
+  else if (a === 'k3i-mode'){ K3N.arg = v; k3Draw(); }
+  else if (a === 'k3i-disc'){ K3N.disc = v; k3Draw(); }
+  else if (a === 'k3i-niv'){ K3N.niv = v; k3Draw(); }
+  else if (a === 'k3q-fill'){ K3N.arg = v; K3N.tab = 'qcm'; k3Draw(); }
+  else if (a === 'k3q-save'){ const q = k3QFind(K3N.arg), code = (document.getElementById('k3q-code').value || '').trim(), ans = k3QList(q).map((t, i) => +((document.querySelector(`input[name="q${i}"]:checked`) || {}).value || 0));
+    if (!code) return toast('Indiquez un code de participant.'); if (!ans.some(Boolean)) return toast('Cochez au moins une réponse.');
+    const rows = k3Get('q-' + q.id, []).filter(r => r.code !== code); rows.push({code, a: ans}); k3Set('q-' + q.id, rows); toast('Réponses enregistrées'); K3N.tab = 'res'; k3Draw(); }
+  else if (a === 'k3q-model'){ const q = k3QFind(K3N.arg); k3Csv(`modele-${q.id}.csv`, [['code', ...k3QList(q)], ['A01', ...k3QList(q).map(() => '')]]); }
+  else if (a === 'k3q-import'){ k3QImport(k3QFind(K3N.arg), document.getElementById('k3q-text').value); }
+  else if (a === 'k3q-export'){ const q = k3QFind(K3N.arg), st = k3QStats(q); k3Csv(`resultats-${q.id}.csv`, [['code', ...k3QList(q)], ...st.rows.map(r => [r.code, ...r.a.map(x => x ? q.scale[x - 1] : '')])]); }
+  else if (a === 'k3q-clear'){ const q = k3QFind(K3N.arg); if (confirm('Effacer les réponses de ce questionnaire sur cet appareil ?')){ k3Set('q-' + q.id, []); k3Draw(); } }
+  else if (a === 'k3z-check'){ const T = K3TH[K3N.arg]; let n = 0; T.quiz.forEach((q, i) => { const c = document.querySelector(`input[name="z${i}"]:checked`), ok = c && c.value === '0'; if (ok) n++; document.getElementById('k3fb' + i).textContent = ok ? '✓ Juste' : 'Réponse : ' + q[1]; }); document.getElementById('k3z-score').textContent = `${n} sur ${T.quiz.length}`; }
+  else if (a === 'k3d-tog'){ const st = k3DfState(K3N.arg), i = st.sel.indexOf(v); if (i < 0) st.sel.push(v); else st.sel.splice(i, 1); k3Set('defi-' + K3N.arg, st);
+    b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0); b.querySelector('.k3ck').textContent = i < 0 ? '✓' : ''; document.getElementById('k3d-n').textContent = st.sel.length; }
+});
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'k3d-q'){ const q = e.target.value.toLowerCase(); document.querySelectorAll('#r3box .k3rows li[data-s]').forEach(li => li.hidden = !li.dataset.s.includes(q)); }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.dataset) return;
+  if (t.id === 'k3q-sel'){ K3N.arg = t.value; k3Draw(); }
+  else if (t.id === 'k3q-file' && t.files[0]){ if (t.files[0].size > 500000) return toast('Fichier trop gros.'); t.files[0].text().then(x => k3QImport(k3QFind(K3N.arg), x)); }
+  else if (t.dataset.k3d){ const st = k3DfState(K3N.arg); st[t.dataset.k3d] = t.value; k3Set('defi-' + K3N.arg, st); }
+  else if (t.dataset.k3s){ const st = k3DfState(K3N.arg), id = t.dataset.d + '|' + t.dataset.w; const c = st.sc[id] = st.sc[id] || {}; c[t.dataset.k3s] = t.value === '' ? '' : Math.max(t.dataset.k3s === 'n' ? 1 : 0, +t.value); k3Set('defi-' + K3N.arg, st); k3Draw(); }
+});
+
+/* ---------- les tuiles ---------- [rubrique, nom, description, icône, onglets, action native, ligne (0 = masquée)] */
+(() => {
+  const h = x => [x[0], x[1], x[2], x[3], x[4], '', 0];
+  const old = K3H, pages = g => old[g].map(h), tile = p => Object.values(old).flat().find(t => t[4].some(x => x[0] === p));
+  const pick = p => tile(p)[4];
+  K3H.sed = [['rout', 'Fiches routines', 'La liste des routines, rangées par type.', 'routine', [], 'routines', 1],
+    ['rout', 'Vidéos pauses actives', 'À projeter en classe.', 'pause', pick('s-videos'), '', 1],
+    ['recres', 'Récrés actives', 'Jeux de cour avec marquage au sol.', 'recre', pick('a-recre'), '', 1],
+    ['jeux', 'Jeux', 'Jeux de 2 minutes en diaporama.', 'jeu', pick('s-jeux'), '', 2],
+    ['pas', 'Défi compteur de pas', 'Équipes, challenges, saisie et résultats.', 'pas', pick('u-teams'), '', 2],
+    h(tile('s-routines'))];
+  K3H.ap = [['tests', 'Tests physiques', 'Souplesse, force, aérobie, équilibre.', 'test', [], 'phys', 1],
+    ['ap', 'AP', 'Créer une séance d’activité physique ou d’EPS.', 'apq', [], 'ap', 1],
+    ['sport', 'Sports', 'Créer une séance de sport.', 'defi', [], 'sport', 1],
+    h(tile('a-apq')), h(tile('a-sport')), h(tile('a-cycles'))];
+  const prevOld = pages('prev');
+  K3H.prev = [['tests', 'Tests', 'Questionnaires QCM, import des réponses, résultats.', 'test', [], 'tests', 1],
+    ['addic', 'Addiction aux écrans', 'Quiz, fiches de travail, fiches jeux.', 'ecran', [], 'theme|ecrans', 2],
+    ['nutri', 'Nutrition', 'Quiz, fiches de travail, fiches jeux.', 'nutri', [], 'theme|nutrition', 2],
+    ['mental', 'Santé mentale', 'Quiz, fiches de travail, fiches jeux.', 'mental', [], 'theme|mental', 2],
+    ['memo', 'Jeux de mémoire', 'Quiz, fiches de travail, fiches et jeux à l’écran.', 'memo', [], 'theme|memoire', 3], ...prevOld];
+  const defiOld = pages('defi');
+  K3H.defi = [...Object.entries(K3DF).map(([k, d]) => [k === 'pas' ? 'pas' : 'defis', d.label, 'Paramétrage, sélection, résultats.', d.icon, [], 'defi|' + k, 1]), ...defiOld];
+  const interOld = pages('inter');
+  K3H.inter = [['inter', 'Routines', 'Par matière et par niveau.', 'routine', [], 'inter|routines', 1],
+    ['inter', 'Fiches', 'Par matière et par niveau.', 'jeu', [], 'inter|fiches', 1],
+    ['inter', 'Leçons', 'Par matière et par niveau.', 'lecon', [], 'inter|lecons', 1], ...interOld];
+  const rc = R3.find(x => x[0] === 'recres'); if (rc) rc[4] = 'sed';
+})();
+function k3Allowed(g){ const L = r3List(); return (K3H[g] || []).filter(t => t[6] !== 0 && L.some(x => x[0] === t[0] || (t[0] === 'pas' && x[0] === 'defis'))); }
+function r3Hub(g){
+  const list = k3Allowed(g); if (!list.length) return r3Close();
+  r3Stop(); const z = r3Box(); z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = ''; R3S.turn = (R3S.turn || 0) + 1;
+  const rows = [...new Set(list.map(t => t[6]))].sort();
+  z.innerHTML = `<div class="k3hub f-${g}"><header class="k3top"><span class="k3tic">${k3Svg(g)}</span><h2>${K3G[g][0].replace(/&/g, '&amp;')}</h2></header><p>${K3INTRO[g]}</p>
+    ${rows.map(r => `<div class="hubgrid k3row">${list.filter(t => t[6] === r).map(t => k3TileBtn(t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>`).join('')}</div>`;
+  z.classList.add('on'); document.documentElement.classList.add('r3lock'); window.scrollTo(0, 0); z.scrollTop = 0; r3Side();
+}
+
 /* sous-rubriques de chaque entrée, affichées dans le menu de gauche */
 const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']]; return {
   rout: [['s-routines', 'Routines'], ['s-videos', 'Pauses actives']],
