@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-IL6zKEOZEfkP+bW3eZX3VgZta0PBqxuYS6h/b0DEkC4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-LmCVtHj4KzFyMSvnu/dKK0gzdmeQ31oHEgUXR6Gy+VM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1924,6 +1924,14 @@ html:has(.modal-bg){overflow:hidden}
 #r3box .r3tabs .k3pasf button.on,#r3box .r3tabs .k3pass button.on{font-size:14px;padding:9px 12px}
 .k3pass{display:flex;gap:6px;margin-top:8px}
 #r3box .r3tabs .k3pass button{flex:0 0 auto}
+#k3dia-cue{font-size:1.9em;font-weight:800;color:#5fd3c4;min-height:1.3em;margin:.2em 0}
+#k3dia-cue.stop{color:#ff6b5e}
+.k3dian{font-size:.7em;opacity:.7}
+#k3dia h2+span{display:flex;gap:6px}
+#k3dia #k3dia-slide{font-size:clamp(20px,3.1vw,48px)}
+#k3dia #k3dia-slide>div:last-child{max-width:60vw}
+#k3dia .k3diaf .k3fig{width:clamp(180px,44vh,480px)}
+@media (max-width:700px){#k3dia #k3dia-slide>div:last-child{max-width:100%}#k3dia .k3diaf .k3fig{width:180px}}
 .k3open{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;color:inherit}
 .k3open small{display:block}
 #k3pv{position:fixed;inset:0;z-index:2147483000;background:rgba(15,33,48,.6);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -12810,8 +12818,8 @@ render = function(...args){ const r = k3RenderHome.apply(this, args); k3HomeBar(
 const K3RF = Object.fromEntries(`
 La météo du corps~Marche sur place~Aucun~Change d’allure selon la météo annoncée.~Il fait beau : marche sur place.~La pluie puis le vent : accélère et balance les bras.~L’orage : montées de genoux ; le soleil revient, on ralentit.~Rester en marche tout le temps.~L’élève devient à son tour le présentateur météo.~Laisser un espace d’un bras autour de chacun.
 Les animaux~r-animaux~Aucun~Imite cinq animaux, 20 secondes chacun.~L’ours marche à quatre pattes, la grenouille saute.~Le flamant tient sur un pied, le chat s’étire.~Le serpent ondule, puis on revient debout.~Choisir seulement les animaux sans saut.~Enchaîner deux animaux sans pause.~Vérifier que le sol est dégagé et propre.
-Stop et go~Montées de genoux douces~Un signal (tambourin ou voix)~Cours sur place et arrête-toi net au signal.~Au signal « go », cours ou marche sur place.~Au signal « stop », deviens une statue.~Recommence en changeant le rythme des signaux.~Marcher au lieu de courir.~Ajouter un signal « saute » ou « accroupi ».~Rester sur place, sans courir dans la salle.
-La danse éclair~Sauts écarts ou pas écartés~Musique~Danse, puis fige-toi quand la musique se tait.~La musique démarre : bouge tout le corps.~Silence : reste immobile trois secondes.~La musique reprend : change de mouvement.~Bouger seulement les bras et les hanches.~Reproduire le mouvement d’un meneur.~Garder ses distances pour ne pas se cogner.
+Stop et go~Montées de genoux douces~Aucun (l’écran donne les signaux)~Cours sur place et arrête-toi net au signal.~Au signal « go », cours ou marche sur place.~Au signal « stop », deviens une statue.~Recommence en changeant le rythme des signaux.~Marcher au lieu de courir.~Ajouter un signal « saute » ou « accroupi ».~Rester sur place, sans courir dans la salle.
+La danse éclair~Sauts écarts ou pas écartés~Aucun (l’écran joue la musique)~Danse, puis fige-toi quand la musique se tait.~La musique démarre : bouge tout le corps.~Silence : reste immobile trois secondes.~La musique reprend : change de mouvement.~Bouger seulement les bras et les hanches.~Reproduire le mouvement d’un meneur.~Garder ses distances pour ne pas se cogner.
 La statue gainée~Pieds l’un devant l’autre~Aucun~Reste droit et tonique quand on te pousse doucement.~Debout, pieds écartés, ventre rentré.~Un camarade pousse très doucement une épaule.~Tiens sans bouger les pieds, puis échangez.~Pieds plus écartés.~Pieds l’un devant l’autre.~Poussée légère et annoncée, jamais dans le dos ni par surprise.
 Lever sans les mains~Lever de chaise sans les mains~Une chaise stable~Lève-toi et assieds-toi dix fois sans les mains.~Assis au milieu de la chaise, pieds à plat.~Bras croisés sur la poitrine, lève-toi complètement.~Rassieds-toi lentement, sans te laisser tomber.~Une main sur la table pour aider.~Descendre en trois secondes.~Chaise sans roulettes, calée contre un mur si possible.
 Sur la pointe des pieds~Sur la pointe des pieds~Aucun (table pour l’appui)~Monte, tiens, puis redescends lentement.~Debout, pieds parallèles, regard devant.~Monte sur la pointe des pieds et compte jusqu’à cinq.~Redescends doucement et recommence.~Se tenir à la table.~Tenir sur un seul pied avec appui.~Garder un appui à portée de main.
@@ -12846,50 +12854,151 @@ async function k3RfOdt(d){
     + H('Consigne') + P(d.cons, 'b') + H('Déroulement') + d.steps.map((t, i) => P(`${i + 1}. ${t}`)).join('') + H('Variantes') + P('Plus facile : ' + d.f) + P('Plus difficile : ' + d.d) + H('Sécurité') + P(d.secu);
   return k3OdtWrap(body, pics);
 }
-/* diaporama : consigne, déroulement, variantes + compte à rebours */
-const K3D = {d: null, i: 0, total: 0, left: 0, end: 0, t: null, ac: null};
-function k3DiaBeep(f, len){ try { K3D.ac = K3D.ac || new (window.AudioContext || window.webkitAudioContext)(); K3D.ac.resume(); const o = K3D.ac.createOscillator(), g = K3D.ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(K3D.ac.destination); g.gain.setValueAtTime(.25, K3D.ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, K3D.ac.currentTime + len); o.start(); o.stop(K3D.ac.currentTime + len); } catch(e){} }
+/* diaporama guidé : un clic, puis tout s'enchaîne (consignes aux élèves, voix, signaux, compte à rebours)
+   ligne : figure ~ consigne ~ secondes ~ signaux « mot/secondes » (répétés) ~ musique */
+const K3RGO = {
+'La météo du corps': `Marche sur place~Il fait beau : marche tranquillement sur place.~40
+Marche active~Il pleut : marche plus vite et balance les bras.~35
+Talons-fesses doux~Le vent se lève : talons vers les fesses.~30
+Montées de genoux douces~C’est l’orage : monte les genoux !~30
+Marche sur place~Le soleil revient : ralentis doucement.~25
+Respiration lente~Arrête-toi et respire lentement.~20`,
+'Les animaux': `Grandes foulées marchées~L’ours : marche à quatre pattes.~30
+Squats~La grenouille : accroupis-toi et saute doucement.~30
+Le flamant rose~Le flamant rose : tiens sur un pied, puis change.~30~Un pied/10,L’autre pied/10
+Le chat et la vache~Le chat : étire ton dos.~30
+Rotations douces du buste~Le serpent : ondule tout doucement.~35
+Se grandir et respirer~Redeviens un enfant : grandis-toi et respire.~25`,
+'Stop et go': `Marche sur place~Échauffe-toi : marche sur place.~20
+Montées de genoux douces~Cours sur place à GO, deviens une statue à STOP.~60~GO !/8,STOP !/3,GO !/6,STOP !/4,GO !/10,STOP !/3
+Talons-fesses doux~Plus difficile à deviner : écoute bien !~60~GO !/5,STOP !/4,GO !/9,STOP !/3,GO !/4,STOP !/5
+Marche sur place~Ralentis : marche doucement.~20
+Respiration lente~Respire lentement.~20`,
+'La danse éclair': `Pas de côté~Écoute la musique et échauffe-toi.~25~~1
+Sauts écarts ou pas écartés~Danse ! Quand la musique se tait, deviens une statue.~65~Danse !/10,Statue !/4,Danse !/7,Statue !/5,Danse !/12,Statue !/4~1
+Lever les bras au ciel~Danse avec les bras ! Statue au silence.~65~Danse !/8,Statue !/5,Danse !/11,Statue !/4,Danse !/6,Statue !/5~1
+Respiration lente~La fête est finie : respire lentement.~25`,
+'La statue gainée': `Se grandir et respirer~Mets-toi par deux. Debout, pieds écartés, ventre rentré.~30
+Pieds l’un devant l’autre~Élève A est la statue. Élève B pousse très doucement une épaule.~55~Pousse doucement/5,Statue, tiens bon !/8
+Pieds l’un devant l’autre~On échange ! Élève B est la statue.~55~Pousse doucement/5,Statue, tiens bon !/8
+Relâchement nuque et épaules~Relâche les épaules et respire.~40`,
+'Lever sans les mains': `Se lever d’une chaise~Assieds-toi au milieu de la chaise, pieds à plat, bras croisés.~20
+Lever de chaise sans les mains~Lève-toi et rassieds-toi sans les mains.~40~Lève-toi/4,Assieds-toi/4
+Extension de jambe assis~Petite pause : tends une jambe, puis l’autre.~20~Jambe droite/5,Jambe gauche/5
+Lever de chaise sans les mains~Encore ! Rassieds-toi très lentement.~30~Lève-toi/3,Assieds-toi lentement/6
+Se grandir et respirer~Bravo. Respire calmement.~10`,
+'Sur la pointe des pieds': `Pointes de pieds~Debout près d’une table, pieds côte à côte.~15
+Sur la pointe des pieds~Monte sur la pointe des pieds, tiens, redescends.~40~Monte/3,Tiens/5,Descends/3
+Sur les talons~Maintenant sur les talons, sans tomber.~25~Sur les talons/5,Repose/3
+Debout sur un pied avec appui~Sur un seul pied, une main sur la table.~30~Pied droit/15,Pied gauche/15
+Étirement des mollets~Étire tes mollets et respire.~10`,
+'Le chat assis': `Se grandir et respirer~Assieds-toi, les mains sur les genoux, dos droit.~20
+Chat et dos rond~Souffle en faisant le dos rond, inspire en ouvrant la poitrine.~60~Souffle, dos rond/6,Inspire, dos droit/6
+Inclinaison sur le côté~Penche-toi doucement d’un côté, puis de l’autre.~25~À droite/6,À gauche/6
+Rouler les épaules~Roule tes épaules et respire.~15`,
+'Cueillir les pommes': `Se grandir bras au ciel~Debout, pieds bien stables. Regarde le pommier !~20
+r-pommes~Attrape les pommes très haut, une main après l’autre.~50~Main droite/4,Main gauche/4
+Sur la pointe des pieds~Les plus hautes : monte sur la pointe des pieds.~30~Attrape !/4,Redescends/3
+Respiration lente~Pose ton panier et respire.~20`,
+'Les cercles': `Cercles de chevilles~Fais des cercles avec une cheville, puis l’autre.~40~Cheville droite/10,Cheville gauche/10
+Cercles de poignets~Fais tourner tes poignets.~30~Dans un sens/8,Dans l’autre/8
+Cercles d’épaules~Fais tourner tes épaules.~40~Vers l’arrière/10,Vers l’avant/10
+Tourner la tête en marchant~Lentement : dis oui, puis non avec la tête.~45~Oui…/7,Non…/7
+Respiration lente~Ferme les yeux et respire.~25`,
+'Le moulin': `Se grandir et respirer~Écarte les pieds, genoux souples.~20
+Rotations douces du buste~Tourne le buste, les bras suivent tout seuls.~50~À droite/3,À gauche/3
+Rotation du buste assis~Suis des yeux ta main qui va derrière.~30~Regarde à droite/5,Regarde à gauche/5
+Respiration lente~Ralentis, arrête-toi et respire.~20`,
+'Toucher ses pieds': `Se grandir bras au ciel~Debout, inspire et grandis-toi.~20
+Toucher ses pieds~Souffle et descends doucement vers tes pieds.~50~Descends en soufflant/8,Remonte lentement/8
+Étirement de l’arrière de la cuisse~Une jambe devant, pointe relevée.~30~Jambe droite/15,Jambe gauche/15
+Respiration lente~Remonte lentement et respire.~20`,
+'Main gauche, pied droit': `Marche sur place~Marche sur place.~30
+r-croise~Touche ton genou droit avec ta main gauche, puis change.~50~Main gauche, genou droit/4,Main droite, genou gauche/4
+r-croise~Plus vite !~40~Gauche-droit/2,Droit-gauche/2
+r-croise~Derrière toi : touche ton pied avec la main opposée.~35~Main gauche, pied droit/4,Main droite, pied gauche/4
+Respiration lente~Ralentis et respire.~25`,
+'Le flamant rose': `Debout sur un pied sans appui~Fixe un point devant toi. Prépare-toi.~20
+Le flamant rose~Lève le pied gauche et ne bouge plus.~25
+Le flamant rose~Change : lève le pied droit.~25
+L’arbre~L’arbre : pied contre la jambe, bras en branches.~40~Pied gauche/20,Pied droit/20
+Respiration lente~Repose tes deux pieds et respire.~10`,
+'La chaîne de gestes': `Marche sur place~Mets-toi en cercle. Marche sur place en attendant ton tour.~30
+Boxe debout légère~Le 1er élève montre un geste : tout le monde le fait.~24
+Lever les bras au ciel~Le 2e refait la chaîne et ajoute son geste.~24
+Pas de côté~Au 3e : refais la chaîne, puis ajoute.~24
+Cercles d’épaules~Au 4e : refais la chaîne, puis ajoute.~24
+Squats~Au 5e : refais la chaîne, puis ajoute.~24
+Rotations douces du buste~Au 6e : refais la chaîne, puis ajoute.~24
+Extension de hanche debout~Au 7e : refais la chaîne, puis ajoute.~24
+Boxe debout légère~Au 8e : refais la chaîne, puis ajoute.~24
+Marche sur place~Toute la chaîne une dernière fois !~48
+Respiration lente~Bravo à tous ! Respirez lentement.~30`};
+const k3Phases = d => K3RGO[d.n].split('\n').map(l => { const [fig, txt, s, cues, mu] = l.split('~'); return {fig, txt, s: +s, mu: !!mu, cues: cues ? cues.split(/(?<=\/\d+),/).map(c => { const i = c.lastIndexOf('/'); return [c.slice(0, i), +c.slice(i + 1)]; }) : []}; });
+const K3PREP = 12;
+const K3D = {d: null, ph: [], i: -1, cue: '', el: 0, from: 0, t: null, ac: null, voice: true, lock: null, note: 0};
+function k3DiaTone(f, len, vol){ try { K3D.ac = K3D.ac || new (window.AudioContext || window.webkitAudioContext)(); K3D.ac.resume(); const o = K3D.ac.createOscillator(), g = K3D.ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(K3D.ac.destination); g.gain.setValueAtTime(vol, K3D.ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, K3D.ac.currentTime + len); o.start(); o.stop(K3D.ac.currentTime + len); } catch(e){} }
+function k3DiaSay(t){ try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); if (!K3D.voice) return; const u = new SpeechSynthesisUtterance(t.replace(/[…]/g, '')); u.lang = 'fr-FR'; u.rate = .95; speechSynthesis.speak(u); } catch(e){} }
 const k3Mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-function k3DiaClock(){
-  const el = document.getElementById('k3dia-time'); if (!el) return;
-  const s = Math.max(0, Math.ceil(K3D.left - 1e-3)); el.textContent = s ? k3Mmss(s) : 'Terminé !';
-  el.classList.toggle('end', s <= 5); document.getElementById('k3dia-bar').style.width = (100 * K3D.left / K3D.total) + '%';
-  document.getElementById('k3dia-go').textContent = K3D.t ? '❚❚ Pause' : (K3D.left <= 0 ? '↻ Recommencer' : K3D.left < K3D.total ? '▶ Reprendre' : '▶ Démarrer');
+const k3DiaTotal = () => K3D.ph.reduce((a, p) => a + p.s, 0);
+const k3DiaNow = () => K3D.t ? K3D.el + (Date.now() - K3D.from) / 1000 : K3D.el;
+function k3DiaDraw(){
+  const z = document.getElementById('k3dia-slide'); if (!z) return;
+  const T = k3DiaTotal(), now = Math.min(T, k3DiaNow());
+  let i = 0, start = 0; while (i < K3D.ph.length - 1 && now >= start + K3D.ph[i].s){ start += K3D.ph[i].s; i++; }
+  const end = now >= T, p = K3D.ph[i], idx = end ? K3D.ph.length : i;
+  if (idx !== K3D.i){
+    K3D.i = idx; K3D.cue = '';
+    const nx = K3D.ph[i + 1];
+    z.innerHTML = end ? `<div class="k3diaf">${k3FigSVG('Lever les bras au ciel')}</div><div><p class="big">Bravo !</p><p>La routine est terminée. Retourne calmement à ta place.</p></div>`
+      : `<div class="k3diaf">${k3FigSVG(p.fig)}</div><div><h3>${i ? `Étape ${i} / ${K3D.ph.length - 1}` : 'Prépare-toi'}</h3><p class="big">${esc(p.txt)}</p>${i ? '' : `<p>Matériel : ${esc(K3D.d.mat)}</p><p>Sécurité : ${esc(K3D.d.secu)}</p>`}<p id="k3dia-cue" aria-live="assertive"></p>${nx ? `<p class="k3dian">Ensuite : ${esc(nx.txt)}</p>` : ''}</div>`;
+    if (K3D.t){ k3DiaTone(end ? 1320 : 880, end ? .9 : .25, .2); k3DiaSay(end ? 'Bravo ! La routine est terminée.' : p.txt); }
+    if (end){ K3D.el = T; k3DiaHalt(); }
+  }
+  const el = now - start, left = end ? 0 : Math.ceil(p.s - el - 1e-3);
+  document.getElementById('k3dia-time').textContent = end ? 'Terminé !' : k3Mmss(left);
+  document.getElementById('k3dia-time').classList.toggle('end', !end && left <= 5);
+  document.getElementById('k3dia-bar').style.width = (100 * now / T) + '%';
+  document.getElementById('k3dia-go').textContent = end ? '↻ Recommencer' : K3D.t ? '❚❚ Pause' : '▶ Reprendre';
+  let cue = '';
+  if (!end && p.cues.length){
+    const cyc = p.cues.reduce((a, c) => a + c[1], 0); let x = el % cyc, k = 0, n = 0; while (x >= p.cues[k][1]){ x -= p.cues[k][1]; k++; }
+    n = Math.floor(el / cyc) * p.cues.length + k; cue = p.cues[k][0];
+    const c = document.getElementById('k3dia-cue');
+    if (c && K3D.cue !== n){ K3D.cue = n; c.textContent = cue; c.classList.toggle('stop', /STOP|Statue/.test(cue)); if (K3D.t && n > 0){ k3DiaSay(cue); k3DiaTone(/STOP|Statue/.test(cue) ? 330 : 660, .2, .2); } }
+  }
+  /* petite musique, coupée pendant « Statue ! » */
+  if (K3D.t && !end && p.mu && !/Statue/.test(cue)){ const b = Math.floor(now / .4); if (b !== K3D.note){ K3D.note = b; k3DiaTone([392, 494, 587, 494, 440, 523, 659, 523][b % 8], .28, .08); } }
 }
-function k3DiaStop(){ clearInterval(K3D.t); K3D.t = null; }
-function k3DiaRun(){
-  if (K3D.t){ K3D.left = Math.max(0, (K3D.end - Date.now()) / 1000); k3DiaStop(); return k3DiaClock(); }
-  if (K3D.left <= 0) K3D.left = K3D.total;
-  K3D.end = Date.now() + K3D.left * 1000; k3DiaBeep(880, .2);
-  let last = Math.ceil(K3D.left);
-  K3D.t = setInterval(() => {
-    if (!document.getElementById('k3dia')) return k3DiaStop();
-    K3D.left = Math.max(0, (K3D.end - Date.now()) / 1000); const s = Math.ceil(K3D.left);
-    if (s !== last && s > 0 && s <= 3) k3DiaBeep(660, .12);
-    last = s; if (K3D.left <= 0){ k3DiaStop(); k3DiaBeep(1320, .9); }
-    k3DiaClock();
-  }, 200);
-  k3DiaClock();
+function k3DiaHalt(){ clearInterval(K3D.t); K3D.t = null; }
+function k3DiaPause(){ if (!K3D.t) return; K3D.el = k3DiaNow(); k3DiaHalt(); try { speechSynthesis.cancel(); } catch(e){} }
+function k3DiaPlay(){
+  if (K3D.t) return;
+  if (K3D.el >= k3DiaTotal()){ K3D.el = 0; K3D.i = -1; }
+  K3D.from = Date.now(); K3D.t = setInterval(() => { if (!document.getElementById('k3dia')) return k3DiaClose(); k3DiaDraw(); }, 100);
 }
-function k3DiaSlide(){
-  const d = K3D.d, z = document.getElementById('k3dia-slide');
-  const fig = k3FigSVG(d.fig);
-  z.innerHTML = [`<div class="k3diaf">${fig}</div><div><h3>Consigne</h3><p class="big">${esc(d.cons)}</p><p>Matériel : ${esc(d.mat)}</p></div>`,
-    `<div class="k3diaf">${fig}</div><div><h3>Déroulement</h3><ol>${d.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`,
-    `<div class="k3diaf">${fig}</div><div><h3>Plus facile</h3><p>${esc(d.f)}</p><h3>Plus difficile</h3><p>${esc(d.d)}</p><h3>Sécurité</h3><p>${esc(d.secu)}</p></div>`][K3D.i];
-  document.getElementById('k3dia-n').textContent = `${K3D.i + 1} / 3`;
+function k3DiaRun(){ if (K3D.t) k3DiaPause(); else k3DiaPlay(); k3DiaDraw(); }
+function k3DiaStep(v){
+  const run = !!K3D.t; k3DiaPause();
+  const i = Math.max(0, Math.min(K3D.ph.length - 1, Math.min(K3D.i, K3D.ph.length) + v));
+  K3D.el = K3D.ph.slice(0, i).reduce((a, p) => a + p.s, 0); K3D.i = -1; if (run) k3DiaPlay(); k3DiaDraw();
 }
-function k3DiaClose(){ k3DiaStop(); const e = document.getElementById('k3dia'); if (e) e.remove(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function k3DiaClose(){
+  k3DiaHalt(); try { speechSynthesis.cancel(); } catch(e){} if (K3D.lock){ K3D.lock.release().catch(() => {}); K3D.lock = null; }
+  const e = document.getElementById('k3dia'); if (e) e.remove(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
 function k3DiaOpen(n){
   k3DiaClose(); const d = k3RfInfo(n); if (!d) return;
-  Object.assign(K3D, {d, i: 0, total: d.min * 60, left: d.min * 60});
+  Object.assign(K3D, {d, i: -1, el: 0, ph: [{fig: d.fig, txt: `${n}. La routine démarre toute seule, suis l’écran !`, s: K3PREP, cues: []}, ...k3Phases(d)]});
   const e = document.createElement('div'); e.id = 'k3dia'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Diaporama ' + d.n);
-  e.innerHTML = `<header><h2>${esc(d.n)}</h2><span><button class="btn sm" data-a="k3dia-fs">Plein écran</button><button class="btn sm" data-a="k3dia-x">Fermer</button></span></header>
+  e.innerHTML = `<header><h2>${esc(d.n)}</h2><span><button class="btn sm" data-a="k3dia-voix" aria-pressed="${K3D.voice}">${K3D.voice ? '🔊 Voix' : '🔇 Sans voix'}</button><button class="btn sm" data-a="k3dia-fs">Plein écran</button><button class="btn sm" data-a="k3dia-x">Fermer</button></span></header>
     <div id="k3dia-slide"></div>
     <footer><div class="k3diat"><div id="k3dia-time" role="timer"></div><div class="k3diab"><span id="k3dia-bar"></span></div></div>
-    <div class="k3diac"><button class="btn primary" id="k3dia-go" data-a="k3dia-go"></button><button class="btn" data-a="k3dia-add" data-v="-30">− 30 s</button><button class="btn" data-a="k3dia-add" data-v="30">+ 30 s</button><button class="btn" data-a="k3dia-raz">Remettre à zéro</button></div>
-    <div class="k3diac"><button class="btn" data-a="k3dia-nav" data-v="-1" aria-label="Diapositive précédente">◀</button><b id="k3dia-n"></b><button class="btn" data-a="k3dia-nav" data-v="1" aria-label="Diapositive suivante">▶</button></div></footer>`;
-  document.body.appendChild(e); k3DiaSlide(); k3DiaClock();
+    <div class="k3diac"><button class="btn" data-a="k3dia-nav" data-v="-1" aria-label="Étape précédente">◀</button><button class="btn primary" id="k3dia-go" data-a="k3dia-go"></button><button class="btn" data-a="k3dia-nav" data-v="1" aria-label="Étape suivante">▶</button></div></footer>`;
+  document.body.appendChild(e);
+  if (e.requestFullscreen) e.requestFullscreen().catch(() => {});
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { K3D.lock = l; }).catch(() => {});
+  k3DiaPlay(); k3DiaDraw();
 }
 k3pRoutines = function(){
   k3Screen('sed', 'Fiches routines', 'routine', K3R.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3rows">${k3L(l).map(([n, d, m]) => `<li class="k3cod"><div class="k3rf">${k3FigSVG(K3RF[n].fig)}<div><b>${n}</b><small>${m} min · ${d}</small></div></div><div class="k3f3">${k3Fbtns('k3rf', n, 'Fiche')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''));
@@ -12900,12 +13009,11 @@ document.addEventListener('click', e => {
   else if (a === 'k3dia') k3DiaOpen(v);
   else if (a === 'k3dia-x') k3DiaClose();
   else if (a === 'k3dia-go') k3DiaRun();
-  else if (a === 'k3dia-raz'){ k3DiaStop(); K3D.total = K3D.d.min * 60; K3D.left = K3D.total; k3DiaClock(); }
-  else if (a === 'k3dia-add'){ const run = !!K3D.t; if (run) k3DiaRun(); K3D.total = Math.max(30, K3D.total + +v); K3D.left = Math.min(K3D.total, Math.max(0, K3D.left + +v)); if (run && K3D.left > 0) k3DiaRun(); else k3DiaClock(); }
-  else if (a === 'k3dia-nav'){ K3D.i = (K3D.i + +v + 3) % 3; k3DiaSlide(); }
+  else if (a === 'k3dia-nav') k3DiaStep(+v);
+  else if (a === 'k3dia-voix'){ K3D.voice = !K3D.voice; b.textContent = K3D.voice ? '🔊 Voix' : '🔇 Sans voix'; b.setAttribute('aria-pressed', K3D.voice); if (!K3D.voice) try { speechSynthesis.cancel(); } catch(x){} }
   else if (a === 'k3dia-fs'){ const el = document.getElementById('k3dia'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); else toast('Plein écran non disponible sur cet appareil.'); }
 });
-document.addEventListener('keydown', e => { if (!document.getElementById('k3dia')) return; if (e.key === 'Escape') k3DiaClose(); else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ K3D.i = (K3D.i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; k3DiaSlide(); } });
+document.addEventListener('keydown', e => { if (!document.getElementById('k3dia')) return; if (e.key === 'Escape') k3DiaClose(); else if (e.key === ' ' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); k3DiaRun(); } else if (e.key === 'ArrowRight' || e.key === 'PageDown') k3DiaStep(1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') k3DiaStep(-1); });
 
 /* sous-rubriques de chaque entrée, affichées dans le menu de gauche */
 const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']]; return {
