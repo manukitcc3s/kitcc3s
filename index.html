@@ -2148,6 +2148,20 @@ html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!impo
 .k3rtl .ib:disabled{opacity:.3}
 .k3tog{display:flex;gap:8px;align-items:center;font-weight:700}
 #k3rt-bulk{width:100%}
+</style><style>
+.k3frame .k3stories{gap:0;padding:6px 0 4px;align-items:flex-start}
+.k3frame .k3story{flex:1 0 118px;height:auto;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;border-radius:12px;background:none;box-shadow:none;padding:4px 0}
+.k3frame .k3story:hover{box-shadow:none}
+.k3frame .k3story::before{content:"";position:absolute;top:47px;left:0;right:0;height:6px;background:#14A098}
+.k3frame .k3story:first-child::before{left:50%}
+.k3frame .k3story:last-child::before{right:50%}
+.k3frame .k3story:only-child::before{display:none}
+.k3frame .k3story .k3scene{position:relative;z-index:1;width:92px;height:92px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #14A098;background:#fff}
+.k3frame .k3story.pin .k3scene{box-shadow:0 0 0 4px #FF8A73}
+.k3frame .k3story::after{content:"";width:12px;height:12px;border-radius:50%;background:#14A098;order:1}
+.k3frame .k3story span{order:2;position:static;min-height:0;background:none;padding:0 4px}
+.k3frame + .k3frame{margin-top:34px}
+@media (max-width:600px){.k3frame .k3story{flex:0 0 96px;height:auto}.k3frame .k3story .k3scene{width:74px;height:74px}.k3frame .k3story::before{top:38px}.k3frame + .k3frame{margin-top:24px}}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
