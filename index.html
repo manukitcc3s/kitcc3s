@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Ijcl/DPPxuSlrv3guzha9OS+30BG4VaJbZRHl5pcu8I='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-i+FXsD1fFvUCCsezVJIaRYsUGLBHb8QZ+VR/9O5HWcw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1804,6 +1804,81 @@ html.r3lock{overflow:hidden}
 .r3sheet h1{margin:0 0 6px}.r3pg{display:grid;grid-template-columns:repeat(3,3.6cm);margin:8px 0}.r3pg.c4{grid-template-columns:repeat(4,3.8cm)}
 .r3pg div{height:3.2cm;border:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-size:36pt}
 .r3fold{text-align:center;color:#777;margin:14px 0}.r3pw{columns:2;font-size:15pt;line-height:2}.r3lines{columns:2}.r3lines li{height:1cm;border-bottom:1px solid #999}.r3foot{font-size:8pt;color:#666;margin-top:14px}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/figtree-800.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bricolage-400.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bricolage-600.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bricolage-800.woff2) format('woff2')}
+
+:root{--bg:#EEF3F6;--ink:#0F2231;--muted:#586C7B;--line:#D3DEE6;--accent:#1E4FD8}
+body,button,input,select,textarea{font-family:Figtree,Inter,system-ui,sans-serif}
+h1,h2,h3,h4,.k3top h2,.r3ti b,.hubtile b,.k3tabs button,#r3box .r3tabs button{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif}
+body{background:var(--bg)!important}
+.topbar{background:#0F2231!important}
+.f-home,.f-users,.f-accounts{--fam:#1E4FD8;--ic:#6F93FF}.f-sed{--fam:#6D3FD0;--ic:#B48CF2}.f-ap{--fam:#A84E0C;--ic:#FF8A3D}.f-prev{--fam:#B82A52;--ic:#FF6F91}
+.f-defi{--fam:#855D00;--ic:#F5B700}.f-inter{--fam:#0C705C;--ic:#2CC4A0}.f-param,.f-club{--fam:#46596A;--ic:#9FB4C5}
+aside.side{background:#0F2231!important;border-color:#0F2231!important;gap:4px!important}
+aside.side .snav{display:flex;align-items:center;gap:12px;width:100%;padding:7px 10px;border:0;border-radius:12px;background:none;color:#C9D6E0;font-weight:600;font-size:15px;text-align:left;cursor:pointer;min-height:52px}
+aside.side .snav:hover{background:rgba(255,255,255,.07)!important}
+aside.side .snav.on{background:rgba(255,255,255,.12)!important;color:#fff}
+aside.side>.snav.on .sic{background:var(--ic)!important}
+aside.side .snav .slb{color:inherit!important;flex:1}
+.snav .sic,.k3bn .sic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--ic) 20%,transparent)!important}
+.snav .sic svg,.k3bn .sic svg{width:22px;height:22px;fill:none;stroke:var(--ic);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.snav.on .sic,.k3bn.on .sic{background:var(--ic)!important}
+.snav.on .sic svg,.k3bn.on .sic svg{stroke:#0F2231}
+.k3hub{max-width:980px;margin:0 auto;padding:18px 18px 30px;width:100%}
+.k3top{display:flex;align-items:center;gap:12px}
+.k3hub .k3top h2{margin:0;font-size:24px;font-weight:800}
+.k3hub p{color:var(--muted);margin:10px 0 16px}
+.k3tic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--fam)}
+.k3tic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.hubtile{display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:20px 14px;border:2px solid color-mix(in srgb,var(--fam) 30%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--fam) 5%,#fff);cursor:pointer;color:var(--ink)}
+.hubtile:hover,.hubtile:focus-visible{border-color:var(--fam);box-shadow:0 6px 18px color-mix(in srgb,var(--fam) 22%,transparent)}
+.hubtile b{font-size:18px;font-weight:800}.hubtile small{color:var(--muted);font-size:13px;line-height:1.3}
+.hubic{width:58px;height:58px;border-radius:18px;background:var(--fam);display:grid;place-items:center}
+.hubic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#r3box{background:var(--bg)!important;overflow:auto}
+#r3box .r3head{background:none;color:var(--ink);margin:10px 12px 10px 0;padding:0}
+#r3box .r3back{background:#fff;color:var(--fam);border:2px solid color-mix(in srgb,var(--fam) 35%,var(--line));border-radius:10px;padding:8px 12px;font-weight:700}
+#r3box .r3ti b{font-size:1.35rem}
+.k3tabs,#r3box .r3tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;margin:0;padding:0 12px;position:relative;z-index:2}
+#r3box .r3tabs{margin-right:12px}
+.k3tabs button,#r3box .r3tabs button{appearance:none;border:2px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--fam) 13%,#fff)!important;color:var(--fam)!important;padding:9px 16px 10px;font-size:15px;font-weight:700;cursor:pointer;margin:0;box-shadow:none}
+.k3tabs button.on,#r3box .r3tabs button.on{background:var(--fam)!important;color:#fff!important;font-size:16.5px;font-weight:800;padding:11px 20px 12px}
+#r3box .r3tabs .r3br{flex-basis:100%;height:0}
+.k3body{border:2px solid var(--fam);border-radius:16px;background:#fff;padding:14px;min-width:0;margin-bottom:16px}
+#r3box .r3body{border:2px solid var(--fam)!important;border-radius:16px!important;background:#fff!important;margin:0 12px 10px 0;overflow:hidden;flex:1;min-height:320px}
+#r3box .r3mob{display:none!important}
+.k3docs{margin-top:14px;background:#fff;border:2px solid color-mix(in srgb,var(--fam) 30%,var(--line));border-radius:14px;padding:0 14px}
+.k3docs summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}.k3docs summary small{font-weight:400;color:var(--muted);margin-left:6px}
+.k3docs ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.k3docs li{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.k3docs a{font-weight:700;color:var(--fam)}.k3docs span{font-size:12.5px;color:var(--muted)}
+.botnav .k3bn{position:relative}
+@media (max-width:760px){
+  .botnav{gap:2px;overflow-x:auto;background:#0F2231!important;scrollbar-width:none}
+  .botnav button.k3bn{flex:1 0 68px;font-size:.68rem!important;color:#C9D6E0;gap:3px;padding:4px 2px}
+  .botnav .k3bn .sic{width:34px;height:34px}
+  .botnav .k3bn .slb{font-weight:600;white-space:nowrap}
+  .botnav .k3bn.on{background:rgba(255,255,255,.1);color:#fff}
+  .botnav .k3bn .badge{position:absolute;top:0;right:8px}
+  #r3box.on{bottom:calc(66px + env(safe-area-inset-bottom))!important;height:auto!important}
+  .main{padding-bottom:24px}
+  body{padding-bottom:72px!important}
+  .hubgrid{grid-template-columns:1fr 1fr;gap:10px}.hubtile{padding:12px 8px;gap:4px;border-radius:14px}.hubic{width:44px;height:44px;border-radius:13px}.hubic svg{width:26px;height:26px}.hubtile b{font-size:15px}
+  .k3hub{padding:12px 10px 20px}
+  .k3tabs,#r3box .r3tabs{padding:0 6px;gap:3px}
+  .k3tabs button,#r3box .r3tabs button{font-size:13px;padding:7px 10px 8px}
+  .k3tabs button.on,#r3box .r3tabs button.on{font-size:14px;padding:8px 12px 9px}
+  .k3body{padding:6px}
+  #r3box .r3head{margin:6px 8px;gap:8px}
+  #r3box .r3tabs{margin:0;max-height:30vh;overflow:auto}
+  #r3box .r3body{margin:0 4px 4px}
+}
 </style>
 </head>
 <body>
@@ -2148,10 +2223,74 @@ const TPL_CATS = [['endurance','Endurance'],['recup','Récupération'],['long','
 const TPL_LVLS = [['deb','Débutant'],['int','Intermédiaire'],['av','Avancé'],['perf','Performance']];
 const CAT_LABEL = Object.fromEntries(TPL_CATS), LVL_LABEL = Object.fromEntries(TPL_LVLS.concat([['all','Tous niveaux']]));
 let BUILTINS = null;
+/* ===================== Kit 3S : séances types des activités douces et de la gym ===================== */
+function k3Seances(){
+  // [type, niveau, titre, but, répétitions du circuit, effort, récupération, exercices séparés par « | »]
+  const D = [
+  ['chair','deb','Réveil assis','Se mettre en route en douceur, sans se lever.',2,'0:40','0:20','marche assise|cercles d’épaules|pointes et talons|lever les bras à tour de rôle|ouvrir et fermer les mains'],
+  ['chair','deb','Mobilité du haut du corps assis','Épaules, nuque et poignets.',2,'0:40','0:20','rouler les épaules|regarder à droite puis à gauche|cercles de poignets|lever les bras au ciel|s’enlacer puis ouvrir les bras'],
+  ['chair','deb','Jambes légères assis','Faire circuler le sang dans les jambes.',2,'0:40','0:20','extension de jambe droite|extension de jambe gauche|pointes et talons|genoux qui montent en alternance|dessiner des cercles avec les chevilles'],
+  ['chair','int','Gym forme sur chaise','Renforcer tout le corps en restant assis.',3,'0:40','0:20','extensions de jambes|serrer un coussin entre les genoux|pousser les paumes l’une contre l’autre|tirage des coudes vers l’arrière|montées de genoux'],
+  ['chair','int','Boxe assise','Cardio doux et coordination.',3,'0:30','0:30','coups droits devant|coups vers le haut|esquives du buste|marche assise rapide|bras en croix, petits cercles'],
+  ['chair','deb','Équilibre assis','Contrôler le buste sans s’appuyer au dossier.',2,'0:40','0:20','se grandir, dos décollé|transférer le poids d’une fesse à l’autre|toucher devant avec une main|passer un ballon autour de la taille|se pencher et revenir'],
+  ['chair','int','Du siège à la position debout','S’entraîner à se lever en sécurité, avec une chaise stable contre un mur.',3,'0:30','0:30','avancer au bord du siège|pieds à plat, buste en avant|se lever avec les mains sur les cuisses|se rasseoir lentement|marche sur place debout avec appui'],
+  ['chair','deb','Coordination et mémoire assises','Bouger et réfléchir en même temps.',2,'0:45','0:30','taper cuisses puis mains|main droite au genou gauche|enchaîner trois gestes de mémoire|compter à rebours en marchant assis|lancer et rattraper un foulard'],
+  ['chair','deb','Pause bureau assise','Couper un long temps assis en quelques minutes.',1,'0:45','0:15','étirer les bras devant|rotation du buste|étirement doux de la nuque|pointes et talons|se grandir et respirer'],
+  ['chair','int','Élastique sur chaise','Renforcement avec un élastique léger.',3,'0:40','0:20','écarter l’élastique devant la poitrine|flexion des coudes|pousser une jambe en avant|écarter les genoux|tirer vers le bas'],
+  ['chair','deb','Respiration et détente assise','Terminer la journée au calme.',1,'1:00','0:15','respiration lente|épaules qui montent puis relâchent|étirer un bras puis l’autre|masser ses mains|fermer les yeux et relâcher'],
+  ['chair','int','Circuit complet sur chaise','Séance longue : cardio, force et souplesse.',4,'0:40','0:20','marche assise|extensions de jambes|boxe assise|lever les bras avec deux bouteilles|rotation du buste|se lever et se rasseoir'],
+  ['balance','deb','Équilibre avec appui','Premiers appuis, une main sur la chaise ou le mur.',2,'0:30','0:30','pieds joints|un pied devant l’autre|debout sur le pied droit avec appui|debout sur le pied gauche avec appui|monter sur la pointe des pieds'],
+  ['balance','deb','Marches d’équilibre','Marcher droit et sûr, près d’un mur.',2,'0:40','0:20','marche talon-pointe|marche sur une ligne|pas de côté|marche lente en levant les genoux|marche en arrière près du mur'],
+  ['balance','deb','Chevilles solides','Renforcer les appuis du pied.',2,'0:40','0:20','montées sur la pointe des pieds|appui sur les talons|cercles de cheville|ramasser un tissu avec les orteils|transfert d’avant en arrière'],
+  ['balance','int','Un pied après l’autre','Tenir en appui sur une jambe.',3,'0:30','0:20','le flamant rose à droite|le flamant rose à gauche|l’arbre à droite|l’arbre à gauche|balancer la jambe libre'],
+  ['balance','int','Équilibre en mouvement','Garder l’équilibre en bougeant les bras et la tête.',3,'0:40','0:20','l’avion à droite|l’avion à gauche|toucher des cibles au sol avec le pied|tourner la tête en marchant|fente courte et retour'],
+  ['balance','int','Équilibre et réflexes en duo','À deux, avec un ballon léger ou un foulard.',3,'0:40','0:20','se lancer un foulard sur un pied|se passer un ballon dos à dos|le miroir : imiter son partenaire|s’arrêter au signal|marcher et changer de direction'],
+  ['balance','av','Défi équilibre','Pour ceux qui sont à l’aise, appui toujours proche.',3,'0:30','0:20','un pied, yeux fermés près d’un mur|l’arbre bras levés|sur un coussin, pieds joints|squat sur la pointe des pieds|petits sauts et réception immobile'],
+  ['balance','deb','Prévenir les chutes','Gestes utiles au quotidien.',2,'0:40','0:30','se lever d’une chaise sans les mains si possible|enjamber un objet bas|se retourner en petits pas|attraper un objet à mi-hauteur|pas de côté avec appui'],
+  ['balance','deb','Parcours d’équilibre','Un parcours à installer en classe ou en salle.',3,'0:45','0:20','suivre une corde au sol|passer d’un cerceau à l’autre|contourner des plots|s’immobiliser sur un tapis|porter un sachet sur la tête'],
+  ['balance','int','Tronc et posture','Un centre solide aide à tenir debout.',2,'0:30','0:20','gainage contre le mur|chien d’arrêt à quatre pattes|pont fessier|se grandir sur un pied|rotation debout pieds serrés'],
+  ['health','deb','Gym santé découverte','Bouger tout le corps à son rythme.',2,'0:40','0:20','marche sur place|cercles d’épaules|se lever d’une chaise|pompes contre le mur|respiration lente'],
+  ['health','deb','Dos en douceur','Mobiliser le dos sans forcer.',2,'0:40','0:20','dos rond, dos creux debout|rotation douce du buste|inclinaison sur le côté|pont fessier|enrouler puis dérouler la colonne'],
+  ['health','deb','Cœur et souffle','Élever un peu le rythme en pouvant toujours parler.',3,'1:00','0:30','marche sur place active|pas de côté avec les bras|talons vers les fesses|montées de genoux douces|marche et grandes respirations'],
+  ['health','int','Tonus global','Entretenir la force utile au quotidien.',3,'0:40','0:20','assis-debout|pompes contre le mur|tirage avec élastique|montée sur une marche basse|porter deux bouteilles en marchant'],
+  ['health','deb','Souplesse et articulations','Garder de l’amplitude.',2,'0:45','0:15','chevilles et genoux|cercles de hanches|ouverture de la poitrine|étirement des mollets|étirement doux de la nuque'],
+  ['health','int','Santé active en duo','Bouger ensemble et s’encourager.',3,'0:45','0:30','marche en miroir|passes de ballon|assis-debout face à face|pousser doucement paume contre paume|se féliciter et boire un verre d’eau'],
+  ['health','deb','Pause active de 7 minutes','Rompre la position assise.',1,'0:45','0:15','se lever et marcher|monter sur la pointe des pieds|squats avec la chaise|bras au ciel|secouer bras et jambes|respirer'],
+  ['health','int','Intervalles doux','Alterner effort modéré et repos.',4,'0:30','0:30','marche rapide sur place|pas chassés|montées de marche|boxe debout|genoux croisés'],
+  ['health','deb','Bien-être et respiration','Détente et mouvements lents.',2,'1:00','0:15','respiration abdominale|balancement des bras|flexions légères des genoux|étirement en croix|relâchement complet'],
+  ['health','int','Coordination et mémoire','Stimuler le corps et la tête.',3,'0:45','0:20','pas en carré|bras et jambes opposés|enchaînement de quatre gestes|nommer des animaux en marchant|s’arrêter à un signal'],
+  ['strength','deb','Gym forme découverte','Les gestes de base, sans matériel.',2,'0:30','0:30','squats sur chaise|pompes contre le mur|pont fessier|gainage sur les genoux|montées sur la pointe des pieds'],
+  ['strength','deb','Renforcement ludique en classe','Court et sans transpirer.',2,'0:30','0:20','la chaise contre le mur|le super-héros à plat ventre|la planche sur les genoux|les petits sauts de grenouille sans bruit|le crabe'],
+  ['strength','int','Circuit jambes et fessiers','Solidifier le bas du corps.',3,'0:40','0:20','squats|fentes avant alternées|pont fessier|chaise contre le mur|montées sur une marche'],
+  ['strength','int','Circuit haut du corps','Bras, épaules et dos.',3,'0:40','0:20','pompes inclinées|tirage avec élastique|superman|dips sur chaise stable|développé avec deux bouteilles'],
+  ['strength','int','Gainage complet','Ventre et dos en sécurité.',3,'0:30','0:20','planche|planche latérale droite|planche latérale gauche|chien d’arrêt|pont fessier tenu'],
+  ['strength','av','Circuit tonique','Pour les pratiquants réguliers.',4,'0:40','0:20','squats sautés|pompes|fentes arrière|mountain climbers lents|planche avec touche d’épaules'],
+  ['strength','int','Renforcement avec haltères','Charges légères à modérées.',3,'0:40','0:30','squats haltères|rowing|développé militaire|soulevé de terre jambes tendues léger|flexion des bras'],
+  ['walk','deb','Marche découverte 20 min','Allure tranquille, on peut discuter.',1,'15:00','0:00','marche tranquille en groupe'],
+  ['walk','deb','Marche et observation','Marcher en ouvrant l’œil.',4,'4:00','1:00','marcher en repérant une couleur, un arbre, un son'],
+  ['walk','int','Marche active 30 min','Souffle un peu plus rapide, parole encore possible.',1,'25:00','0:00','marche active'],
+  ['walk','int','Marche en intervalles','Alterner vif et tranquille.',6,'2:00','2:00','marche vive'],
+  ['walk','int','Marche et renforcement','Des arrêts pour se renforcer.',4,'5:00','2:00','marcher puis faire 10 squats et 10 pompes contre un banc'],
+  ['walk','int','Marche nordique initiation','Avec bâtons, bras actifs.',3,'8:00','2:00','marche nordique'],
+  ['walk','deb','Marche des escaliers','Monter à son rythme, main sur la rampe.',4,'1:30','1:30','montée d’escaliers'],
+  ['walk','av','Grande sortie 1 h','Endurance confortable, avec de l’eau.',2,'28:00','4:00','marche soutenue']
+  ];
+  const INT = {deb: 'I1', int: 'I2', av: 'I3'}, n = {};
+  return D.map(([sport, lvl, title, desc, reps, work, rest, ex]) => {
+    n[sport] = (n[sport] || 0) + 1;
+    const walk = sport === 'walk', sit = sport === 'chair';
+    const main = ex.split('|').map(e => S(work, INT[lvl], {autre: e}));
+    const steps = walk ? (rest === '0:00' ? main : [...main, S(rest, 'I1', {autre: 'allure très tranquille'})]) : main.flatMap(st => [st, S(rest, 'I1', {autre: 'récupération, respirer'})]);
+    return {id: `k3s-${sport}-${String(n[sport]).padStart(2, '0')}`, sport, cat: sport === 'strength' ? 'renfo' : sport === 'balance' || sit ? 'mobilite' : 'endurance', lvl, title, desc: desc + ' Chacun fait à sa mesure.', builtin: true,
+      blocks: [block('Échauffement', 1, [S('2:00', 'I1', {autre: walk ? 'marche lente, rouler les épaules' : sit ? 'assis : marche douce et cercles d’épaules' : 'marche sur place et mobilité douce'})]),
+        block(walk ? 'Marche' : 'Circuit', reps, steps),
+        block('Retour au calme', 1, [S('2:00', 'I1', {autre: walk ? 'marche lente et étirement des mollets' : 'respiration lente et étirements doux'})])]};
+  });
+}
 function builtinLibrary(){
   const L = k3FullLibrary();
   const off = t => K3_OFF.includes(t.sport) || (t.parts || []).some(p => K3_OFF.includes(p.sport));
-  return L.filter(t => !off(t) && k3Keep([t.title, t.desc]));
+  return L.filter(t => !off(t) && k3Keep([t.title, t.desc])).concat(k3Seances());
 }
 function k3FullLibrary(){
   if (BUILTINS) return JSON.parse(JSON.stringify(BUILTINS));
@@ -2740,7 +2879,7 @@ function filterTpls(f){
   return state.library.sessions.filter(t => {
     if (!has('library') && t.builtin) return false;
     if (t.builtin && !isDevUser() && !catalogVisible(tplKey(t))) return false;
-    if (t.builtin && libLim() && !libAllowedTpl(t)) return false;
+    if (t.builtin && libLim() && !String(t.id).startsWith('k3s-') && !libAllowedTpl(t)) return false;
     if (t.builtin && isDevUser() && f === ui.lf && ui.modf && ui.modf !== 'all' && (modOf(tplKey(t)) || 'pend') !== ui.modf) return false;
     if (t.builtin && isDevUser() && f !== ui.lf && modOf(tplKey(t)) === 'supprime') return false;
     if (f.perso && t.builtin) return false;
@@ -4477,7 +4616,7 @@ function dayPage(aid){
 // ---------- tutoriel
 const TUTO = [
   ['start','🚀','Premiers pas',[
-    ['Le menu','À gauche, des cadres de couleur : Mon agenda, Sédentarité, AP & Sport, Prévention santé, Défis santé, Mon compte. Touchez un titre pour le plier ou le déplier.'],
+    ['Le menu','À gauche (en bas sur téléphone) : Accueil et agenda, Sédentarité, AP & Sport, Santé, Défis, Interdisciplinaires, Paramétrage.'],
     ['Revenir à l’accueil','Touchez le logo CC2S en haut.'],
     ['Selon votre accès','Les rubriques affichées dépendent de votre licence : bénéficiaire, parent, Premium, coach, classe ou école.'],
     ['Installer l’application','Bouton « 📲 App » en haut : elle s’ajoute à l’écran d’accueil du téléphone.']]],
@@ -4497,7 +4636,7 @@ const TUTO = [
     ['Sédentarité','Routines, jeux et compteur de pas (équipes, challenges, saisie, résultats).'],
     ['AP & Sport','Récrés actives, activités physiques et sport.'],
     ['Prévention santé','Nutrition, addiction, santé mentale, mémoire, tests et quiz.'],
-    ['Les onglets','Dans une rubrique, les onglets en haut de la page donnent accès à chaque écran. « ✕ Fermer » revient à l’agenda.']]],
+    ['Les écrans et les onglets','Une entrée du menu ouvre un écran de choix. Choisissez une tuile : les onglets de couleur donnent accès à chaque page. « ← Retour » revient au choix.']]],
   ['defis','🏆','Défis et interdisciplinaires',[
     ['Défis santé','Défi santé du jour, challenge du pas, défi coopération classe, défi d’écoles, défis CC2S.'],
     ['Interdisciplinaires','Routines, fiches et leçons qui mêlent activité physique et matières scolaires.']]],
@@ -5584,7 +5723,10 @@ function k3PickHTML(lib, okInd){
 function k3LibView(aid){
   if (!ui.libType) return `<div class="k3lib">${k3PickHTML(true, canIndispo(aid))}</div>`;
   const k = ui.libType, back = '<div style="margin:0 0 8px"><button class="btn sm" data-a="k3lib" data-v="">← Retour au choix</button></div>';
-  if (k === 'strength'){ ui.lf = ui.lf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''}; return back + libSessionsView(aid); }
+  ui.lf = ui.lf || {sport:'all', cat:'all', int:'all', lvl:'all', dur:'all', q:''};
+  if (k === 'strength') return back + libSessionsView(aid);
+  if (ui.lf.sport !== k) Object.assign(ui.lf, {sport: k, cat:'all', int:'all', lvl:'all', dur:'all', q:''});
+  return `${back}<p class="ztxt">${esc(K3_NOTE)}</p>${libSessionsView(aid)}<p><button class="btn primary" data-a="k3open" data-m="act" data-v="${k}">＋ Séance libre (${SPORTS[k].label})</button></p>`;
   return `${back}<div class="pane dense"><h4>${icon(k, 16)} ${SPORTS[k].label} : activités proposées</h4>
     <ul class="k3list">${K3_EX[k].map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
     <p class="ztxt">${esc(K3_NOTE)}</p><button class="btn primary" data-a="k3open" data-m="act" data-v="${k}">＋ Ajouter à l’agenda</button></div>`;
@@ -5595,46 +5737,147 @@ document.addEventListener('click', e => {
   if (a === 'tab' && b.dataset.v === 'biblio') ui.libType = null;
   if (ui.tab === 'biblio' && !b.closest('.modal') && ['newindispo', 'newplan', 'k3open'].includes(a)) pendingDate = todayStr();
 }, true);
-/* ----- menu complet sur téléphone ----- */
-function mMenuClose(){ const d = document.querySelector('.mdrawer'); if (d) d.remove(); }
-function mMenuDraw(){
-  let d = document.querySelector('.mdrawer');
-  if (!d){ d = document.createElement('div'); d.className = 'mdrawer'; document.body.appendChild(d); }
-  const y = d.querySelector('aside') ? d.querySelector('aside').scrollTop : 0;
-  d.innerHTML = `<div class="mdback" data-a="mclosemenu"></div><aside class="side" aria-label="Menu"><button type="button" class="mdx" data-a="mclosemenu">✕ Fermer le menu</button>${sideNav()}</aside>`;
-  d.querySelector('aside').scrollTop = y;
+/* ===================== Kit 3S 1.11 : présentation du Kit École ===================== */
+/* menu principal → écran de choix (tuiles) → onglets colorés et contenu encadré */
+const K3IC = {
+  home: '<path d="M3 11 L12 3 L21 11"/><path d="M5 9.5 V20 H10 V14 H14 V20 H19 V9.5"/>',
+  sed: '<circle cx="12" cy="5" r="2"/><path d="M12 7v7M7 10h10M12 14l-4 6M12 14l4 6"/>',
+  ap: '<circle cx="14" cy="5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-3 7M13 9l3 3h3M12 8l-4 2v3"/>',
+  prev: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12h2.5l1-2 2 4 1-2h2.5"/>',
+  defi: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7l-1-3h-5z"/>',
+  inter: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16"/><circle cx="16" cy="12" r="2.5"/>',
+  param: '<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>',
+  club: '<path d="M3 10l9-6 9 6M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.500 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 3 3 6"/>',
+  accounts: '<rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="11" width="18" height="9" rx="1"/><path d="M10 14h4"/>',
+  tuto: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',
+  apropos: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
+  routine: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/>',
+  pause: '<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.500-5 2.500z"/>',
+  jeu: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/>',
+  pas: '<path d="M7 4c1.7 0 2.500 2 2.500 4S8.500 12 7 12 4.500 10 4.500 8 5.3 4 7 4zM17 10c1.7 0 2.500 2 2.500 4s-1 4-2.500 4-2.500-2-2.500-4 .8-4 2.500-4zM5 15h4v3H5zM15 20h4"/>',
+  recre: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.500 2.500 2.500 13.500 0 16M12 4c-2.500 2.500-2.500 13.500 0 16"/>',
+  apq: '<circle cx="12" cy="5" r="2"/><path d="M12 7v6l-3 7M12 13l3 7M7 10h10"/>',
+  cycle: '<path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/>',
+  test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+  nutri: '<path d="M12 7c-4-3-8 0-8 5s4 9 8 9 8-4 8-9-4-8-8-5zM12 7c0-2 1-4 3-4"/>',
+  ecran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  mental: '<path d="M12 21s-8-5-8-11a4.500 4.500 0 0 1 8-3 4.500 4.500 0 0 1 8 3c0 6-8 11-8 11z"/>',
+  memo: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  coop: '<circle cx="7" cy="8" r="2.500"/><circle cx="17" cy="8" r="2.500"/><circle cx="12" cy="14" r="2.500"/><path d="M3 20c.5-2 2-3 4-3M21 20c-.5-2-2-3-4-3M8 21c.5-2 2-3 4-3s3.500 1 4 3"/>',
+  ecoles: '<path d="M3 10l9-6 9 6M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>',
+  cc2s: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  lecon: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  share: '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.700l6.600-3.400M8.7 13.300l6.600 3.400"/>'
+};
+const k3Svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${K3IC[k] || K3IC.routine}</svg>`;
+const K3G = {home: ['Accueil et agenda', 'Accueil'], sed: ['Sédentarité', 'Sédentarité'], ap: ['AP & Sport', 'AP & Sport'], prev: ['Santé', 'Santé'], defi: ['Défis', 'Défis'], inter: ['Interdisciplinaires', 'Interdisc.'], param: ['Paramétrage', 'Paramétrage']};
+const K3INTRO = {sed: 'Bouger en classe et lutter contre la sédentarité.', ap: 'Activité physique quotidienne, récréations actives et sport.', prev: 'Tests, quiz, mémoire et résultats pour la prévention santé.', defi: 'Les défis de la classe, de l’école et du challenge CC2S.', inter: 'Apprendre en bougeant, dans toutes les matières.', param: 'Votre compte et l’application.'};
+/* tuiles : [rubrique, nom, description, icône, onglets [page, libellé]] */
+const K3H = (() => {
+  const one = (p, l) => [[p, l]];
+  const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']];
+  return {
+    sed: [['rout', 'Routines', 'Routines de 2 à 5 minutes, à faire en classe.', 'routine', one('s-routines', 'Routines')],
+      ['rout', 'Pauses actives', 'Vidéos de pauses actives à projeter.', 'pause', one('s-videos', 'Pauses actives')],
+      ['jeux', 'Jeux', 'Jeux de 2 minutes en diaporama, avec chronomètre.', 'jeu', one('s-jeux', 'Jeux')],
+      ['pas', 'Compteur de pas', 'Équipes, challenges, saisie des pas et résultats.', 'pas', [['u-teams', 'Créer les équipes'], ['u-compose', 'Composer les équipes'], ['p-challenges', 'Créer les challenges'], ['p-composech', 'Composer les challenges'], ['pas', 'Saisie des pas'], ['k-feuilles', 'Importer les pas'], ['classement', 'Résultats challenges'], ['podium', 'Résultats animations'], ['medailles', 'Classement médailles']]]],
+    ap: [['recres', 'Récrés actives', 'Jeux de cour avec marquage au sol.', 'recre', one('a-recre', 'Récrés actives')],
+      ['ap', 'AP', 'Séances d’activité physique quotidienne.', 'apq', one('a-apq', 'AP')],
+      ['sport', 'Sports', 'Séances par famille de sports.', 'defi', one('a-sport', 'Séances sport')],
+      ['sport', 'Cycles', 'Cycles complets et savoir rouler à vélo.', 'cycle', [['a-cycles', 'Cycles'], ['srav', 'Savoir rouler à vélo']]]],
+    prev: [['tests', 'Tests santé', 'Questionnaires et tests physiques.', 'test', [['h-tests', 'Bibliothèque'], ['h-tests-imp', 'Import'], ['h-tests-res', 'Résultats']]],
+      ['nutri', 'Nutrition', 'Quiz, import des réponses et résultats.', 'nutri', q('h-nutri')],
+      ['qsed', 'Sédentarité', 'Quiz, import des réponses et résultats.', 'pas', q('h-sed')],
+      ['addic', 'Addiction aux écrans', 'Quiz, import des réponses et résultats.', 'ecran', q('h-ecran')],
+      ['mental', 'Santé mentale', 'Quiz, import des réponses et résultats.', 'mental', q('h-mental')],
+      ['memo', 'Mémoire', 'Jeux de mémoire et fiches à imprimer.', 'memo', [['paires', 'Paires'], ['suite', 'Suite de couleurs'], ['mots', 'Liste de mots'], ['geste', 'Mémoire en mouvement'], ['fiches', 'Fiches à imprimer']]]],
+    defi: [['defis', 'Défi santé du jour', 'Un défi santé et un défi sport par jour, dans l’agenda.', 'nutri', one('d-cal', 'Défi santé du jour')],
+      ['defis', 'Challenge du pas', 'Le compteur de pas : saisie et classements.', 'pas', one('d-pas', 'Challenge du pas')],
+      ['defis', 'Coopération classe', 'Toute la classe additionne ses efforts.', 'coop', one('d-coop', 'Défi coopération classe')],
+      ['defis', 'Défi d’écoles', 'Défis entre écoles, résultats et badges.', 'ecoles', [['d-inter', 'Choix des défis'], ['d-inter-r', 'Résultats et badges']]],
+      ['defis', 'Défis CC2S', 'Le challenge lancé par CC2S.', 'cc2s', [['d-cc2s', 'Inscription'], ['d-cc2s-r', 'Résultats en cours']]]],
+    inter: [['inter', 'Routines', 'Dictée, problème ou anglais du jour, à projeter.', 'routine', one('routines', 'Routines')],
+      ['inter', 'Fiches', 'Jeux, maths et anglais à projeter.', 'jeu', [['i-jeux', 'Jeux'], ['apq-maths', 'Maths à projeter'], ['apq-ang', 'Anglais à projeter']]],
+      ['inter', 'Leçons', 'Leçons des disciplines autour de l’activité physique.', 'lecon', [['i-lecons', 'Bibliothèque'], ['i-fr', 'Par discipline'], ['i-maths', 'Mathématiques'], ['i-ang', 'Anglais'], ['i-svt', 'SVT'], ['i-hist', 'Histoire'], ['i-geo', 'Géographie'], ['i-emc', 'EMC'], ['i-arts', 'Arts'], ['i-mus', 'Musique']]]]
+  };
+})();
+const k3Tile = (g, page) => (K3H[g] || []).find(t => t[4].some(x => x[0] === page));
+const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile" ${attrs}><span class="hubic">${k3Svg(ic)}</span><b>${label}</b><small>${desc}</small></button>`;
+const k3Allowed = g => { const L = r3List(); return (K3H[g] || []).filter(t => L.some(x => x[0] === t[0])); };
+function k3Tabs(g, btns){ return `<nav class="k3tabs f-${g}" aria-label="${K3G[g][0]}">${btns}</nav>`; }
+/* écran intermédiaire d'une famille */
+const K3DOCS = [["sedentarite", "sedentarite/temps-assis-adulte.odt", "Mon temps assis (adulte)", "Adultes"], ["sedentarite", "sedentarite/sedentarite-eleve.odt", "Ma journée d’élève : assis ou en mouvement ?", "Élèves (cycles 2 et 3, avec l’aide d’un adulte)"], ["sedentarite", "sedentarite/ecrans-famille.odt", "Les écrans à la maison", "Familles"], ["sedentarite", "sedentarite/sedentarite-travail.odt", "Rompre la position assise au travail", "Adultes en activité"], ["sedentarite", "sedentarite/sedentarite-seniors.odt", "Ma journée : bouger après 60 ans", "Seniors"], ["questionnaires", "questionnaires/activite-adulte.odt", "Mon activité physique", "Adultes"], ["questionnaires", "questionnaires/activite-eleve.odt", "Moi et l’activité physique", "Élèves"], ["questionnaires", "questionnaires/motivation.odt", "Ce qui m’aide ou me freine", "Tous publics"], ["questionnaires", "questionnaires/bien-etre.odt", "Mon bien-être ces deux dernières semaines", "Adultes et adolescents"], ["questionnaires", "questionnaires/sommeil.odt", "Mon sommeil", "Tous publics"], ["questionnaires", "questionnaires/alimentation.odt", "Mes habitudes à table", "Tous publics"], ["questionnaires", "questionnaires/satisfaction-cycle.odt", "Mon avis sur le programme", "Fin de cycle"], ["tests-physiques", "tests-physiques/assis-debout-30s.odt", "Lever de chaise en 30 secondes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/appui-unipodal.odt", "Tenir sur un pied", "Tous publics"], ["tests-physiques", "tests-physiques/leve-toi-et-marche.odt", "Se lever, marcher 3 mètres et revenir", "Seniors"], ["tests-physiques", "tests-physiques/marche-6-minutes.odt", "Marche de 6 minutes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/marche-en-ligne.odt", "Marche talon-pointe", "Tous publics"], ["tests-physiques", "tests-physiques/flexion-avant.odt", "Souplesse assise", "Tous publics"], ["tests-physiques", "tests-physiques/mains-dos.odt", "Souplesse des épaules", "Adultes et seniors"], ["tests-physiques", "tests-physiques/flexion-bras.odt", "Flexions de bras en 30 secondes", "Adultes et seniors"], ["tests-physiques", "tests-physiques/marche-sur-place-2min.odt", "Marche sur place pendant 2 minutes", "Seniors et publics peu actifs"], ["tests-physiques", "tests-physiques/saut-longueur.odt", "Saut en longueur sans élan", "Enfants et adultes entraînés"], ["tests-physiques", "tests-physiques/gainage.odt", "Gainage sur les avant-bras", "Adolescents et adultes"], ["tests-physiques", "tests-physiques/sprint-30m.odt", "Vitesse sur 30 mètres", "Enfants et adolescents"], ["tests-physiques", "tests-physiques/lancer-ballon.odt", "Lancer de ballon lesté assis", "Tous publics"], ["sedentarite", "sedentarite/journal-7-jours.odt", "Mon journal de 7 jours", "Tous publics"], ["questionnaires", "questionnaires/avant-de-commencer.odt", "Avant de commencer : faire le point", "Adultes"]];
+/* fiches à télécharger (ODT), rangées par famille */
+function k3Docs(g){
+  const cats = g === 'prev' ? [['tests-physiques', 'Tests physiques'], ['questionnaires', 'Questionnaires'], ['sedentarite', 'Questionnaires sédentarité']] : g === 'sed' ? [['sedentarite', 'Questionnaires sédentarité']] : [];
+  return cats.map(([c, t]) => { const L = K3DOCS.filter(x => x[0] === c);
+    return `<details class="k3docs"><summary>📄 ${t} à imprimer <small>${L.length} fiches ODT</small></summary><ul>${L.map(x => `<li><a href="documents/${x[1]}" download>${esc(x[2])}</a><span>${esc(x[3])}</span></li>`).join('')}</ul></details>`; }).join('');
+}
+function r3Hub(g){
+  const list = k3Allowed(g); if (!list.length) return r3Close();
+  r3Stop();
+  const z = r3Box();
+  z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = '';
+  R3S.turn = (R3S.turn || 0) + 1;
+  z.innerHTML = `<div class="k3hub f-${g}"><header class="k3top"><span class="k3tic">${k3Svg(g)}</span><h2>${K3G[g][0].replace(/&/g, '&amp;')}</h2></header><p>${K3INTRO[g]}</p>
+    <div class="hubgrid">${list.map(t => k3TileBtn(`data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>${k3Docs(g)}</div>`;
+  z.classList.add('on'); document.documentElement.classList.add('r3lock'); window.scrollTo(0, 0); r3Side();
+}
+/* famille affichée en ce moment (pour le menu) */
+function k3Here(){
+  const z = document.getElementById('r3box');
+  if (r3Cur()){ if (z.dataset.cur === 'hub') return z.dataset.hub; const F = R3.find(x => x[0] === z.dataset.cur); return F ? F[4] : ''; }
+  if (me.role === 'developpeur' && ui.view !== 'athlete') return ui.view === 'accounts' ? 'accounts' : 'users';
+  return ({param: 'param', tuto: 'param', apropos: 'param', club: 'club'})[ui.tab] || 'home';
+}
+/* menu principal : à gauche sur ordinateur, en bas sur téléphone */
+function k3Entries(){
+  const clubAcc = isClubAccount(me) && !realMe, dev = me.role === 'developpeur', inAth = !dev || ui.view === 'athlete';
+  const E = [], L = r3List();
+  if (dev){ E.push(['users', 'data-a="home"', 'Utilisateurs', 'Utilisateurs', pendingCount() ? 0 : 0], ['accounts', 'data-a="accounts"', 'Comptes', 'Comptes', pendingCount()]); }
+  if (!inAth) return E;
+  if (!clubAcc) E.push(['home', 'data-a="tab" data-v="agenda"', K3G.home[0], K3G.home[1]]);
+  ['sed', 'ap', 'prev', 'defi', 'inter'].forEach(g => { if (L.some(x => x[4] === g)) E.push([g, `data-a="r3open" data-v="hub:${g}"`, K3G[g][0], K3G[g][1]]); });
+  if (clubAcc || (me.clubId && !realMe && !dev)) E.push(['club', 'data-a="tab" data-v="club"', clubAcc ? 'Mon club' : 'Club', 'Club', ((state && state.clubDemandes || []).length + defisUnread().length)]);
+  E.push(['param', 'data-a="tab" data-v="param"', K3G.param[0], K3G.param[1]]);
+  return E;
+}
+function k3Menu(cls){
+  const here = k3Here();
+  return k3Entries().map(([k, attrs, long, short, badge]) => `<button type="button" class="${cls} f-${k}${here === k ? ' on' : ''}" ${attrs}${here === k ? ' aria-current="page"' : ''}><span class="sic">${k3Svg(k)}</span><span class="slb">${(cls === 'k3bn' ? short : long).replace(/&/g, '&amp;')}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`).join('');
+}
+function sideNav(){
+  const first = String(me.name || '').trim().split(/\s+/)[0] || '', dev = me.role === 'developpeur';
+  const offre = dev ? 'Développeur' : isClubAccount(me) ? 'Compte club' : 'Offre ' + ({ecole: 'École', classe: 'Classe', parent: 'Parent'}[me.license] || STATUS_LABEL[subStatus(me)] || 'Basic');
+  return `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${offre}</small></div></div>${k3Menu('snav')}`;
+}
+/* accueil et paramétrage : onglets colorés au-dessus d'un cadre */
+function k3Frame(body, clubAcc, aid){
+  if (ui.tab === 'agenda' || ui.tab === 'stats' || ui.tab === 'biblio'){
+    if (k3Acc() === 'beneficiaire') return body;
+    return k3Tabs('home', [['agenda', 'Semaine'], ['stats', 'Statistiques'], ['biblio', 'Bibliothèque']].map(([t, l]) => `<button type="button" class="${ui.tab === t ? 'on' : ''}" data-a="tab" data-v="${t}">${l}</button>`).join('')) + `<div class="k3body f-home">${body}</div>`;
+  }
+  if (ui.tab === 'param' && !clubAcc){
+    const items = [['abo', 'Abonnement', 'Offres et tarifs.', 'key'], ['partage', 'Partage', 'Donner accès à vos séances.', 'share'],
+      ...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club', 'Club', 'Rejoindre ou gérer un club.', 'club']] : []), ['compte', 'Mon compte', 'Mot de passe, notifications, données.', 'user'],
+      ['tuto', 'Tutoriel', 'Prendre en main l’application.', 'tuto'], ['apropos', 'À propos', 'CC2S et le Kit 3S.', 'apropos']].filter(x => k3Acc() !== 'beneficiaire' || x[0] === 'compte');
+    if (k3Acc() !== 'beneficiaire' && ui.phub) return `<div class="k3hub f-param"><header class="k3top"><span class="k3tic">${k3Svg('param')}</span><h2>Paramétrage</h2></header><p>${K3INTRO.param}</p><div class="hubgrid">${items.map(([k, l, d, ic]) => k3TileBtn(`data-a="k3psub" data-v="${k}"`, l, d, ic)).join('')}</div></div>`;
+  }
+  if (ui.tab === 'param'){
+    const rest = body.replace(/^<div class="seg subnav">([\s\S]*?)<\/div>/, (m, b) => k3Tabs('param', b) + '<div class="k3body f-param">');
+    return rest === body ? body : rest + '</div>';
+  }
+  return body;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
-  if (a === 'mmenu'){ document.querySelector('.mdrawer') ? mMenuClose() : mMenuDraw(); return; }
-  if (!document.querySelector('.mdrawer') && !b.closest('.botnav')) return;
-  if (a === 'k3fold') return void setTimeout(mMenuDraw, 0);
-  if (a === 'tab' && typeof r3Cur === 'function' && r3Cur()) r3Close();
-  setTimeout(mMenuClose, 0);
+  if (a === 'k3psub'){ ui.phub = false; ui.psub = b.dataset.v; render(); window.scrollTo(0, 0); return; }
+  if (a === 'tab' && b.dataset.v === 'param' && b.closest('.side, .botnav')){ ui.phub = true; ui.psub = 'compte'; }
+  else if (a === 'tab') ui.phub = false;
 }, true);
-function sideNav(){
-  const item = (act, v, ic, l, on, extra) => `<button class="snav ${on ? 'on' : ''}" data-a="${act}"${v ? ` data-v="${v}"` : ''}><span class="sic">${ic}</span><span class="slb">${l}</span>${extra || ''}</button>`;
-  const first = String(me.name || '').trim().split(/\s+/)[0] || '';
-  const coach = me.role === 'developpeur', inAth = !coach || ui.view === 'athlete';
-  const pend = typeof pendingCount === 'function' ? pendingCount() : 0;
-  let h = `<div class="shello"><div class="sav">${esc((first[0] || '?').toUpperCase())}</div><div><b>Bonjour ${esc(first)} 👋</b><small>${coach ? 'Développeur' : isClubAccount(me) ? 'Compte club' : 'Offre ' + ({ecole:'École', classe:'Classe', parent:'Parent'}[me.license] || STATUS_LABEL[subStatus(me)] || 'Basic')}</small></div></div>`;
-  if (coach){
-    h += '<div class="ssec">Administration</div>' + item('home', '', '👥', 'Utilisateurs', ui.view === 'home') + item('accounts', '', '🗂️', 'Comptes', ui.view === 'accounts', pend ? `<span class="badge">${pend}</span>` : '');
-    if (inAth){ const a = getUser(curAid()); h += `<div class="ssec">${esc(a ? a.name : '')}</div>`; }
-  }
-  const ca = isClubAccount(me) && !realMe, nd = (state && state.clubDemandes || []).length;
-  const nclub = (me.clubId && !realMe && !coach) || ca;
-  const tabs = L => L.filter(x => k3Tab(x[0])).map(([k, ic, l]) => item('tab', k, ic, l, ui.tab === k && !r3Cur(), k === 'club' && (nd || defisUnread().length) ? `<span class="badge">${nd + defisUnread().length}</span>` : '')).join('');
-  const frame = (k, t, x) => { if (!x) return ''; const o = k3Folds()[k];
-    return `<div class="sframe f-${k}${o ? ' open' : ''}"><button type="button" class="ssec" data-a="k3fold" data-v="${k}" aria-expanded="${!!o}"><em aria-hidden="true">${({agenda:'📅',sed:'🪑',ap:'⚽',prev:'❤️',defi:'🏆',compte:'⚙️'})[k]}</em><span>${t}</span><i aria-hidden="true">${o ? '▾' : '▸'}</i></button>${o ? x : ''}</div>`; };
-  if (inAth){
-    h += frame('agenda', 'Mon agenda', ca ? '' : tabs([['agenda','📅','Semaine'],['stats','📈','Statistiques'],['biblio','📚','Bibliothèque']]));
-    h += r3Groups().map(([g, t, l]) => frame(g, t.replace(/&/g, '&amp;'), r3Menu(l))).join('');
-    h += frame('compte', 'Mon compte', tabs(ca ? [['club','🏟️','Mon club'],['param','⚙️','Paramétrage']] : [...(nclub ? [['club','🏟️','Club']] : []),['param','⚙️','Paramétrage']]));
-  }
-  if (inAth && !k3Acc().startsWith('benef')) h += '<div class="ssec stuto"></div>' + item('tab', 'tuto', '🎓', 'Tutoriel', ui.tab === 'tuto') + item('tab', 'apropos', 'ℹ️', 'À propos', ui.tab === 'apropos');
-  return h + (isClubAccount(me) && !realMe ? '' : sideTipHTML());
-}
 /* ----- Page Astuces : recherche par discipline ----- */
 function tipMatch(x){
   const q = (ui.tipQ || '').trim().toLowerCase(), d = ui.tipDisc || '';
@@ -5720,10 +5963,10 @@ function athleteView(){
   } else if (ui.tab === 'param'){
     body = subNav('psub', [['abo','Abonnement'],['partage','Partage'],...(clubOf(getUser(aid)) || aid === me.id || isDevUser() ? [['club','Club']] : []),['compte','Mon compte'],['tuto','🎓 Tutoriel'],['apropos','ℹ️ À propos']].filter(x => k3Acc() !== 'beneficiaire' || x[0] === 'compte')) + (ui.psub === 'tuto' ? tutoView() : ui.psub === 'apropos' ? aproposView() : ui.psub === 'club' ? clubView(aid) : ui.psub === 'partage' ? (aid === me.id ? shareView() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le partage se règle depuis le compte de la personne.</p></div>') : (ui.psub === 'compte' ? (aid === me.id ? notifHTML() + pwFormHTML() + myDataHTML() + installHTML() : '<div class="pane dense"><p class="ztxt" style="margin:0">Le mot de passe se change depuis le compte de la personne.</p></div>') : ui.psub === 'montres' ? watchView(aid) : ui.psub === 'abo' ? aboView(aid) : profileView(aid)));
   } else body = weekPage(aid);
+  body = k3Frame(body, clubAcc, aid);
   return `${head}
     ${body}
-    <nav class="botnav">${(clubAcc ? [['club','🏟️','Mon club'],['param','⚙️','Réglages']] : [['agenda','📅','Semaine'],['stats','📈','Stats'],['biblio','📚','Biblio']]).filter(x => k3Tab(x[0])).map(([k, ic, l]) =>
-      `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}"><span class="bi">${ic}</span><span class="bl">${l}</span></button>`).join('')}${false ? '' : '<button data-a="mmenu" aria-haspopup="true"><span class="bi">☰</span><span class="bl">Menu</span></button>'}</nav>`;
+    <nav class="botnav">${k3Menu('k3bn')}</nav>`;
 }
 
 function monthNav(){
@@ -10680,7 +10923,7 @@ const R3 = [
   ['tests', '📏', 'Tests santé', 'h-tests', 'prev'],
   ['qsed', '🪑', 'Quiz sédentarité', 'h-sed-q', 'prev'],
   ['defis', '🏆', 'Défis santé', 'd-cal', 'defi'],
-  ['inter', '🧩', 'Interdisciplinaires', 'routines', 'defi']
+  ['inter', '🧩', 'Interdisciplinaires', 'routines', 'inter']
 ];
 /* sous-rubriques de chaque entrée, affichées dans le menu de gauche */
 const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']]; return {
@@ -10703,12 +10946,11 @@ const R3SUB = {
 };
 const r3Main = (k, p) => (R3K[k] || []).find(x => x[0] === p || (R3SUB[x[0]] || []).some(y => y[0] === p));
 function r3TabsHTML(k, page){
-  const kids = R3K[k] || []; if (kids.length < 2) return '';
-  const main = r3Main(k, page), btn = ([p, lb], on, cls) => `<button class="${cls || ''} ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} data-a="r3open" data-v="${k}:${p}">${lb}</button>`;
-  const one = x => btn(x, main && main[0] === x[0]);
-  const rows = R3ROWS[k] ? R3ROWS[k].map(r => r.map(p => one(kids.find(x => x[0] === p))).join('')).join('<i class="r3br"></i>') : kids.map(one).join('');
-  const sub = main && R3SUB[main[0]];
-  return rows + (sub ? '<i class="r3br"></i>' + sub.map(x => btn(x, x[0] === page, 'r3sub')).join('') : '');
+  const F = R3.find(x => x[0] === k); if (!F) return '';
+  const t = k3Tile(F[4], page) || (K3H[F[4]] || []).find(x => x[0] === k); if (!t) return '';
+  const btn = ([p, lb]) => `<button class="${p === page ? 'on' : ''}" ${p === page ? 'aria-current="page"' : ''} data-a="r3open" data-v="${k}:${p}">${lb}</button>`;
+  if (k === 'pas') return [t[4].slice(0, 4), t[4].slice(4, 6), t[4].slice(6)].map(r => r.map(btn).join('')).join('<i class="r3br"></i>');
+  return t[4].map(btn).join('');
 }
 const r3Cur = () => { const z = document.getElementById('r3box'); return z && z.classList.contains('on') ? z.dataset.cur : ''; };
 const r3Page = () => r3Cur() ? document.getElementById('r3box').dataset.page : '';
@@ -10716,8 +10958,8 @@ function r3Menu(l){
   const cur = r3Cur();
   return l.map(([k, ic, lb]) => `<button class="snav ${cur === k ? 'on' : ''}" data-a="r3open" data-v="${k}"><span class="sic">${ic}</span><span class="slb">${lb}</span></button>`).join('');
 }
-const R3G = [['sed', 'Sédentarité'], ['ap', 'AP & Sport'], ['prev', 'Prévention santé'], ['defi', 'Défis santé & interdisciplinaires']];
-const r3Groups = () => { const L = r3List(); return R3G.map(([g, t]) => { const l = L.filter(x => x[4] === g); return [g, g === 'defi' && !l.some(x => x[0] === 'inter') ? 'Défis santé' : t, l]; }).filter(x => x[2].length); };
+const R3G = [['sed', 'Sédentarité'], ['ap', 'AP & Sport'], ['prev', 'Santé'], ['defi', 'Défis'], ['inter', 'Interdisciplinaires']];
+const r3Groups = () => { const L = r3List(); return R3G.map(([g, t]) => [g, t, L.filter(x => x[4] === g)]).filter(x => x[2].length); };
 /* les contenus du Kit École sont réservés aux coachs, aux clubs et au développeur ; la mémoire est ouverte à tous */
 const r3School = () => ['ecole','classe'].includes(k3Acc()) || has('libFull') || isDevUser() || isClubAccount(me);
 const R3S = {cur: 'sed', game: 'paires', g: null, timer: null};
@@ -10732,6 +10974,7 @@ function r3Box(){
 }
 function r3Open(v){
   const [cur, sub] = String(v || '').split(':');
+  if (cur === 'hub') return r3Hub(sub);
   r3Stop(); R3S.cur = cur || R3S.cur; R3S.g = null;
   const L = r3List();
   if (!L.length) return r3Close();
@@ -10742,10 +10985,9 @@ function r3Open(v){
   const page = R3S.cur === 'memo' ? R3S.game : (sub || F[3]);
   z.dataset.cur = R3S.cur; z.dataset.page = page;
   const G = r3Groups().find(x => x[0] === F[4]);
-  z.innerHTML = `<header class="r3head f-${F[4]}"><span class="r3ic" aria-hidden="true">${F[1]}</span><div class="r3ti"><small>${G[1].replace(/&/g, '&amp;')}</small><b></b></div><small class="r3sync" role="status"></small><button class="r3back" data-a="r3close" title="Fermer la rubrique">✕ Fermer</button></header>
-    <nav class="r3mob">${r3Groups().map(([g, t, l]) => `<button class="r3grp f-${g} ${g === F[4] ? 'on' : ''}" data-a="r3open" data-v="${l[0][0]}">${t}</button>`).join('')}<i class="r3br"></i>${L.filter(x => x[4] === F[4]).map(([k, ic, l]) => `<button class="${k === R3S.cur ? 'on' : ''}" data-a="r3open" data-v="${k}">${ic} <span>${l}</span></button>`).join('')}</nav><nav class="r3tabs f-${F[4]}" aria-label="${F[2]}"></nav><div class="r3body f-${F[4]}"></div>`;
+  z.innerHTML = `<header class="r3head k3top f-${F[4]}"><button class="r3back" data-a="r3open" data-v="hub:${F[4]}">← Retour</button><span class="k3tic">${k3Svg((k3Tile(F[4], page) || [])[3] || F[4])}</span><div class="r3ti"><small>${K3G[F[4]][0].replace(/&/g, '&amp;')}</small><b></b></div><small class="r3sync" role="status"></small></header><nav class="r3tabs f-${F[4]}" aria-label="${F[2]}"></nav><div class="r3body f-${F[4]}"></div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock');
-  k3Folds()[F[4]] = true; window.scrollTo(0, 0); r3Sync(page);
+  window.scrollTo(0, 0); r3Sync(page);
   const body = z.querySelector('.r3body');
   if (R3S.cur === 'memo') return r3Memo();
   if (!r3School()){
@@ -10776,13 +11018,14 @@ function r3Place(){
 function r3Side(){
   const s = document.querySelector('.side'); if (!s || !me) return;
   const top = s.scrollTop; s.innerHTML = sideNav(); s.scrollTop = top; r3Place();
-  const on = s.querySelector('.skid.on') || (r3Cur() && s.querySelector('.snav.on'));
+  const on = null; const bn = document.querySelector('.botnav'); if (bn) bn.innerHTML = k3Menu('k3bn');
   if (on && s.clientHeight){ const a = on.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.bottom > b.bottom || a.top < b.top) s.scrollTop += a.top - b.top - b.height / 3; }
 }
 function r3Sync(page){
   const z = document.getElementById('r3box'), F = R3.find(x => x[0] === z.dataset.cur); if (!F) return;
   const k = (R3K[F[0]] || []).find(x => x[0] === page), t = z.querySelector('.r3ti b');
   if (t) t.textContent = F[2];
+  const tl = k3Tile(F[4], page); if (t) t.textContent = tl ? tl[1] : F[2];
   const tabs = z.querySelector('.r3tabs'), kids = R3K[F[0]] || [];
   if (tabs) tabs.innerHTML = r3TabsHTML(F[0], page);
   z.querySelector('.r3body').classList.toggle('tabbed', kids.length > 1);
