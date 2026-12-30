@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-SR0o0bQ3EZuifZ8l9EOr6Ti+O9Q2owKBh3C83nwHl64='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-z8o0lDHj8PpAMjcjxg07puUGe2+AbVCRL3HYtvYpcu0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2030,42 +2030,73 @@ html:has(.modal-bg){overflow:hidden}
 }
 </style>
 <style>
-.hubgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-#app .hubtile,#r3box .hubtile{padding:0 0 16px;overflow:hidden;background:#fff;border:1px solid #DCE4EB;box-shadow:0 2px 10px rgba(15,34,49,.08);transition:transform .15s,box-shadow .15s}
-.hubtile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,34,49,.16)}
-.hubtile b,.hubtile small{padding:0 12px}
-.hubban{position:relative;display:grid;place-items:center;justify-self:stretch;height:96px;background:var(--fam);margin-bottom:6px}
-.hubban .bg{position:absolute;inset:0;width:100%;height:100%}
-.hubban .hubic{position:relative;background:#fff;color:var(--fam)}
-.hubban .hubic svg{stroke:var(--fam)}
-.k3feedhead{display:flex;flex-direction:column;gap:14px;margin-bottom:16px;min-width:0}
+.hubgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#app .hubtile.art,#r3box .hubtile.art,.hubtile.art{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;text-align:left;padding:0;overflow:hidden;min-height:210px;border:0;border-radius:18px;background:#fff;box-shadow:0 3px 14px rgba(15,34,49,.14);transition:transform .15s,box-shadow .15s}
+.k3scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hubtile.art b,.hubtile.art small{position:relative;background:rgba(255,255,255,.93);color:#13263A;padding:0 14px}
+.hubtile.art b{padding-top:10px;font-size:17px}
+.hubtile.art small{padding-bottom:12px;padding-top:2px;color:#465A6E}
+.hubtile:hover,.k3fam:hover,.k3story:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,34,49,.2)}
+.k3feedhead{margin-bottom:16px;min-width:0}
+.k3feedhead.two{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.k3fmain{display:flex;flex-direction:column;gap:12px;min-width:0}
 .k3feedhead h1{margin:0;font-size:26px}
-.k3stories{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.k3story{flex:0 0 108px;height:132px;border:3px solid transparent;border-radius:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:10px;cursor:pointer;font:700 14px/1.2 inherit;font-family:inherit}
+.k3fmain h2{margin:0;font-size:17px}
+.k3stories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}
+.k3story{position:relative;flex:1 0 124px;height:148px;overflow:hidden;border:3px solid #fff;border-radius:16px;background:#fff;padding:0;cursor:pointer;box-shadow:0 3px 12px rgba(15,34,49,.14);transition:transform .15s}
 .k3story.pin{border-color:#FF8A73}
-.k3story b{font-size:26px}
-.k3prevs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.k3prev{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border:1px solid #DCE4EB;border-radius:16px;background:#fff;color:#13263A;cursor:pointer;font:inherit;box-shadow:0 2px 10px rgba(15,34,49,.08);transition:transform .15s,box-shadow .15s}
-.k3prev:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,34,49,.16)}
-.k3pic{position:relative;display:grid;place-items:center;height:130px}
-.k3pic .hubic{width:64px;height:64px;background:rgba(255,255,255,.18)}
-.k3pic .hubic svg{width:40px;height:40px;stroke:#fff;fill:none}
-.k3pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.k3ptx{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
-.k3ptx small{color:#52667A;font-weight:600}.k3ptx b{font-size:17px}.k3ptx span{color:#52667A;font-size:14px}
-@media (prefers-reduced-motion:reduce){.hubtile,.k3prev{transition:none}}
-@media (max-width:600px){.k3prevs{grid-template-columns:1fr 1fr;gap:10px}html body .hubgrid{grid-template-columns:1fr 1fr;gap:10px}.k3pic{height:92px}.k3story{flex-basis:92px;height:112px}.hubban{height:72px}}
+.k3story span{position:absolute;left:0;right:0;bottom:0;min-height:40px;display:flex;align-items:center;justify-content:center;padding:4px 6px;background:rgba(255,255,255,.93);color:#13263A;font:700 13px/1.2 inherit;font-family:inherit}
+.k3fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.k3fam{position:relative;height:200px;overflow:hidden;border:0;border-radius:18px;padding:0;cursor:pointer;background:#fff;text-align:left;font:inherit;box-shadow:0 3px 14px rgba(15,34,49,.14);transition:transform .15s,box-shadow .15s}
+.k3famtx{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:1px;padding:9px 14px 11px;background:rgba(255,255,255,.93);color:#13263A;border-top:4px solid var(--fam)}
+.k3famtx b{font-size:18px;color:var(--fam)}.k3famtx small{color:#465A6E}
+.k3side{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE4EB;border-radius:18px;overflow:hidden;padding:0 14px 14px;box-shadow:0 3px 14px rgba(15,34,49,.1)}
+.k3sart{position:relative;height:120px;margin:0 -14px 6px}
+.k3side h2{margin:0;font-size:18px}.k3side>small{color:#52667A}
+.k3side .btn{margin-top:6px}
+.k3rank{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.k3rank li{display:flex;align-items:center;gap:10px}
+.k3rank .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#E8EEF3}
+.k3rank .n1{background:#FFC52E}.k3rank .n2{background:#D5DEE6}.k3rank .n3{background:#F0C7A4}
+.k3rank .who2{flex:1;min-width:0;overflow-wrap:anywhere}
+.k3rank i{display:block;height:6px;border-radius:3px;margin-top:3px;min-width:3px}
+.k3rank strong{font-variant-numeric:tabular-nums}
+.k3none{color:#52667A;margin:6px 0}
+/* menu et bandeau clairs */
+html body .topbar{background:#fff!important;color:#13263A!important;border-bottom:1px solid #DCE4EB;box-shadow:0 1px 8px rgba(15,34,49,.06)}
+html body .topbar .brand span,html body .topbar .who{color:#13263A!important;opacity:1}
+html body .topbar .btn.dark{background:#F1F5F8!important;color:#13263A!important;border-color:#DCE4EB!important}
+html body aside.side{background:#fff!important;border:1px solid #DCE4EB!important;box-shadow:0 3px 14px rgba(15,34,49,.08)}
+html body aside.side>.snav,html body aside.side>.snav .slb{color:#33475B!important}
+html body aside.side>.snav .sic{background:color-mix(in srgb,var(--fam) 13%,#fff)!important;color:var(--fam)!important}
+html body aside.side>.snav:hover{background:#F1F5F8!important}
+html body aside.side>.snav.on{background:color-mix(in srgb,var(--fam) 14%,#fff)!important}
+html body aside.side>.snav.on .slb{color:var(--fam)!important}
+html body aside.side>.snav.on .sic{background:var(--fam)!important;color:#fff!important}
+html body .botnav{background:#fff!important;border-top:1px solid #DCE4EB!important}
+html body .botnav button,html body .botnav button .slb{color:#33475B!important}
+html body .botnav button .sic{background:color-mix(in srgb,var(--fam) 13%,#fff)!important;color:var(--fam)!important}
+html body .botnav button.on{background:color-mix(in srgb,var(--fam) 10%,#fff)!important}
+html body .botnav button.on .slb{color:var(--fam)!important}
+html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!important}
+@media (prefers-reduced-motion:reduce){.hubtile,.k3fam,.k3story{transition:none}}
+@media (max-width:1000px){.k3feedhead.two{display:flex;flex-direction:column;align-items:stretch}.k3side .k3sart{display:none}.k3side{padding-top:12px}}
+@media (max-width:600px){.k3fams{grid-template-columns:1fr 1fr;gap:10px}.k3fam{height:165px}.k3famtx{padding:6px 9px 8px}.k3famtx b{font-size:15px}.k3famtx small{display:none}.k3story{flex:0 0 108px;height:132px}html body .hubgrid{grid-template-columns:1fr 1fr;gap:10px}#app .hubtile.art,#r3box .hubtile.art,.hubtile.art{min-height:175px}.hubtile.art b{font-size:15px}}
 @media (min-width:761px){
   html body .wrap.shell{display:block;max-width:1280px}
   html body aside.side{position:sticky;top:8px;z-index:40;flex-direction:row;flex-wrap:wrap;justify-content:center;max-height:none!important;overflow:visible;padding:6px!important;margin-bottom:16px;border-radius:26px}
   html body aside.side .shello{display:none}
   html body aside.side>.snav{width:auto;min-height:44px;border-radius:22px;padding:5px 14px;gap:8px}
-  html body aside.side>.snav.on{background:#fff!important}
-  html body aside.side>.snav.on,html body aside.side>.snav.on .slb{color:#13263A!important}
   html body aside.side>.snav .sic{width:28px;height:28px}
 }
 </style>
-</head>
+<style>
+.hubtile.art .k3scene{height:calc(100% - 58px)}
+.k3fam .k3scene{height:calc(100% - 60px)}
+.k3story .k3scene{height:calc(100% - 38px)}
+.k3pasart{display:block;position:relative;height:84px;margin:-8px -10px 8px;overflow:hidden;border-radius:12px 12px 0 0}
+@media (max-width:760px){.k3pasart{display:none}}
+</style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit 3S · Sport Santé Sédentarité</h1>
@@ -5044,7 +5075,7 @@ function render(){
   else body = viewAsBar() + athleteView();
   $app.innerHTML = `
   <div class="topbar"><div class="wrap">
-    <button type="button" class="brand" data-a="k3home" title="Accueil" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer"><img class="brandlogo" src="icons/logo-entete.png" alt="Accueil" width="66" height="34"><span>Kit 3S</span></button>
+    <button type="button" class="brand" data-a="k3home" title="Accueil" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer"><img class="brandlogo" src="icons/logo-entete-clair.png" alt="Accueil" width="66" height="34"><span>Kit 3S</span></button>
     ${me.role === 'developpeur' ? `<button class="btn dark sm mobonly" data-a="home">Utilisateurs</button><button class="btn dark sm mobonly" data-a="accounts">Comptes${pendingCount() ? `<span class="badge">${pendingCount()}</span>` : ''}</button>` : ''}
     <div class="spacer"></div>
     <span class="who" id="savestate" style="font-size:.75rem;opacity:.6"></span>
@@ -5991,7 +6022,7 @@ const K3H = (() => {
   };
 })();
 const k3Tile = (g, page) => (K3H[g] || []).find(t => t[4].some(x => x[0] === page));
-const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile" ${attrs}>${k3Banner(ic)}<b>${label}</b><small>${desc}</small></button>`;
+const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile art" ${attrs}>${ART.svg(k3SceneKey(label, ic))}<b>${label}</b><small>${desc}</small></button>`;
 const k3AllowedOld = g => { const L = r3List(); return (K3H[g] || []).filter(t => L.some(x => x[0] === t[0])); };
 function k3Tabs(g, btns){ return `<nav class="k3tabs f-${g}" aria-label="${K3G[g][0]}">${btns}</nav>`; }
 /* écran intermédiaire d'une famille */
@@ -12920,34 +12951,110 @@ async function k3PvOpen(mode, i){
 document.addEventListener('keydown', e => { if (e.key === 'Escape') k3PvClose(); });
 
 /* boutons choisis, en haut de l'accueil / agenda */
-/* ===================== Kit 3S 1.20 : vignettes et aperçus ===================== */
-/* bandeau dessiné en tête de chaque tuile */
-const k3Banner = ic => `<span class="hubban" aria-hidden="true"><svg class="bg" viewBox="0 0 240 90" preserveAspectRatio="xMidYMid slice"><circle cx="202" cy="22" r="13" fill="#FFC857"/><path d="M0 66 Q60 34 120 62 T240 52 V90 H0Z" fill="#fff" opacity=".22"/><path d="M0 80 Q80 58 160 76 T240 70 V90 H0Z" fill="#fff" opacity=".3"/></svg><span class="hubic">${k3Svg(ic)}</span></span>`;
-const K3STORY = {dictee: ['Aa', 'Dictée du jour', '#2D6CB5'], probleme: ['1+2', 'Problème du jour', '#6D4AA8'], anglais: ['Hi!', 'Anglais', '#0B6B5C'], date: ['31', 'La date du jour', '#B82A52'], pays: ['🌍', 'Le pays du jour', '#33495F'], art: ['🎨', 'Œuvre du jour', '#8A5A14']};
+/* ===================== Kit 3S 1.20 : accueil en vignettes ===================== */
+/* ===================== Kit 3S 1.20 : fonds illustrés (dessins originaux) ===================== */
+const ART = (() => {
+  const r = (x, y, w, h, f, rx) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx || 0}" fill="${f}"/>`;
+  const c = (x, y, rad, f) => `<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}"/>`;
+  const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const s = (d, col, w) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const t = (x, y, txt, size, f) => `<text x="${x}" y="${y}" font-family="Trebuchet MS, sans-serif" font-weight="700" font-size="${size}" fill="${f}" text-anchor="middle">${txt}</text>`;
+  /* personnage : pieds en (x, y), pose = up | run | stand | stretch | sit | balance */
+  function kid(x, y, k, shirt, pose, skin){
+    const sk = skin || '#F2C29B';
+    const P = {up: ['M-6 -30 L-12 -2 M6 -30 L12 -2', 'M-9 -56 L-24 -78 M9 -56 L24 -78'],
+      run: ['M-4 -30 L-20 -14 L-30 -18 M4 -30 L14 -16 L12 0', 'M-9 -54 L-24 -44 M9 -54 L22 -66'],
+      stand: ['M-6 -30 L-8 0 M6 -30 L8 0', 'M-10 -54 L-18 -34 M10 -54 L18 -34'],
+      stretch: ['M-6 -30 L-20 0 M6 -30 L20 0', 'M-9 -56 L-34 -56 M9 -56 L34 -56'],
+      sit: ['M-4 -30 L16 -28 L18 0 M4 -30 L24 -28 L26 0', 'M-8 -54 L6 -40 M8 -54 L20 -42'],
+      balance: ['M0 -30 L0 0 M0 -30 L20 -20 L6 -10', 'M-9 -54 L-32 -62 M9 -54 L32 -62']}[pose || 'stand'];
+    return `<g transform="translate(${x} ${y}) scale(${k})">${s(P[0], '#22344A', 8)}${s(P[1], sk, 7)}${r(-11, -62, 22, 36, shirt, 10)}${c(0, -76, 13, sk)}${p('M-13 -78 Q-12 -93 2 -90 Q15 -89 13 -76 Q4 -84 -13 -78Z', '#4A2E22')}</g>`;
+  }
+  const tree = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${r(-4, -30, 8, 30, '#8A5A3B')}${c(0, -48, 24, '#3F9E6E')}${c(-16, -36, 15, '#55B383')}${c(16, -36, 15, '#55B383')}</g>`;
+  const cloud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" opacity=".9">${c(0, 0, 14, '#fff')}${c(16, -6, 17, '#fff')}${c(34, 0, 13, '#fff')}${r(0, -2, 34, 16, '#fff')}</g>`;
+  const park = sky => r(0, 0, 400, 240, sky || '#BFE6F5') + c(345, 45, 24, '#FFD25E') + cloud(50, 45, 1) + p('M0 170 Q100 110 200 165 T400 140 V240 H0Z', '#8FD09C') + p('M0 200 Q120 165 240 195 T400 185 V240 H0Z', '#5FB47A');
+  const room = (wall, floor) => r(0, 0, 400, 240, wall) + r(0, 180, 400, 60, floor) + r(280, 30, 85, 70, '#fff', 6) + r(286, 36, 73, 58, '#BFE6F5', 3) + s('M322 36 V94 M286 65 H359', '#fff', 5);
+  const board = (x, y, w, h) => r(x, y, w, h, '#8A5A3B', 8) + r(x + 7, y + 7, w - 14, h - 14, '#2F6B55', 4);
+  const desk = (x, y) => r(x, y, 90, 10, '#B9783F', 4) + r(x + 8, y + 10, 8, 40, '#8A5A3B') + r(x + 74, y + 10, 8, 40, '#8A5A3B');
+  const ball = (x, y, rad) => c(x, y, rad, '#fff') + s(`M${x - rad} ${y} Q${x} ${y - rad / 2} ${x + rad} ${y} M${x} ${y - rad} V${y + rad}`, '#E8722C', 3);
+  const cup = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${s('M-30 -60 Q-52 -58 -44 -38 Q-38 -26 -22 -28 M30 -60 Q52 -58 44 -38 Q38 -26 22 -28', '#F2B31B', 7)}${p('M-30 -68 H30 V-42 Q28 -12 0 -10 Q-28 -12 -30 -42Z', '#FFC52E')}${r(-6, -12, 12, 16, '#F2B31B')}${r(-22, 2, 44, 10, '#8A5A3B', 3)}${p('M0 -54 L5 -43 L16 -42 L8 -34 L11 -23 L0 -29 L-11 -23 L-8 -34 L-16 -42 L-5 -43Z', '#fff')}</g>`;
+  const foot = (x, y, rot, f) => `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="9" ry="14" fill="${f}"/>${c(-6, -19, 3.5, f)}${c(1, -21, 3.5, f)}${c(8, -18, 3, f)}</g>`;
+  const apple = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M0 -22 C24 -38 44 -8 26 20 C16 36 8 28 0 28 C-8 28 -16 36 -26 20 C-44 -8 -24 -38 0 -22Z', '#E5484D')}${s('M0 -22 Q0 -36 8 -42', '#6B4226', 5)}${p('M6 -34 Q22 -46 30 -34 Q18 -26 6 -34Z', '#3F9E6E')}</g>`;
+  const heart = (x, y, k, f) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M0 30 C-45 0 -38 -34 -16 -34 C-6 -34 0 -26 0 -20 C0 -26 6 -34 16 -34 C38 -34 45 0 0 30Z', f || '#E5484D')}</g>`;
+  const book = (x, y, k, f) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M-46 -26 Q-22 -36 0 -24 Q22 -36 46 -26 V26 Q22 16 0 28 Q-22 16 -46 26Z', f || '#fff')}${s('M0 -24 V28', '#C9D4DE', 3)}${s('M-36 -14 Q-22 -18 -10 -12 M-36 -2 Q-22 -6 -10 0 M10 -12 Q22 -18 36 -14 M10 0 Q22 -6 36 -2', '#8FA3B5', 3)}</g>`;
+  const globe = (x, y, rad) => c(x, y, rad, '#3E8ED0') + p(`M${x - rad * .7} ${y - rad * .4} q${rad * .4} ${-rad * .4} ${rad * .8} ${-rad * .1} q${rad * .1} ${rad * .4} ${-rad * .3} ${rad * .5} q${-rad * .3} ${rad * .2} ${-rad * .5} ${-rad * .4}Z M${x + rad * .1} ${y + rad * .2} q${rad * .5} ${-rad * .2} ${rad * .6} ${rad * .1} q${-rad * .1} ${rad * .5} ${-rad * .4} ${rad * .5}Z`, '#5FB47A');
+  const S = {
+    /* familles du menu */
+    sed: () => room('#E7DCFA', '#B9A3E3') + desk(40, 150) + kid(190, 205, 1.25, '#6D3FD0', 'up') + kid(290, 208, 1.05, '#FF8A3D', 'stretch', '#C98A5E') + r(52, 138, 34, 12, '#fff', 2),
+    ap: () => park() + tree(40, 190, 1.1) + kid(130, 208, 1.25, '#E8722C', 'run') + ball(196, 196, 17) + kid(285, 210, 1.15, '#2D6CB5', 'up', '#8D5A3B'),
+    prev: () => r(0, 0, 400, 240, '#FFDDE6') + c(70, 200, 90, '#FFC9D6') + heart(200, 105, 1.8) + s('M130 108 H170 L184 82 L204 138 L218 108 H272', '#fff', 7) + apple(70, 175, 1) + r(310, 140, 42, 70, '#fff', 10) + r(314, 165, 34, 40, '#7CC7EC', 7) + r(319, 128, 24, 14, '#2D6CB5', 4),
+    defi: () => park('#FFE9B8') + r(140, 160, 60, 60, '#F2B31B', 4) + r(200, 180, 60, 40, '#C98A5E', 4) + r(80, 175, 60, 45, '#AEBCC8', 4) + t(170, 200, '1', 28, '#fff') + cup(170, 148, 1) + kid(108, 175, .8, '#0B6B5C', 'up') + kid(232, 180, .8, '#B82A52', 'up', '#C98A5E'),
+    inter: () => room('#D6F1EA', '#8CCFBE') + board(30, 30, 170, 100) + t(115, 74, '2 + 3 = 5', 22, '#fff') + t(115, 108, 'a b c', 22, '#FFD25E') + globe(300, 160, 30) + book(100, 190, .9) + kid(225, 212, 1.15, '#0B6B5C', 'up'),
+    home: () => park() + kid(150, 208, 1.1, '#2D6CB5', 'run') + kid(250, 208, 1.1, '#E8722C', 'up') + tree(350, 195, 1),
+    /* routines du jour */
+    dictee: () => r(0, 0, 400, 240, '#CFE2F8') + r(0, 170, 400, 70, '#B9783F') + `<g transform="rotate(-6 190 120)">${r(110, 40, 160, 180, '#fff', 8)}${s('M130 80 H250 M130 108 H250 M130 136 H250 M130 164 H220', '#9DB6D6', 3)}${s('M132 74 q10 -14 16 0 t16 0 t16 0 t16 0', '#2D6CB5', 4)}</g>` + `<g transform="rotate(38 280 130)">${r(270, 50, 20, 120, '#FFC52E', 3)}${p('M270 170 L280 196 L290 170Z', '#F2C29B')}${p('M276 186 L280 196 L284 186Z', '#22344A')}${r(270, 40, 20, 14, '#E5484D', 4)}</g>`,
+    probleme: () => room('#E4DBF7', '#B9A3E3') + board(40, 28, 220, 130) + t(150, 75, '12 × 4 = ?', 28, '#fff') + s('M80 135 L110 105 L140 135Z', '#FFD25E', 4) + r(170, 105, 34, 30, 'none') + s('M170 105 H204 V135 H170Z', '#7CC7EC', 4) + c(232, 120, 17, '#E5484D') + kid(320, 215, 1.2, '#6D4AA8', 'up', '#C98A5E'),
+    anglais: () => park('#C8EAF0') + r(230, 70, 60, 140, '#C98A5E') + p('M225 70 L260 25 L295 70Z', '#8A5A3B') + c(260, 95, 17, '#fff') + s('M260 95 V84 M260 95 H269', '#22344A', 3) + r(40, 150, 110, 56, '#E5484D', 10) + r(50, 160, 24, 18, '#fff', 3) + r(82, 160, 24, 18, '#fff', 3) + r(114, 160, 24, 18, '#fff', 3) + c(66, 208, 11, '#22344A') + c(126, 208, 11, '#22344A') + r(70, 50, 120, 58, '#fff', 18) + p('M100 105 L96 128 L124 106Z', '#fff') + t(130, 88, 'Hello!', 28, '#0B6B5C'),
+    date: () => r(0, 0, 400, 240, '#FBD5DF') + c(60, 55, 28, '#FFD25E') + r(115, 45, 170, 170, '#fff', 14) + r(115, 45, 170, 45, '#B82A52', 14) + r(115, 75, 170, 15, '#B82A52') + c(150, 45, 8, '#22344A') + c(250, 45, 8, '#22344A') + t(200, 175, String(new Date().getDate()), 70, '#22344A') + t(200, 78, new Date().toLocaleDateString('fr-FR', {month: 'long'}), 22, '#fff'),
+    pays: () => r(0, 0, 400, 240, '#1F3A5F') + c(60, 40, 2.5, '#fff') + c(340, 60, 3, '#fff') + c(320, 190, 2, '#fff') + c(80, 180, 2.5, '#fff') + globe(200, 120, 85) + s('M95 150 Q200 10 320 90', '#FFD25E', 4) + p('M320 90 l-22 -4 l8 -6 l-4 -10 l6 0 l10 10Z', '#fff') + p('M150 92 q0 -20 16 -20 q16 0 16 20 l-16 24Z', '#E5484D') + c(166, 90, 6, '#fff'),
+    art: () => room('#F6E7C8', '#C99A63') + s('M130 215 L170 60 M250 215 L210 60 M190 215 V120', '#8A5A3B', 8) + r(115, 50, 150, 110, '#fff', 4) + p('M122 130 Q150 70 195 92 Q175 92 172 108 Q190 132 258 108 V153 H122Z', '#2D6CB5') + c(235, 80, 13, '#FFC52E') + `<ellipse cx="320" cy="185" rx="42" ry="28" fill="#B9783F"/>` + c(302, 176, 7, '#E5484D') + c(322, 172, 7, '#FFC52E') + c(340, 180, 7, '#3F9E6E') + c(308, 196, 7, '#2D6CB5') + kid(60, 215, 1.05, '#8A5A14', 'stretch'),
+    /* tuiles */
+    routine: () => room('#E7DCFA', '#B9A3E3') + kid(120, 212, 1.3, '#6D3FD0', 'stretch') + kid(245, 212, 1.3, '#0B6B5C', 'up', '#C98A5E'),
+    pause: () => room('#DCE4FB', '#A9B9E8') + r(60, 30, 200, 120, '#22344A', 10) + r(70, 40, 180, 100, '#FFF1D6', 4) + kid(160, 135, .9, '#E5484D', 'up') + p('M215 75 L238 90 L215 105Z', '#22344A') + kid(315, 215, 1.1, '#2D6CB5', 'up', '#8D5A3B'),
+    recre: () => park() + s('M110 228 H190 V188 H110Z M150 188 V148 M110 148 H190 V188 M130 148 V108 H170 V148', '#fff', 5) + kid(150, 175, 1, '#E8722C', 'balance') + ball(270, 205, 16) + kid(310, 205, 1, '#6D3FD0', 'run', '#C98A5E') + tree(45, 185, 1),
+    jeu: () => park('#D6EEFB') + kid(100, 208, 1.1, '#E5484D', 'up') + ball(200, 90, 22) + s('M130 130 Q170 90 176 92', '#fff', 4) + kid(300, 208, 1.1, '#2D6CB5', 'up', '#8D5A3B'),
+    pas: () => park('#FFEFC2') + foot(70, 215, 60, '#8A5A14') + foot(108, 196, 40, '#8A5A14') + foot(155, 192, 65, '#8A5A14') + foot(196, 174, 45, '#8A5A14') + kid(265, 175, 1.15, '#E8722C', 'run') + s('M340 175 V100', '#22344A', 5) + p('M340 100 L380 113 L340 127Z', '#E5484D'),
+    apq: () => room('#FFE1C7', '#E9B98F') + kid(90, 212, 1.2, '#E8722C', 'stretch') + kid(200, 212, 1.35, '#2D6CB5', 'up', '#8D5A3B') + kid(310, 212, 1.2, '#0B6B5C', 'stretch', '#C98A5E'),
+    defisport: () => park() + s('M230 200 V90 H320 V200', '#fff', 7) + ball(225, 190, 18) + kid(130, 210, 1.25, '#B82A52', 'run'),
+    cycle: () => park() + c(130, 180, 40, 'none') + s('M90 180 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M230 180 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0', '#22344A', 7) + s('M130 180 L170 125 H245 L270 180 M170 125 L195 180 L245 125 L238 105 H258 M165 110 H185', '#E5484D', 7),
+    test: () => room('#FFDDE6', '#F2AFC0') + r(60, 45, 100, 140, '#fff', 8) + r(88, 34, 44, 18, '#8FA3B5', 5) + s('M75 80 l8 8 l14 -16 M75 115 l8 8 l14 -16 M75 150 l8 8 l14 -16', '#3F9E6E', 6) + s('M112 84 H145 M112 119 H145 M112 154 H145', '#9DB6D6', 5) + kid(260, 212, 1.3, '#B82A52', 'balance') + c(335, 165, 24, '#fff') + s('M335 165 L348 154 M335 135 V143', '#22344A', 5),
+    ecran: () => park('#DCE9FB') + r(40, 60, 90, 130, '#22344A', 14) + r(48, 74, 74, 96, '#8FA3B5', 4) + s('M30 55 L140 195', '#E5484D', 10) + kid(230, 210, 1.2, '#2D6CB5', 'run') + kid(320, 210, 1.1, '#E8722C', 'up', '#C98A5E'),
+    nutri: () => r(0, 0, 400, 240, '#E4F4DC') + r(0, 175, 400, 65, '#C99A63') + c(200, 150, 80, '#fff') + c(200, 150, 62, '#F1F4F7') + apple(170, 135, 1.1) + p('M215 120 q45 10 30 55 q-25 -5 -30 -55Z', '#FF8A3D') + s('M217 122 q8 -18 22 -20', '#3F9E6E', 6) + c(200, 182, 15, '#3F9E6E') + c(220, 188, 12, '#55B383') + r(320, 90, 40, 90, '#fff', 10) + r(324, 120, 32, 56, '#7CC7EC', 7),
+    mental: () => park('#EBDCF7') + c(75, 55, 26, '#FFD25E') + `<ellipse cx="200" cy="205" rx="80" ry="16" fill="#8A6FC4"/>` + s('M165 195 Q200 225 235 195', '#22344A', 12) + s('M186 165 L160 185 M214 165 L240 185', '#F2C29B', 9) + r(184, 140, 32, 55, '#6D4AA8', 14) + c(200, 120, 20, '#F2C29B') + p('M180 118 Q182 94 204 98 Q224 100 220 122 Q208 108 180 118Z', '#4A2E22') + heart(290, 95, .7) + heart(130, 130, .45, '#FF8A73'),
+    memo: () => r(0, 0, 400, 240, '#FBD5DF') + [[55, 45], [145, 45], [235, 45], [55, 135], [145, 135], [235, 135]].map(([x, y], i) => r(x, y, 75, 75, i % 3 === 1 ? '#B82A52' : '#fff', 12)).join('') + apple(92, 85, .8) + heart(272, 80, .7) + apple(272, 175, .8) + heart(92, 170, .7) + t(182, 97, '?', 44, '#fff') + t(182, 187, '?', 44, '#fff') + c(355, 60, 18, '#FFD25E'),
+    coop: () => park() + s('M80 130 Q200 175 320 130', '#8A5A3B', 6) + kid(80, 208, 1.1, '#E5484D', 'stretch') + kid(160, 208, 1.1, '#FFC52E', 'up', '#C98A5E') + kid(240, 208, 1.1, '#2D6CB5', 'up') + kid(320, 208, 1.1, '#6D3FD0', 'stretch', '#8D5A3B'),
+    ecoles: () => park('#FFE9B8') + r(120, 90, 160, 110, '#fff', 4) + p('M108 94 L200 38 L292 94Z', '#E5484D') + r(183, 150, 34, 50, '#8A5A3B', 3) + [135, 240].map(x => r(x, 112, 26, 24, '#7CC7EC', 3) + r(x, 152, 26, 24, '#7CC7EC', 3)).join('') + c(200, 76, 11, '#fff') + s('M200 38 V14', '#22344A', 4) + p('M200 14 H232 L222 23 L232 32 H200Z', '#2D6CB5') + kid(65, 212, .9, '#0B6B5C', 'up') + kid(335, 212, .9, '#B82A52', 'up', '#C98A5E'),
+    cc2s: () => park() + cup(200, 160, 1.35) + kid(90, 212, 1.05, '#E5484D', 'up') + kid(315, 212, 1.05, '#2D6CB5', 'run', '#8D5A3B') + heart(300, 60, .5),
+    lecon: () => room('#D6F1EA', '#8CCFBE') + board(30, 30, 160, 95) + heart(75, 78, .7) + s('M105 80 H125 L135 60 L148 100 L156 80 H172', '#fff', 4) + book(120, 185, 1.2) + kid(275, 212, 1.3, '#0C705C', 'up', '#C98A5E'),
+  };
+  const svg = k => `<svg class="k3scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${(S[k] || S.home)()}</svg>`;
+  return {svg, has: k => !!S[k]};
+})();
+/* illustration d'une tuile : d'après son libellé, sinon son icône */
+const k3SceneKey = (label, ic) => ({'Sports': 'defisport', 'Défis de groupes': 'coop', 'Défis coopération classe': 'ecoles', 'Défis CC2S': 'cc2s', 'Défis individuels quotidiens': 'nutri'}[label] || (ART.has(ic) ? ic : 'home'));
+const K3STORY = {dictee: 'Dictée du jour', probleme: 'Problème du jour', anglais: 'Anglais', date: 'La date du jour', pays: 'Le pays du jour', art: 'Œuvre du jour'};
+const K3FAMTXT = {sed: 'Routines, pauses actives, récrés, jeux', ap: 'Tests, activité physique, sports', prev: 'Tests, nutrition, écrans, mémoire', defi: 'Pas, groupes, coopération, CC2S', inter: 'Routines, fiches, leçons'};
+/* classement des équipes du challenge de pas (données de l'appareil) */
+function k3Rank(){
+  try { const S = JSON.parse(localStorage.getItem(r3Key()) || '{}'), steps = S.steps || {};
+    const sum = p => Object.values(steps[p.id] || {}).reduce((a, v) => a + (+v || 0), 0);
+    return (S.teams || []).map(t => ({name: String(t.name || ''), color: /^#[0-9a-f]{3,8}$/i.test(t.color) ? t.color : '#5b6b7c',
+      total: (S.players || []).filter(p => (p.teamIds || [p.teamId]).includes(t.id)).reduce((a, p) => a + sum(p), 0)})).filter(t => t.name).sort((a, b) => b.total - a.total);
+  } catch(e){ return []; }
+}
+function k3RankHTML(){
+  const L = k3Rank(), max = Math.max(1, ...L.map(t => t.total));
+  const body = L.length ? `<ol class="k3rank">${L.slice(0, 6).map((t, i) => `<li><b class="n n${i + 1}">${i + 1}</b><span class="who2">${esc(t.name)}<i style="width:${Math.round(t.total / max * 100)}%;background:${t.color}"></i></span><strong>${t.total.toLocaleString('fr-FR')}</strong></li>`).join('')}</ol>`
+    : '<p class="k3none">Aucune équipe pour le moment. Créez des joueurs et des équipes pour voir le classement.</p>';
+  return `<aside class="k3side" aria-label="Classement des défis"><div class="k3sart">${ART.svg('defi')}</div><h2>Classement des défis</h2><small>Challenge du pas, total des pas par équipe</small>${body}<button type="button" class="btn" data-a="r3open" data-v="defis:d-pas">Voir le challenge</button></aside>`;
+}
 function k3HomeBar(){
   const old = document.getElementById('k3homebar'); if (old) old.remove();
   if (!me || ui.tab !== 'agenda') return;
   const host = document.querySelector('main') || document.querySelector('.main'); if (!host) return;
-  const may = (g, id) => k3Allowed(g).some(t => t[0] === id);
-  let stories = '', cards = [];
+  let stories = '';
   if (r3List().some(x => x[0] === 'inter')){
     const pin = k3Home(), ids = [...pin, ...K3RT.map(r => r[0]).filter(id => !pin.includes(id))];
-    stories = `<div class="k3stories">${ids.map(id => { const s = K3STORY[id]; if (!s) return ''; return `<button type="button" class="k3story${pin.includes(id) ? ' pin' : ''}" style="background:${s[2]}" data-a="k3r-open" data-v="${id}"><b>${s[0]}</b><span>${s[1]}</span></button>`; }).join('')}</div>`;
+    stories = `<h2>Routines du jour</h2><div class="k3stories">${ids.map(id => K3STORY[id] ? `<button type="button" class="k3story${pin.includes(id) ? ' pin' : ''}" data-a="k3r-open" data-v="${id}">${ART.svg(id)}<span>${K3STORY[id]}</span></button>` : '').join('')}</div>`;
   }
-  const d = new Date(), n = Math.floor(d / 864e5);
-  const card = (go, over, title, text, pic, color) => `<button type="button" class="k3prev" ${go}><span class="k3pic" style="background:${color}">${pic}</span><span class="k3ptx"><small>${over}</small><b>${title}</b><span>${text}</span></span></button>`;
-  const photo = (src, ic) => `<span class="hubic">${k3Svg(ic)}</span><img class="k3pvimg" src="${esc(src)}" alt="" loading="lazy">`;
-  if (may('sed', 'rout')) cards.push(card('data-a="r3open" data-v="rout:s-videos"', 'Bouger maintenant', 'Pauses actives', 'Vidéos à projeter, ou élève modèle sans projecteur.', photo(`videos/apq-${d.getHours() < 12 ? 'matin' : 'aprem'}-5-${n % 3 + 1}.jpg`, 'pause'), '#6D3FD0'));
-  if (stories){ const r = (k3Cur('art') || {}).r; if (r) cards.push(card('data-a="k3r-open" data-v="art"', 'L’œuvre d’art du jour', esc(r[0]), esc(r[1]), photo(r[5] || '', 'lecon'), '#8A5A14')); }
-  if (may('sed', 'recres')) cards.push(card('data-a="r3open" data-v="recres:a-recre"', 'Dans la cour', 'Récrés actives', 'Des jeux avec marquage au sol.', `<span class="hubic">${k3Svg('recre')}</span>`, '#A84E0C'));
-  if (may('defi', 'defis')) cards.push(card('data-a="r3open" data-v="defis:d-pas"', 'Défi en cours', 'Challenge du pas', 'Saisir les pas et voir le classement.', `<span class="hubic">${k3Svg('pas')}</span>`, '#855D00'));
-  if (may('prev', 'memo')) cards.push(card('data-a="r3open" data-v="memo:paires"', 'Pour la santé', 'Mémoire', 'Jeux de mémoire et fiches à imprimer.', `<span class="hubic">${k3Svg('memo')}</span>`, '#B82A52'));
-  if (!stories && !cards.length) return;
-  const el = document.createElement('div'); el.id = 'k3homebar'; el.className = 'k3feedhead';
-  el.innerHTML = `<h1>Aujourd’hui, on bouge</h1>${stories}<div class="k3prevs">${cards.join('')}</div>`;
+  const fams = ['sed', 'ap', 'prev', 'defi', 'inter'].filter(g => r3List().some(x => x[4] === g) && k3Allowed(g).length);
+  const cards = fams.map(g => `<button type="button" class="k3fam f-${g}" data-a="r3open" data-v="hub:${g}">${ART.svg(g)}<span class="k3famtx"><b>${K3G[g][0].replace(/&/g, '&amp;')}</b><small>${K3FAMTXT[g]}</small></span></button>`).join('');
+  if (!stories && !cards) return;
+  const side = fams.includes('defi') ? k3RankHTML() : '';
+  const el = document.createElement('div'); el.id = 'k3homebar'; el.className = 'k3feedhead' + (side ? ' two' : '');
+  el.innerHTML = `<div class="k3fmain"><h1>Aujourd’hui, on bouge</h1>${stories}<div class="k3fams">${cards}</div></div>${side}`;
   host.prepend(el);
 }
-document.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('k3pvimg')) t.remove(); }, true);
 
 function k3HomeBarOld(){
   const old = document.getElementById('k3homebar'); if (old) old.remove();
@@ -13223,7 +13330,7 @@ const K3PAS = [['Équipes et challenges', [['Créer et composer une équipe', [[
 function k3PasTabs(page){
   const go = (p, l, on, cls) => `<button type="button" class="${cls || ''} ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} data-a="r3open" data-v="pas:${p}">${l}</button>`;
   let steps = null;
-  const frames = K3PAS.map(([titre, L]) => `<div class="k3pasf"><small>${titre}</small><div>${L.map(([l, S]) => { const on = S.some(s => s[0] === page); if (on && S.length > 1) steps = S; return go(S[0][0], l, on); }).join('')}</div></div>`).join('');
+  const frames = K3PAS.map(([titre, L]) => `<div class="k3pasf"><span class="k3pasart">${ART.svg(/équipe/i.test(titre) ? "coop" : /saisie|score/i.test(titre) ? "pas" : "defi")}</span><small>${titre}</small><div>${L.map(([l, S]) => { const on = S.some(s => s[0] === page); if (on && S.length > 1) steps = S; return go(S[0][0], l, on); }).join('')}</div></div>`).join('');
   return `<div class="k3pas">${frames}</div>` + (steps ? `<div class="k3pass">${steps.map(([p, l]) => go(p, l, p === page, 'r3sub')).join('')}</div>` : '');
 }
 function r3TabsHTML(k, page){
@@ -13262,7 +13369,7 @@ const K3GRP = [['Équipes et défis', [['Créer des joueurs', [['e:u-players', '
 function k3GrpCards(cur){
   const btn = (v, l, on, cls) => `<button type="button" class="${cls || ''} ${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} data-a="k3gg" data-v="${v}">${l}</button>`;
   let steps = null;
-  const frames = K3GRP.map(([t, L]) => `<div class="k3pasf"><small>${t}</small><div>${L.map(([l, S, home]) => { const on = home === cur || S.some(s => s[0] === cur); if (on && S.length > 1) steps = S; return btn(home || S[0][0], l, on); }).join('')}</div></div>`).join('');
+  const frames = K3GRP.map(([t, L]) => `<div class="k3pasf"><span class="k3pasart">${ART.svg(/équipe/i.test(t) ? "coop" : /saisie|score/i.test(t) ? "pas" : "defi")}</span><small>${t}</small><div>${L.map(([l, S, home]) => { const on = home === cur || S.some(s => s[0] === cur); if (on && S.length > 1) steps = S; return btn(home || S[0][0], l, on); }).join('')}</div></div>`).join('');
   return `<div class="k3pas">${frames}</div>` + (steps ? `<div class="k3pass">${steps.map(([v, l]) => btn(v, l, v === cur, 'r3sub')).join('')}</div>` : '');
 }
 /* écrans des équipes ouverts depuis les défis de groupes : les cadres des défis restent en haut */
