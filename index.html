@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Uj05bBxCKvE/QmfC/LQmGP6RYMFLzxbgXjNvvDwYTpg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-wYGtayg2XMAs11qdIBYqPB1oj9rc7GBCRqELUG/2QJQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1937,6 +1937,28 @@ html:has(.modal-bg){overflow:hidden}
 .k3prog{height:10px;border-radius:5px;background:#e3e9f0;overflow:hidden}
 .k3prog i{display:block;height:100%;background:#2e9e5b}
 .k3ccnew summary{cursor:pointer;padding:6px 0}
+.agrow.k3nw{grid-template-columns:1fr!important}
+.k3nw .mrow{grid-template-columns:repeat(7,minmax(0,1fr))}
+.k3nw .mtot,.k3nw .mtoth{display:none}
+.k3rf{display:flex;gap:12px;align-items:center}
+.k3rf .k3fig{width:64px;height:64px;flex:0 0 auto}
+.k3rf b,.k3rf small{display:block}
+#k3dia{position:fixed;inset:0;z-index:2147483000;background:#0f2130;color:#fff;display:flex;flex-direction:column;padding:12px 16px;gap:10px;overflow:auto}
+#k3dia header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#k3dia h2{margin:0;font-size:clamp(22px,4vw,40px)}
+#k3dia h3{margin:.2em 0;color:#5fd3c4}
+#k3dia-slide{flex:1;display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:clamp(18px,2.4vw,32px);line-height:1.45}
+#k3dia-slide>div:last-child{max-width:820px}
+#k3dia-slide p.big{font-size:1.3em;font-weight:700}
+.k3diaf{background:#fff;border-radius:18px;padding:12px}
+.k3diaf .k3fig{width:clamp(150px,30vh,320px);height:auto;aspect-ratio:1;display:block}
+#k3dia footer{display:flex;flex-direction:column;gap:8px;align-items:center}
+.k3diat{width:100%;text-align:center}
+#k3dia-time{font-size:clamp(48px,11vh,120px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#k3dia-time.end{color:#ffb020}
+.k3diab{height:12px;background:#27425a;border-radius:8px;overflow:hidden}
+.k3diab span{display:block;height:100%;background:#14a098}
+.k3diac{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .k3map{width:100%;max-width:720px;height:auto;border-radius:10px;border:1px solid #9fc1d8;cursor:crosshair}
 .k3big-t{font-size:22px;line-height:1.5}
 .k3ans{color:#0c705c;font-weight:600}
@@ -5807,7 +5829,7 @@ document.addEventListener('click', e => {
 function k3PickHTML(lib, okInd){
   const b = (k, attrs, label, small, ic) => `<button type="button" class="bp" style="--c:${SPORTS[k] ? SPORTS[k].color : '#475569'};--b:${SPORTS[k] ? SPORTS[k].bg : '#eef2f6'}" ${attrs}>${ic || icon(k, 30)}<b>${label}</b>${small ? `<small>${small}</small>` : ''}</button>`;
   const types = ['strength', ...K3_ACT].map(k => b(k, lib ? `data-a="k3lib" data-v="${k}"` : k === 'strength' ? `data-a="pksp" data-v="${k}"` : K3W_GYM[k] ? `data-a="k3w" data-v="${k}"` : `data-a="k3open" data-m="act" data-v="${k}"`, SPORTS[k].label)).join('');
-  return `<div class="k3frame"><div class="k3pk">${types}</div><div class="k3pk two">
+  return `<div class="k3frame">${me && me.license === 'ecole' ? '' : `<div class="k3pk">${types}</div>`}<div class="k3pk two">
       ${b('x', `data-a="newindispo" ${okInd ? '' : 'disabled title="Seule la personne concernée peut déclarer ses indisponibilités"'}`, 'Indisponibilités', 'blessure, maladie, déplacement…', '<span class="bpi">🚫</span>')}
       ${b('x', 'data-a="newplan"', 'Plan d’entraînement', has('plans') ? 'sur plusieurs semaines' : 'consulter les plans', '<span class="bpi">📅</span>')}</div></div>
     <div class="k3frame alt"><div class="k3pk three">${[['routine', 'Routine', 'sur une période'], ['dsport', 'Défi sport du jour', '5 minutes'], ['dsante', 'Défi santé du jour', 'eau, sommeil, écrans…']].map(([m, l, d]) => b(m, `data-a="k3open" data-m="${m}" data-v="${m}"`, l, d)).join('')}</div></div>`;
@@ -6230,7 +6252,7 @@ function weekPage(aid){
   const s = ui.sessionId ? getSession(ui.sessionId) : null;
   return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">Semaine</span></div><div class="zbody">
       ${weekNav()}
-      <div class="agrow"><div class="ag">${cols}</div><aside class="wside" id="wkbilan">${weekSide(aid)}</aside></div>
+      <div class="agrow ${me && me.license === 'ecole' ? 'k3nw' : ''}"><div class="ag">${cols}</div>${me && me.license === 'ecole' ? '' : `<aside class="wside" id="wkbilan">${weekSide(aid)}</aside>`}</div>
       ${clubA ? '' : `<div id="wkcheck">${weekCheckHTML(aid, ui.week)}</div>`}
       <div class="hint">Glissez une séance sur un autre jour pour la déplacer (Ctrl ou Alt enfoncé pour la copier).</div>
     </div></section>
@@ -6282,7 +6304,7 @@ function monthPage(aid){
     return `<div class="mmonth"><div class="mtitle">${MN[md.getMonth()]} ${md.getFullYear()}</div><div class="mrow agmhead">${DAYS.map(d => `<div>${d}</div>`).join('')}<div class="mtoth">Réalisé / prévu</div></div>${rows}</div>`; };
   return `${infoBarHTML()}<section class="zone zweek"><div class="zhead"><span class="ztitle">${n === 2 ? '2 mois' : 'Mois'}</span></div><div class="zbody">
       <div class="weeknav">${agvSeg()}<button class="btn sm" data-a="mprev">◀</button><div class="label">${months.map(m => MN[parseYmd(m).getMonth()]).join(' – ')} ${parseYmd(months[n - 1]).getFullYear()}</div><button class="btn sm" data-a="mnext">▶</button><button class="btn sm ghost" data-a="mtoday">Ce mois-ci</button></div>
-      <div class="agmgrid ${n === 2 ? 'two' : ''}">${months.map(grid).join('')}</div>
+      <div class="agmgrid ${n === 2 ? 'two' : ''} ${me && me.license === 'ecole' ? 'k3nw' : ''}">${months.map(grid).join('')}</div>
       <div class="hint">Cliquez sur une séance pour l'afficher, sur le total d'une semaine pour l'ouvrir en vue semaine. Glissez une séance pour la déplacer.</div>
     </div></section>
     ${ui.sfull || isClubAid(aid) || ui.tab === 'home' ? '' : todayHTML(aid)}
@@ -12083,7 +12105,7 @@ function k3Para(x, y, s, size, w, o = {}){ const L = k3Wrap(s, size, w, o.b).sli
 const k3Box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#faf8f4" stroke="#c9bca4" stroke-width="1.4"/>`;
 function k3Pill(x, y, label, color){ const w = k3Wrap(label, 14, 999, true) && k3Meas.measureText(label).width + 26; return `<rect x="${x}" y="${y}" width="${w}" height="24" rx="6" fill="${color || '#14233a'}"/>${k3T(x + 13, y + 17, label, 14, {b: 1, c: '#fff'})}`; }
 function k3Head(fam, title, sub, tags){
-  const noLeg = fam.startsWith('Interdisciplinaire');
+  const noLeg = fam.startsWith('Interdisciplinaire') || fam.includes('Fiche routine');
   let s = `<rect width="1123" height="794" fill="#fff"/>` + k3T(36, 40, fam.toUpperCase(), 12, {b: 1, c: '#8a6a3f'}) + k3T(36, 74, k3Wrap(title.toUpperCase(), 29, 860, true)[0], 29, {b: 1}) + k3Para(36, 100, sub, 14, 860, {max: 1}).svg + `<rect x="36" y="112" width="70" height="5" fill="#14a098"/>`;
   if (k3Logo) s += `<image href="${k3Logo}" x="950" y="18" width="137" height="86"/>`;
   let x = 36; tags.filter(Boolean).forEach(t => { k3Wrap(t, 12, 999); const w = k3Meas.measureText(t).width + 24; if (x + w > 1087) return; s += `<rect x="${x}" y="128" width="${w}" height="24" rx="12" fill="#fff" stroke="#c9bca4"/>` + k3T(x + 12, 145, t, 12); x += w + 8; });
@@ -12742,6 +12764,118 @@ document.addEventListener('click', e => {
 });
 const k3RenderHome = render;
 render = function(...args){ const r = k3RenderHome.apply(this, args); k3HomeBar(); return r; };
+
+/* ===================== Kit 3S 1.14 : fiches routines (PDF, ODT, diaporama avec compte à rebours) ===================== */
+(() => {
+  const F = (h, s, p, a, b, c, d, x) => ({h, s, p, a: [a, b], l: [c, d], x: x || ''});
+  const H = [30, 9], S = [30, 17], P = [30, 32], D = [[35, 25], [36, 33]], Db = [[25, 25], [24, 33]], st = [[32, 42], [33, 52]], stB = [[28, 42], [27, 52]];
+  Object.assign(K3FIG, {
+    'r-pommes': F(H, S, P, [[36, 10], [38, 1]], [[25, 24], [22, 31]], st, stB, 'M41 3 a2.5 2.5 0 1 1 -.1 0'),
+    'r-pieds': F([41, 34], [37, 27], [27, 30], [[41, 37], [39, 46]], [[38, 37], [36, 46]], [[28, 41], [30, 52]], [[24, 41], [24, 52]]),
+    'r-croise': F(H, S, P, [[35, 26], [27, 34]], [[22, 13], [16, 7]], [[30, 36], [24, 43]], stB),
+    'r-animaux': F([46, 24], [40, 28], [22, 30], [[43, 40], [46, 52]], [[38, 40], [39, 52]], [[25, 42], [20, 52]], [[18, 41], [13, 52]])
+  });
+})();
+/* nom : figure | matériel | consigne | étape 1 | étape 2 | étape 3 | plus facile | plus difficile | sécurité */
+const K3RF = Object.fromEntries(`
+La météo du corps~Marche sur place~Aucun~Change d’allure selon la météo annoncée.~Il fait beau : marche sur place.~La pluie puis le vent : accélère et balance les bras.~L’orage : montées de genoux ; le soleil revient, on ralentit.~Rester en marche tout le temps.~L’élève devient à son tour le présentateur météo.~Laisser un espace d’un bras autour de chacun.
+Les animaux~r-animaux~Aucun~Imite cinq animaux, 20 secondes chacun.~L’ours marche à quatre pattes, la grenouille saute.~Le flamant tient sur un pied, le chat s’étire.~Le serpent ondule, puis on revient debout.~Choisir seulement les animaux sans saut.~Enchaîner deux animaux sans pause.~Vérifier que le sol est dégagé et propre.
+Stop et go~Montées de genoux douces~Un signal (tambourin ou voix)~Cours sur place et arrête-toi net au signal.~Au signal « go », cours ou marche sur place.~Au signal « stop », deviens une statue.~Recommence en changeant le rythme des signaux.~Marcher au lieu de courir.~Ajouter un signal « saute » ou « accroupi ».~Rester sur place, sans courir dans la salle.
+La danse éclair~Sauts écarts ou pas écartés~Musique~Danse, puis fige-toi quand la musique se tait.~La musique démarre : bouge tout le corps.~Silence : reste immobile trois secondes.~La musique reprend : change de mouvement.~Bouger seulement les bras et les hanches.~Reproduire le mouvement d’un meneur.~Garder ses distances pour ne pas se cogner.
+La statue gainée~Pieds l’un devant l’autre~Aucun~Reste droit et tonique quand on te pousse doucement.~Debout, pieds écartés, ventre rentré.~Un camarade pousse très doucement une épaule.~Tiens sans bouger les pieds, puis échangez.~Pieds plus écartés.~Pieds l’un devant l’autre.~Poussée légère et annoncée, jamais dans le dos ni par surprise.
+Lever sans les mains~Lever de chaise sans les mains~Une chaise stable~Lève-toi et assieds-toi dix fois sans les mains.~Assis au milieu de la chaise, pieds à plat.~Bras croisés sur la poitrine, lève-toi complètement.~Rassieds-toi lentement, sans te laisser tomber.~Une main sur la table pour aider.~Descendre en trois secondes.~Chaise sans roulettes, calée contre un mur si possible.
+Sur la pointe des pieds~Sur la pointe des pieds~Aucun (table pour l’appui)~Monte, tiens, puis redescends lentement.~Debout, pieds parallèles, regard devant.~Monte sur la pointe des pieds et compte jusqu’à cinq.~Redescends doucement et recommence.~Se tenir à la table.~Tenir sur un seul pied avec appui.~Garder un appui à portée de main.
+Le chat assis~Chat et dos rond~Une chaise~Fais le dos rond puis le dos creux.~Assis, les mains sur les genoux.~Souffle en arrondissant le dos, menton rentré.~Inspire en ouvrant la poitrine, sans forcer la nuque.~Petit mouvement, lentement.~Ajouter un « miaou » long sur l’expiration.~Aucune douleur : on reste dans le confort.
+Cueillir les pommes~r-pommes~Aucun~Étire-toi vers le haut, un bras après l’autre.~Debout, pieds stables.~Attrape une pomme très haut avec la main droite.~Puis avec la gauche, comme pour remplir un panier.~Rester assis sur la chaise.~Monter sur la pointe des pieds en cueillant.~Regarder devant soi si la tête tourne.
+Les cercles~Cercles d’épaules~Aucun~Fais tourner doucement chaque articulation.~Chevilles puis poignets, dans les deux sens.~Épaules vers l’arrière puis vers l’avant.~Cou : dire oui puis non, lentement, sans grand cercle.~Faire les cercles assis.~Les yeux fermés, en respirant lentement.~Jamais de mouvement brusque de la nuque.
+Le moulin~Rotations douces du buste~Aucun~Tourne le buste doucement, les bras relâchés.~Pieds écartés, genoux souples.~Tourne à droite puis à gauche, les bras suivent.~Ralentis avant de t’arrêter.~Faire le mouvement assis.~Suivre des yeux la main arrière.~Espace d’un bras de chaque côté.
+Toucher ses pieds~r-pieds~Aucun~Descends lentement vers tes pieds, genoux souples.~Debout, inspire en te grandissant.~Souffle et déroule le dos vers le bas.~Remonte vertèbre après vertèbre.~Poser les mains sur les genoux ou sur une chaise.~Tenir dix secondes en respirant.~Remonter lentement pour éviter le vertige.
+Main gauche, pied droit~r-croise~Aucun~Touche en croisant : main gauche et pied droit.~Debout, lève le genou droit et touche-le de la main gauche.~Change de côté.~Accélère petit à petit.~Toucher le genou en restant lent.~Toucher le pied derrière soi.~Se tenir près d’un appui.
+Le flamant rose~Le flamant rose~Aucun~Tiens sur un pied en comptant à rebours.~Lève un pied et fixe un point devant toi.~Compte de 10 à 0.~Change de pied.~Garder une main sur la table.~Fermer les yeux, avec un appui tout proche.~Dégager les objets autour de soi.
+La chaîne de gestes~Boxe debout légère~Aucun~Ajoute un geste à la suite des autres.~Le premier élève propose un geste, tout le monde le fait.~Le suivant refait la chaîne et ajoute le sien.~Continuez jusqu’à dix gestes.~Limiter la chaîne à cinq gestes.~Refaire la chaîne à l’envers.~Choisir des gestes sans saut ni contact.`.trim().split('\n').map(l => { const [n, fig, mat, cons, e1, e2, e3, f, d, secu] = l.split('~'); return [n, {n, fig, mat, cons, steps: [e1, e2, e3], f, d, secu}]; }));
+const k3RfInfo = n => { for (const [t, l] of K3R){ const r = k3L(l).find(x => x[0] === n); if (r) return Object.assign({cat: t, min: +r[2]}, K3RF[n]); } return null; };
+const k3RfFig = (d, x, y, w) => k3FigSVG(d.fig).replace('<svg class="k3fig"', `<svg xmlns="http://www.w3.org/2000/svg" x="${x}" y="${y}" width="${w}" height="${w}"`);
+function k3RfPage(d){
+  let s = k3Head(`Sédentarité · Fiche routine · ${d.cat}`, d.n, d.cons, [`${d.min} min`, d.mat]);
+  const box = (x, y, w, h, t, body, c) => k3Box(x, y, w, h) + k3Pill(x + 14, y - 12, t, c) + body;
+  s += box(36, 174, 430, 570, 'SITUATION', k3RfFig(d, 56, 250, 390), '#e4572e');
+  s += box(490, 174, 597, 90, 'CONSIGNE', k3Para(506, 214, d.cons, 19, 565, {b: 1, max: 2}).svg);
+  let y = 326; const st = d.steps.map((t, i) => { const p = k3Para(506, y, `${i + 1}. ${t}`, 17, 565); y += p.h + 12; return p.svg; }).join('');
+  s += box(490, 290, 597, 188, 'DÉROULEMENT', st, '#14a098');
+  s += box(490, 504, 288, 130, 'PLUS FACILE', k3Para(506, 544, d.f, 15, 256).svg, '#2e9e5b');
+  s += box(799, 504, 288, 130, 'PLUS DIFFICILE', k3Para(815, 544, d.d, 15, 256).svg, '#1e4fd8');
+  s += box(490, 660, 597, 84, 'SÉCURITÉ', k3Para(506, 698, d.secu, 15, 565, {max: 2}).svg, '#e4572e');
+  return k3Svg2(s);
+}
+async function k3RfOdt(d){
+  const P = (t, st = 'p') => `<text:p text:style-name="${st}">${k3X(t)}</text:p>`, H = t => `<text:h text:style-name="h2" text:outline-level="2">${k3X(t)}</text:h>`;
+  const fig = k3RfFig(d, 0, 0, 480).replace('<line ', '<rect x="0" y="-4" width="60" height="60" fill="#fff" stroke="none"/><line ');
+  const pics = new Map([['Pictures/fig.png', await k3Raster(fig, 480, 480, 'image/png')]]);
+  const body = `<text:h text:style-name="h" text:outline-level="1">${k3X(d.n)}</text:h>` + P(`Fiche routine · ${d.cat} · ${d.min} min · Matériel : ${d.mat}`, 'n')
+    + `<text:p text:style-name="p"><draw:frame draw:name="fig" text:anchor-type="as-char" svg:width="6cm" svg:height="6cm"><draw:image xlink:href="Pictures/fig.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>`
+    + H('Consigne') + P(d.cons, 'b') + H('Déroulement') + d.steps.map((t, i) => P(`${i + 1}. ${t}`)).join('') + H('Variantes') + P('Plus facile : ' + d.f) + P('Plus difficile : ' + d.d) + H('Sécurité') + P(d.secu);
+  return k3OdtWrap(body, pics);
+}
+/* diaporama : consigne, déroulement, variantes + compte à rebours */
+const K3D = {d: null, i: 0, total: 0, left: 0, end: 0, t: null, ac: null};
+function k3DiaBeep(f, len){ try { K3D.ac = K3D.ac || new (window.AudioContext || window.webkitAudioContext)(); K3D.ac.resume(); const o = K3D.ac.createOscillator(), g = K3D.ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(K3D.ac.destination); g.gain.setValueAtTime(.25, K3D.ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, K3D.ac.currentTime + len); o.start(); o.stop(K3D.ac.currentTime + len); } catch(e){} }
+const k3Mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function k3DiaClock(){
+  const el = document.getElementById('k3dia-time'); if (!el) return;
+  const s = Math.max(0, Math.ceil(K3D.left - 1e-3)); el.textContent = s ? k3Mmss(s) : 'Terminé !';
+  el.classList.toggle('end', s <= 5); document.getElementById('k3dia-bar').style.width = (100 * K3D.left / K3D.total) + '%';
+  document.getElementById('k3dia-go').textContent = K3D.t ? '❚❚ Pause' : (K3D.left <= 0 ? '↻ Recommencer' : K3D.left < K3D.total ? '▶ Reprendre' : '▶ Démarrer');
+}
+function k3DiaStop(){ clearInterval(K3D.t); K3D.t = null; }
+function k3DiaRun(){
+  if (K3D.t){ K3D.left = Math.max(0, (K3D.end - Date.now()) / 1000); k3DiaStop(); return k3DiaClock(); }
+  if (K3D.left <= 0) K3D.left = K3D.total;
+  K3D.end = Date.now() + K3D.left * 1000; k3DiaBeep(880, .2);
+  let last = Math.ceil(K3D.left);
+  K3D.t = setInterval(() => {
+    if (!document.getElementById('k3dia')) return k3DiaStop();
+    K3D.left = Math.max(0, (K3D.end - Date.now()) / 1000); const s = Math.ceil(K3D.left);
+    if (s !== last && s > 0 && s <= 3) k3DiaBeep(660, .12);
+    last = s; if (K3D.left <= 0){ k3DiaStop(); k3DiaBeep(1320, .9); }
+    k3DiaClock();
+  }, 200);
+  k3DiaClock();
+}
+function k3DiaSlide(){
+  const d = K3D.d, z = document.getElementById('k3dia-slide');
+  const fig = k3FigSVG(d.fig);
+  z.innerHTML = [`<div class="k3diaf">${fig}</div><div><h3>Consigne</h3><p class="big">${esc(d.cons)}</p><p>Matériel : ${esc(d.mat)}</p></div>`,
+    `<div class="k3diaf">${fig}</div><div><h3>Déroulement</h3><ol>${d.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`,
+    `<div class="k3diaf">${fig}</div><div><h3>Plus facile</h3><p>${esc(d.f)}</p><h3>Plus difficile</h3><p>${esc(d.d)}</p><h3>Sécurité</h3><p>${esc(d.secu)}</p></div>`][K3D.i];
+  document.getElementById('k3dia-n').textContent = `${K3D.i + 1} / 3`;
+}
+function k3DiaClose(){ k3DiaStop(); const e = document.getElementById('k3dia'); if (e) e.remove(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function k3DiaOpen(n){
+  k3DiaClose(); const d = k3RfInfo(n); if (!d) return;
+  Object.assign(K3D, {d, i: 0, total: d.min * 60, left: d.min * 60});
+  const e = document.createElement('div'); e.id = 'k3dia'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Diaporama ' + d.n);
+  e.innerHTML = `<header><h2>${esc(d.n)}</h2><span><button class="btn sm" data-a="k3dia-fs">Plein écran</button><button class="btn sm" data-a="k3dia-x">Fermer</button></span></header>
+    <div id="k3dia-slide"></div>
+    <footer><div class="k3diat"><div id="k3dia-time" role="timer"></div><div class="k3diab"><span id="k3dia-bar"></span></div></div>
+    <div class="k3diac"><button class="btn primary" id="k3dia-go" data-a="k3dia-go"></button><button class="btn" data-a="k3dia-add" data-v="-30">− 30 s</button><button class="btn" data-a="k3dia-add" data-v="30">+ 30 s</button><button class="btn" data-a="k3dia-raz">Remettre à zéro</button></div>
+    <div class="k3diac"><button class="btn" data-a="k3dia-nav" data-v="-1" aria-label="Diapositive précédente">◀</button><b id="k3dia-n"></b><button class="btn" data-a="k3dia-nav" data-v="1" aria-label="Diapositive suivante">▶</button></div></footer>`;
+  document.body.appendChild(e); k3DiaSlide(); k3DiaClock();
+}
+k3pRoutines = function(){
+  k3Screen('sed', 'Fiches routines', 'routine', K3R.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3rows">${k3L(l).map(([n, d, m]) => `<li class="k3cod"><div class="k3rf">${k3FigSVG(K3RF[n].fig)}<div><b>${n}</b><small>${m} min · ${d}</small></div></div><div class="k3f3">${k3Fbtns('k3rf', n, 'Fiche')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''));
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v || '';
+  if (a === 'k3rf'){ const [n, fmt] = v.split('|'), d = k3RfInfo(n); if (d) k3Out(fmt, 'routine-' + k3Slug(n), () => [k3RfPage(d)], () => k3RfOdt(d)); }
+  else if (a === 'k3dia') k3DiaOpen(v);
+  else if (a === 'k3dia-x') k3DiaClose();
+  else if (a === 'k3dia-go') k3DiaRun();
+  else if (a === 'k3dia-raz'){ k3DiaStop(); K3D.total = K3D.d.min * 60; K3D.left = K3D.total; k3DiaClock(); }
+  else if (a === 'k3dia-add'){ const run = !!K3D.t; if (run) k3DiaRun(); K3D.total = Math.max(30, K3D.total + +v); K3D.left = Math.min(K3D.total, Math.max(0, K3D.left + +v)); if (run && K3D.left > 0) k3DiaRun(); else k3DiaClock(); }
+  else if (a === 'k3dia-nav'){ K3D.i = (K3D.i + +v + 3) % 3; k3DiaSlide(); }
+  else if (a === 'k3dia-fs'){ const el = document.getElementById('k3dia'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); else toast('Plein écran non disponible sur cet appareil.'); }
+});
+document.addEventListener('keydown', e => { if (!document.getElementById('k3dia')) return; if (e.key === 'Escape') k3DiaClose(); else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ K3D.i = (K3D.i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; k3DiaSlide(); } });
 
 /* sous-rubriques de chaque entrée, affichées dans le menu de gauche */
 const R3K = (() => { const q = p => [[p + '-q', 'Bibliothèque de quiz'], [p + '-i', 'Import'], [p + '-r', 'Résultats'], [p, 'Fiches leçons']]; return {
