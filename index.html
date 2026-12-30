@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-l/7HWNNu/fGP4ftU1aQeMPEAOrM8G6aMaTEeX95OxLI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-fNN0yKV9RrQTGVZF1NExb32FrXhTv/8duPeEuqeVoX8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2184,6 +2184,28 @@ html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!impo
 .hubtile.art small{display:none}
 html body .hubgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 @media (max-width:600px){.k3frame .k3fams{flex-wrap:wrap;gap:6px}.k3frame .k3fam{flex:1 1 30%;height:92px}.k3frame .k3famtx b{font-size:12px}.k3frame .k3story{flex:0 0 80px}.k3frame .k3story .k3scene{width:56px;height:56px}.k3frame .k3story::before{top:28px}html body .hubgrid{grid-template-columns:1fr 1fr 1fr;gap:6px}#app .hubtile.art,#r3box .hubtile.art,.hubtile.art{min-height:108px}.hubtile.art b{font-size:11.5px !important;padding:5px 3px !important}}
+</style><style>
+#k3pop{position:fixed;inset:0;z-index:9050;background:rgba(15,33,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.k3popw{background:#fff;border:4px solid var(--d);border-radius:18px;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(15,33,48,.35);color:#13263A}
+.k3popw>header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--d);color:#fff;font-size:17px}
+.k3popw>header .btn{background:#fff;color:#13263A;flex:none}
+.k3popc{overflow:auto;padding:6px 14px}
+.k3popc .k3dbox{border:0;margin:0;padding:0}
+.k3popc img,.k3popc svg{max-width:100%}
+</style><style>@media (min-width:601px){html body .hubgrid.k3row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,180px);justify-content:center}.hubgrid.k3row .hubtile.art b{font-size:13px !important;padding:7px 4px !important}.k3hub>header.k3top{justify-content:center}.k3hub>header.k3top h2{flex:0 0 auto}.k3hub>p{text-align:center}}</style><style>
+.k3vg{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.k3vg li{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;border:2px solid var(--fam,#6A3FD1);border-radius:14px;background:#fff;padding:8px 6px}
+.k3vg li>svg{width:74px;height:74px;border-radius:10px}
+.k3vg b{font-size:13.5px;line-height:1.2;min-height:32px;display:flex;align-items:center}
+.k3vg small{color:#465A6E}
+.k3vg .k3f3{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:auto}
+.k3vg .k3f3 .btn{padding:4px 8px;font-size:12px;min-height:32px}
+.k3cls{margin:0 0 6px}
+@media (max-width:600px){.k3vg{grid-template-columns:1fr 1fr}}
+</style><style>
+.k3diaf.statue{position:relative}
+.k3diaf.statue [data-pep]{filter:grayscale(1) contrast(1.15) brightness(.95)}
+.k3diaf.statue::after{content:"STATUE !";position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#5B6675;color:#fff;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -11595,7 +11617,7 @@ function k3Draw(){ ({routines: k3pRoutines, phys: k3pPhys, tests: k3pTests, them
 
 /* fiches routines : liste par type, sans aperçu */
 const K3R = [['Réveil et cardio', 'La météo du corps|Marche, pluie, vent, orage : l’intensité change au signal.|3\nLes animaux|Imiter cinq animaux, 20 secondes chacun.|3\nStop et go|Courir sur place, s’arrêter au signal.|3\nLa danse éclair|Danser sur une chanson, se figer au silence.|3'],
-  ['Renforcement', 'La statue gainée|Tenir droit et tonique quand on est poussé doucement.|3\nLever sans les mains|Se lever et s’asseoir dix fois.|2\nSur la pointe des pieds|Monter, tenir, redescendre.|2'],
+  ['Renforcement', 'Lever sans les mains|Se lever et s’asseoir dix fois.|2\nSur la pointe des pieds|Monter, tenir, redescendre.|2'],
   ['Mobilité et étirements', 'Le chat debout|Dos rond puis dos creux, debout.|2\nCueillir les pommes|S’étirer vers le haut, un bras après l’autre.|2\nLes cercles|Chevilles, poignets, épaules, cou.|3\nLe moulin|Rotations douces du buste.|2\nToucher ses pieds|Descendre lentement, genoux souples.|2'],
   ['Coordination et concentration', 'Main gauche, pied droit|Toucher en croisant, de plus en plus vite.|3\nLe flamant rose|Tenir sur un pied en comptant à rebours.|2\nLa chaîne de gestes|Chacun ajoute un geste à la suite.|5']];
 function k3pRoutines(){
@@ -11894,7 +11916,7 @@ function r3Hub(g){
   K3Back = ''; r3Stop(); const z = r3Box(); z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = ''; R3S.turn = (R3S.turn || 0) + 1;
   const rows = [...new Set(list.map(t => t[6]))].sort();
   z.innerHTML = `<div class="k3hub f-${g}"><header class="k3top"><span class="k3tic">${k3Svg(g)}</span><h2>${K3G[g][0].replace(/&/g, '&amp;')}</h2></header><p>${K3INTRO[g]}</p>
-    ${rows.map(r => `<div class="hubgrid k3row">${list.filter(t => t[6] === r).map(t => k3TileBtn(t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>`).join('')}</div>`;
+    ${[0].map(() => `<div class="hubgrid k3row">${list.slice().sort((x, y) => String(x[6]).localeCompare(String(y[6]))).map(t => k3TileBtn(t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>`).join('')}</div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock'); window.scrollTo(0, 0); z.scrollTop = 0; r3Side();
 }
 
@@ -12752,6 +12774,117 @@ document.addEventListener('change', e => {
   else return;
   k3RtSave(d, c); k3Draw();
 });
+
+/* ===================== Kit 3S 1.27 : la routine du jour s'ouvre par-dessus l'accueil ===================== */
+let K3POPPREV = null;
+function k3PopDraw(){
+  const e = document.getElementById('k3pop'); if (!e) return;
+  const box = e.querySelector('.k3popc'), y = box.scrollTop;
+  box.innerHTML = `<div class="k3dbox">${k3RtBody(K3N.d)}</div>`; box.scrollTop = y;
+}
+function k3PopClose(){
+  const e = document.getElementById('k3pop'); if (!e) return;
+  e.remove(); K3N = K3POPPREV || K3N; K3RS.show = false; K3RS.guess = null;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+function k3Pop(d){
+  k3PopClose(); K3POPPREV = K3N;
+  K3N = {page: 'inter', arg: 'routines', tab: '', d, sub: 'jour', r: K3DMAP[d]};
+  const D = K3INTER.find(x => x[0] === d), e = document.createElement('div');
+  e.id = 'k3pop'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Routine du jour : ' + D[1]);
+  e.innerHTML = `<div class="k3popw f-inter" style="--d:${D[2]}"><header><b>${K3DIC[d]} ${esc(D[1])} · routine du jour</b><button type="button" class="btn sm" data-a="k3pop-x">✕ Fermer</button></header><div class="k3popc"></div></div>`;
+  document.body.appendChild(e); k3PopDraw();
+}
+const k3DrawBase = k3Draw;
+k3Draw = function(){ return document.getElementById('k3pop') ? k3PopDraw() : k3DrawBase(); };
+document.addEventListener('click', e => { if (e.target.id === 'k3pop' || (e.target.closest && e.target.closest('[data-a="k3pop-x"]'))) k3PopClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') k3PopClose(); });
+
+/* ===================== Kit 3S 1.27 : statut des contenus (à valider, validé, refusé) ===================== */
+/* enregistré dans regles_metier : lu par tous les comptes, modifiable par le seul développeur (règle de la base) */
+const K3VKEY = 'validation_contenus', K3VS = {'': 'À valider', v: 'Validé', r: 'Refusé'};
+let K3VAL = null, K3VQ = Promise.resolve();
+function k3ValAll(){
+  const row = (typeof state !== 'undefined' && state && state.rules || []).find(r => r.cle === K3VKEY);
+  if (row && row !== k3ValAll.seen){ k3ValAll.seen = row; K3VAL = Object.assign({}, row.valeur); }
+  return K3VAL || (K3VAL = {});
+}
+const k3ValNorm = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+function k3ValSet(key, s){
+  const all = k3ValAll(), old = all[key]; if (s) all[key] = s; else delete all[key];
+  k3ValPaint();
+  K3VQ = K3VQ.then(async () => {
+    try {
+      const cur = await sb.from('regles_metier').select('valeur').eq('cle', K3VKEY);
+      if (cur.error) throw cur.error;
+      const base = Object.assign({}, cur.data && cur.data[0] ? cur.data[0].valeur : all);
+      if (s) base[key] = s; else delete base[key];
+      const {error} = await sb.from('regles_metier').upsert({cle: K3VKEY, libelle: 'Statut de validation des contenus', valeur: base, updated_at: new Date().toISOString()});
+      if (error) throw error;
+      K3VAL = base; toast('Statut enregistré : ' + K3VS[s]);
+    } catch(e){ if (old) all[key] = old; else delete all[key]; k3ValPaint(); toast('Le statut n’a pas pu être enregistré.'); }
+  });
+}
+const k3ValDocs = () => [document, ...[...document.querySelectorAll('iframe')].map(f => { try { return f.contentDocument; } catch(e){ return null; } }).filter(d => d && d.body)];
+function k3ValEl(doc, key){
+  const dev = isDevUser(), e = doc.createElement(dev ? 'select' : 'span');
+  e.className = 'k3val'; e.dataset.kv = key;
+  if (dev){ e.setAttribute('aria-label', 'Statut de validation'); Object.entries(K3VS).forEach(([v, l]) => { const o = doc.createElement('option'); o.value = v; o.textContent = l; e.appendChild(o); });
+    e.addEventListener('change', () => k3ValSet(key, e.value)); }
+  e.addEventListener('click', ev => ev.stopPropagation());
+  e.addEventListener('keydown', ev => ev.stopPropagation());
+  return e;
+}
+function k3ValPaint(){
+  const all = k3ValAll();
+  k3ValDocs().forEach(doc => doc.querySelectorAll('.k3val').forEach(e => {
+    const s = all[e.dataset.kv] || '';
+    if (e.tagName === 'SELECT'){ if (e.value !== s) e.value = s; } else if (e.textContent !== K3VS[s]) e.textContent = K3VS[s];
+    if (e.dataset.s !== s) e.dataset.s = s;
+  }));
+}
+/* ajoute le statut à l'élément (dans : où le placer ; après : le placer juste après) */
+function k3ValAdd(doc, host, key, after){
+  if (!host) return false;
+  const has = after ? host.nextElementSibling && host.nextElementSibling.classList.contains('k3val') && host.nextElementSibling : host.querySelector(':scope > .k3val');
+  if (has){ if (has.dataset.kv === key) return false; has.remove(); }
+  const e = k3ValEl(doc, key); if (after) host.after(e); else host.appendChild(e);
+  return true;
+}
+const k3ValTxt = (el, sel) => { const t = el.querySelector(sel); return t ? k3ValNorm([...t.childNodes].filter(n => n.nodeType === 3 || !/SMALL|SPAN|EM|SELECT/.test(n.nodeName)).map(n => n.textContent).join('')) : ''; };
+function k3ValScan(){
+  if (!me) return;
+  if (!document.getElementById('k3val-css')) document.head.insertAdjacentHTML('beforeend', K3VCSS);
+  let n = 0;
+  const box = document.getElementById('r3box'), page = box && box.classList.contains('on') ? box.dataset.page || '' : '';
+  k3ValDocs().forEach(doc => {
+    if (!doc.getElementById('k3val-css')) doc.head.insertAdjacentHTML('beforeend', K3VCSS);
+    if (!doc.k3obs){ doc.k3obs = new MutationObserver(k3ValSoon); doc.k3obs.observe(doc.body, {childList: true, subtree: true}); }
+    const each = (sel, fn) => doc.querySelectorAll(sel).forEach(el => { if (fn(el)) n++; });
+    each('.k3vg > li', li => k3ValAdd(doc, li, 'fiche-routine|' + k3ValTxt(li, 'b')));
+    each('.k3rtl > li', li => { const k = li.dataset.k || ''; return k && k[0] !== 'a' ? k3ValAdd(doc, li, 'routine|' + (K3N.d || 'fr') + '|' + k) : false; });
+    each('.k3rows:not(.k3rtl) > li', li => {
+      const inBox = li.closest('#r3box'), inWz = li.closest('.k3wz');
+      if (!inWz && !(inBox && (li.querySelector('.k3dl,.k3f3,.k3fb3') || page === 'n:defijour'))) return false;
+      const t = k3ValTxt(li, 'b,strong') || k3ValTxt(li, 'summary') || k3ValTxt(li, 'button:not(.btn)');
+      return t ? k3ValAdd(doc, li, (inWz ? 'seance-ap|' : 'fiche|' + page + '|') + t) : false; });
+    each('.excard h3', h => k3ValAdd(doc, h, 'exercice|' + k3ValTxt(h.parentNode, 'h3')));
+    each('.lrow', r => { const b = r.querySelector('[data-a="libopen"],[data-a="addtpl"]'), tt = r.querySelector('.tt'); return b && b.dataset.id && tt ? k3ValAdd(doc, tt, 'seance|' + b.dataset.id) : false; });
+    each('.pwlist > button.pwplan', b => { const h = doc.querySelector('.pwhead h3'); return k3ValAdd(doc, b, 'plan|' + k3ValNorm(h && h.textContent) + '|' + b.dataset.v, true); });
+    each('article.vcard', a => { const b = a.querySelector('[data-id]'); return b ? k3ValAdd(doc, a.querySelector('.vmeta') || a, 'video|' + b.dataset.id) : false; });
+    each('figure.pepcard', f => k3ValAdd(doc, f.querySelector('figcaption') || f, 'mouvement|' + k3ValTxt(f, 'strong')));
+    each('.lblist > li', li => { const b = li.querySelector('[data-id]'); return b ? k3ValAdd(doc, li, 'fiche-ecole|' + b.dataset.id) : false; });
+    each('#r3box .k3body', b => b.querySelector('.k3qq') && page ? k3ValAdd(doc, b, 'quiz|' + page) : false);
+  });
+  k3ValPaint();
+}
+let K3VT = null;
+function k3ValSoon(){ if (!K3VT) K3VT = setTimeout(() => { K3VT = null; try { k3ValScan(); } catch(e){ console.warn(e); } }, 120); }
+const K3VCSS = `<style id="k3val-css">.k3val{display:inline-block;width:auto!important;max-width:100%;flex:none!important;align-self:center;margin:4px;padding:3px 8px;min-height:30px;border:0;border-radius:999px;font:700 12px/1.4 inherit;font-family:inherit;color:#fff;background:#C2630A;white-space:nowrap}
+select.k3val{cursor:pointer}.k3val option{background:#fff;color:#13263A}.k3val[data-s=v]{background:#15803D}.k3val[data-s=r]{background:#B91C1C}
+.vno,.k3nv{display:none!important}</style>`;
+new MutationObserver(k3ValSoon).observe(document.documentElement, {childList: true, subtree: true});
+setInterval(k3ValSoon, 800);
 
 /* ----- mise en page (A4 paysage) : mêmes repères que les fiches de récrés actives ----- */
 let k3Meas = null, k3Logo = '';
@@ -13645,7 +13778,7 @@ document.addEventListener('click', e => {
   else if (a === 'k3r-show'){ K3RS.show = !K3RS.show; k3Draw(); }
   else if (a === 'k3r-say') k3Say(v || k3Cur('dictee').r[2], v ? 'en-GB' : 'fr-FR');
   else if (a === 'k3r-home'){ const L = k3Home(), i = L.indexOf(v); if (i < 0) L.push(v); else L.splice(i, 1); k3Set('home', L); toast(i < 0 ? 'Bouton ajouté à l’accueil' : 'Bouton retiré de l’accueil'); k3Draw(); k3HomeBar(); }
-  else if (a === 'k3r-open'){ K3RS.off = 0; reset(); k3Nav('inter', 'routines'); K3N.d = v; K3N.sub = 'jour'; k3Draw(); }
+  else if (a === 'k3r-open'){ K3RS.off = 0; reset(); k3Pop(v); }
   else if (a === 'k3sh'){ const [mode, i, fmt] = v.split('|'), d = k3Sheet(mode, +i); k3Out(fmt, k3Slug(`${mode === 'fiches' ? 'fiche' : 'lecon'} ${d.t}`), () => [k3SheetPage(mode, d)], () => k3SheetOdt(mode, d)); }
 });
 const k3RenderHome = render;
@@ -13865,7 +13998,7 @@ const k3PepPeak = key => (PEP.EX[key].dur || 1) * ({squat: .55, soleil: .6, geno
 const k3Pep = (n, cls) => { const k = k3PepKey(n); return k3PepSvg(k, k3PepPeak(k), `class="${cls || 'k3pep'}" aria-hidden="true"`); };
 /* personnages animés (diaporama) */
 setInterval(() => { const L = document.querySelectorAll('[data-pep]'); if (!L.length) return; const t = Date.now() / 1000;
-  L.forEach(el => { el.innerHTML = k3PepSvg(el.dataset.pep, matchMedia('(prefers-reduced-motion:reduce)').matches ? k3PepPeak(el.dataset.pep) : t, 'aria-hidden="true"'); }); }, 80);
+  L.forEach(el => { if (el.hasAttribute('data-freeze')) return; el.innerHTML = k3PepSvg(el.dataset.pep, matchMedia('(prefers-reduced-motion:reduce)').matches ? k3PepPeak(el.dataset.pep) : t, 'aria-hidden="true"'); }); }, 80);
 /* nom : figure | matériel | consigne | étape 1 | étape 2 | étape 3 | plus facile | plus difficile | sécurité */
 const K3RF = Object.fromEntries(`
 La météo du corps~Marche sur place~Aucun~Change d’allure selon la météo annoncée.~Il fait beau : marche sur place.~La pluie puis le vent : accélère et balance les bras.~L’orage : montées de genoux ; le soleil revient, on ralentit.~Rester en marche tout le temps.~L’élève devient à son tour le présentateur météo.~Laisser un espace d’un bras autour de chacun.
@@ -14020,9 +14153,52 @@ function k3DiaDraw(){
     if (c && K3D.cue !== n){ K3D.cue = n; c.textContent = cue; c.classList.toggle('stop', /STOP|Statue/.test(cue)); if (K3D.t && n > 0){ k3DiaSay(cue); k3DiaTone(/STOP|Statue/.test(cue) ? 330 : 660, .2, .2); } }
   }
   /* petite musique, coupée pendant « Statue ! » */
-  if (K3D.t && !end && p.mu && !/Statue/.test(cue)){ const b = Math.floor(now / .4); if (b !== K3D.note){ K3D.note = b; k3DiaTone([392, 494, 587, 494, 440, 523, 659, 523][b % 8], .28, .08); } }
+  const still = /STOP|Statue/.test(cue);
+  k3Freeze(still);
+  k3Groove(!!K3D.t && !end && p.mu && !still);
 }
-function k3DiaHalt(){ clearInterval(K3D.t); K3D.t = null; }
+/* ===================== Kit 3S 1.27 : musiques dansantes (créées par l'appareil) et personnage en statue ===================== */
+/* trois morceaux : tempo, accords (note de basse en demi-tons depuis la, majeur ou mineur), mélodie sur 16 croches */
+const K3SONGS = [
+  {bpm: 124, ch: [[0, 0], [-4, 1], [3, 1], [-2, 1]], mel: [12, null, 15, 12, null, 19, null, 17, 15, null, 12, null, 10, 12, null, null], wave: 'square'},
+  {bpm: 132, ch: [[3, 1], [-2, 1], [0, 0], [-4, 1]], mel: [19, 19, null, 22, 19, null, 15, null, 17, null, 19, 17, 15, null, 12, null], wave: 'sawtooth'},
+  {bpm: 116, ch: [[-4, 1], [-2, 1], [0, 0], [0, 0]], mel: [12, 16, 19, null, 24, null, 19, 16, null, 14, 17, null, 21, 19, null, null], wave: 'triangle'}];
+const K3G_ = {on: false, out: null, next: 0, step: 0, song: 0, noise: null};
+const k3Hz = n => 220 * Math.pow(2, n / 12);
+function k3Osc(type, f, t, len, vol, f2){
+  const a = K3D.ac, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g); g.connect(K3G_.out); o.start(t); o.stop(t + len + .02);
+}
+function k3Hit(t, len, vol, hp){
+  const a = K3D.ac;
+  if (!K3G_.noise){ K3G_.noise = a.createBuffer(1, a.sampleRate / 4, a.sampleRate); const d = K3G_.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = K3G_.noise; f.type = 'highpass'; f.frequency.value = hp;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f); f.connect(g); g.connect(K3G_.out); s.start(t); s.stop(t + len);
+}
+function k3GrooveStep(t, i){
+  const S = K3SONGS[K3G_.song % K3SONGS.length], s = i % 16, [root, maj] = S.ch[Math.floor(i / 16) % S.ch.length];
+  if (s % 4 === 0) k3Osc('sine', 150, t, .18, .5, 45);                       /* grosse caisse */
+  if (s % 8 === 4){ k3Hit(t, .14, .22, 1500); }                              /* claquement de mains */
+  k3Hit(t, s % 4 === 2 ? .09 : .03, s % 4 === 2 ? .12 : .05, 7000);          /* charleston */
+  if (s % 2 === 0) k3Osc('sawtooth', k3Hz(root - 12 + (s % 4 === 2 ? 12 : 0)), t, .2, .11);   /* basse qui saute d'octave */
+  if (s % 8 === 2 || s % 8 === 6) [0, maj ? 4 : 3, 7].forEach(n => k3Osc('square', k3Hz(root + 12 + n), t, .12, .025));  /* accords */
+  const m = S.mel[s]; if (m !== null) k3Osc(S.wave, k3Hz(m + 12), t, .17, S.wave === 'triangle' ? .12 : .045);
+}
+/* appelé toutes les 100 ms par le diaporama : programme les notes juste à l'avance */
+function k3Groove(play){
+  try {
+    if (!play){ if (K3G_.on){ K3G_.on = false; K3G_.out.disconnect(); K3G_.out = null; K3G_.song++; } return; }
+    K3D.ac = K3D.ac || new (window.AudioContext || window.webkitAudioContext)(); const a = K3D.ac; a.resume();
+    if (!K3G_.on){ K3G_.on = true; K3G_.out = a.createGain(); K3G_.out.gain.value = .7; K3G_.out.connect(a.destination); K3G_.next = a.currentTime + .05; K3G_.step = 0; }
+    const d = 60 / K3SONGS[K3G_.song % K3SONGS.length].bpm / 4;
+    while (K3G_.next < a.currentTime + .25){ k3GrooveStep(Math.max(K3G_.next, a.currentTime), K3G_.step++); K3G_.next += d; }
+  } catch(e){}
+}
+function k3Freeze(on){
+  const f = document.querySelector('#k3dia .k3diaf'); if (!f) return;
+  f.classList.toggle('statue', on); const p = f.querySelector('[data-pep]'); if (p) p.toggleAttribute('data-freeze', on);
+}
+function k3DiaHalt(){ clearInterval(K3D.t); K3D.t = null; k3Groove(false); }
 function k3DiaPause(){ if (!K3D.t) return; K3D.el = k3DiaNow(); k3DiaHalt(); try { speechSynthesis.cancel(); } catch(e){} }
 function k3DiaPlay(){
   if (K3D.t) return;
@@ -14052,9 +14228,17 @@ function k3DiaOpen(n){
   if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { K3D.lock = l; }).catch(() => {});
   k3DiaPlay(); k3DiaDraw();
 }
+const K3RFCL = ['Maternelle', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', 'Lycée', 'Adultes'];
+/* classes conseillées : première et dernière (proposition à valider) */
+const K3RFLV = {'La météo du corps': [0, 5], 'Les animaux': [0, 3], 'Stop et go': [0, 5], 'La danse éclair': [0, 6], 'La statue gainée': [3, 11], 'Lever sans les mains': [4, 11], 'Sur la pointe des pieds': [1, 11], 'Le chat debout': [0, 5], 'Cueillir les pommes': [0, 3], 'Les cercles': [0, 11], 'Le moulin': [1, 11], 'Toucher ses pieds': [1, 11], 'Main gauche, pied droit': [1, 11], 'Le flamant rose': [0, 6], 'La chaîne de gestes': [2, 10]};
+const k3RfOk = (n, c) => { const i = K3RFCL.indexOf(c), r = K3RFLV[n]; return i < 0 || !r || (i >= r[0] && i <= r[1]); };
 k3pRoutines = function(){
-  k3Screen('sed', 'Fiches routines', 'routine', K3R.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3rows">${k3L(l).map(([n, d, m]) => `<li class="k3cod"><div class="k3rf">${k3Pep(K3RF[n].fig)}<div><b>${n}</b><small>${m} min · ${d}</small></div></div><div class="k3f3">${k3Fbtns('k3rf', n, 'Fiche')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''));
+  const c = K3N.cls || '';
+  const groups = K3R.map(([t, l]) => [t, k3L(l).filter(([n]) => k3RfOk(n, c))]).filter(g => g[1].length);
+  k3Screen('sed', 'Fiches routines', 'routine', `<div class="k3chips k3cls" role="group" aria-label="Classe">${['', ...K3RFCL].map(v => `<button type="button" class="${v === c ? 'on' : ''}" aria-pressed="${v === c}" data-a="k3rfc" data-v="${v}">${v || 'Toutes les classes'}</button>`).join('')}</div>` + groups.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3vg">${l.map(([n, d, m]) => `<li title="${esc(d)}">${k3Pep(K3RF[n].fig)}<b>${n}</b><small>${m} min</small><div class="k3f3">${k3Fbtns('k3rf', n, '')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}" aria-label="Diaporama ${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''));
 };
+window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const f = document.getElementById('k3dia') ? k3DiaClose : document.getElementById('k3peek') ? k3PeekClose : null; if (f){ e.stopImmediatePropagation(); f(); } }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="k3rfc"]'); if (b){ K3N.cls = b.dataset.v; k3Draw(); } });
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v || '';
   if (a === 'k3rf'){ const [n, fmt] = v.split('|'), d = k3RfInfo(n); if (d) k3Out(fmt, 'routine-' + k3Slug(n), () => [k3RfPage(d)], () => k3RfOdt(d)); }
