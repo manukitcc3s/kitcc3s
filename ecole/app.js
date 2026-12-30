@@ -744,7 +744,7 @@ async function pdfGo(){
   render();
 }
 function viewWeek(){
-  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer et composer une équipe », étape « ① Inscrire ».</div></div>`;
+  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer des joueurs ».</div></div>`;
   const p = weekPlayer(), ps = filteredPlayers(), days = weekDates();
   if (!p) return `<section class="panel wk">${weekFilters()}<div class="empty"><strong>Aucun joueur pour ce filtre</strong>Change le filtre ou clique sur « Tout afficher ».</div></section>`;
   const idx = ps.indexOf(p);
@@ -817,7 +817,7 @@ function entryRow(p, d){
 }
 function viewManual(){
   const e = ui.entry, d = e.date;
-  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer et composer une équipe », étape « ① Inscrire ».</div></div>`;
+  if (!state.players.length) return `<div class="panel"><div class="empty"><strong>Aucun joueur à saisir</strong>Ajoute d’abord des élèves avec le bouton « Créer des joueurs ».</div></div>`;
   const groups = groupsForEntry();
   return `<section class="panel">
     <div class="daybar">
@@ -5537,7 +5537,7 @@ function apqCatalogue(){
     <div class="row" style="gap:14px;margin-bottom:14px"><span class="vflt"><b>Durée</b>${seg('d', [['all', 'Toutes'], [300, '5 min'], [450, '7 min 30'], ['long', 'Plus longues']])}</span><span class="vflt"><b>Moment</b>${seg('m', [['all', 'Tous'], ['matin', 'Matin'], ['aprem', 'Après-midi'], ['cat', 'Tous les exercices']])}</span></div>
     <div class="vgrid">${list.map(v => { const today = [apqDaily('matin', v.d), apqDaily('aprem', v.d)].some(x => x && x.id === v.id);
       return `<article class="vcard"><button class="vposter" data-act="vp-open" data-id="${v.id}" aria-label="Lire ${esc(v.t)}"><img src="../videos/${v.id}.jpg" alt="" loading="lazy"><span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="vdur">${DUR_LBL[v.d]}</span></button>
-      <div class="vmeta"><strong>${esc(v.t)}</strong><span class="tag">${MOM_LBL[v.m]}</span>${today ? '<span class="tag today">Vidéo du jour</span>' : ''}<small class="muted">${v.m === 'cat' ? `${v.s.length} exercices numérotés, à choisir pour composer les vidéos` : esc(v.s.map(k => FIG.EX[k] ? FIG.EX[k].n : k).join(' · '))}</small></div></article>`; }).join('')}</div></section>`;
+      <div class="vmeta"><strong>${esc(v.t)}</strong><button class="btn sm mdbtn" data-act="md-open" data-id="${v.id}">👧 Sans projecteur</button><span class="tag">${MOM_LBL[v.m]}</span>${today ? '<span class="tag today">Vidéo du jour</span>' : ''}<small class="muted">${v.m === 'cat' ? `${v.s.length} exercices numérotés, à choisir pour composer les vidéos` : esc(v.s.map(k => FIG.EX[k] ? FIG.EX[k].n : k).join(' · '))}</small></div></article>`; }).join('')}</div></section>`;
 }
 /* — Boutons de lancement rapide (réglés dans le profil) — */
 const QUICK = {
@@ -8141,7 +8141,7 @@ Object.assign(KIT_VIEWS, {
   's-routines': () => viewLibrary('s-routines', {types: ['routine'], intro: 'Routines et pauses actives de 2 à 5 minutes, à faire en classe.'}),
   'a-recre': () => viewLibrary('seances', {solo: true, types: ['recre', 'apq', 'sport'], preset: {f: {type: 'recre'}}, intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport. Le filtre « Type » change de sous-famille.'}),
   'a-apq': () => viewLibrary('seances', {types: ['recre', 'apq', 'sport'], intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport.'}),
-  'a-sport': () => viewLibrary('seances', {types: ['recre', 'apq', 'sport'], intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport.'}),
+  'a-sport': () => viewLibrary('seances', /[?&]f=sport/.test(location.search) ? {types: ['sport'], intro: 'Fiches sports : les séances par famille de sports.'} : {types: ['recre', 'apq', 'sport'], intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport.'}),
   'a-cycles': () => viewLibrary('cycles', {types: ['cycle'], intro: 'Cycles complets : progression de séances, situation de référence et évaluation.'}),
   'i-jeux': () => viewLibrary('i-jeux', {types: ['ijeu'], intro: 'Jeux qui font apprendre et bouger en même temps.'}),
   'i-lecons': () => viewLibrary('i-lecons', {types: ['ilecon'], intro: 'Leçons des disciplines (maths, français, SVT…) construites autour de l’activité physique.'})
@@ -8703,6 +8703,52 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.lbPop){ ui.lbPop = null; render(); } });
 render = (f => (...a) => { if (ui.tab !== 'a-recre') ui.lbPop = null; return f(...a); })(render);
+/* sans vidéoprojecteur : un élève fait le modèle (fiche à imprimer ou guide sur tablette) */
+const MD = {v: null, t: null, i: 0, end: 0, phase: ''};
+function mdSteps(v){ const cat = v.cat === 'mat' ? Object.fromEntries(CAT_MAT.map(x => [x[0], {n: x[1], c: x[2]}])) : null;
+  return v.s.map(k => { const e = (cat && cat[k]) || FIG.EX[k] || {n: k, c: ''}; return {k, n: e.n, c: e.c}; }); }
+const mdFig = k => FIG.svg(k, ((FIG.EX[k] || {}).dur || 1) / 2, {w: 300, h: 300});
+function mdStop(){ clearInterval(MD.t); MD.t = null; try { speechSynthesis.cancel(); } catch(e){} }
+function mdClose(){ mdStop(); document.querySelectorAll('.mdov').forEach(x => x.remove()); }
+function mdOpen(id){
+  const v = APQ_LIB.find(x => x.id === id); if (!v) return; mdClose(); closeVideo(); MD.v = v;
+  const L = mdSteps(v), cat = v.m === 'cat';
+  const el = document.createElement('div'); el.className = 'mdov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Sans projecteur');
+  el.innerHTML = `<div class="mdbar"><strong>${esc(v.t)} · sans projecteur</strong><span>${cat ? '' : '<button class="btn gold sm" data-act="md-go">▶ Guide sur tablette</button>'}<button class="btn sm" data-act="md-print">🖨 Imprimer</button><button class="btn ghost sm" data-act="md-x">Fermer</button></span></div>
+    <div class="mdbody"><h2>${esc(v.t)} : la fiche de l’élève modèle</h2>
+    <ul class="mdtips">${cat ? '<li>Découpez les cartes. L’élève modèle en tire une et montre le mouvement, la classe le refait.</li>' : '<li>Un élève modèle se place devant la classe avec la fiche (ou la tablette). La classe fait comme dans un miroir.</li><li>Il montre chaque mouvement pendant 30 secondes, puis annonce le suivant.</li><li>Un deuxième élève garde le temps avec un minuteur.</li>'}<li>Changez de modèle à chaque séance ; en grande classe, placez-en deux ou trois à différents endroits.</li><li>Le modèle ne force pas et peut proposer une version plus facile.</li></ul>
+    <ol class="mdgrid">${L.map((x, i) => `<li><span class="mdnum">${i + 1}</span>${mdFig(x.k)}<b>${esc(x.n)}</b><small>${esc(x.c)}</small>${cat ? '' : '<em>30 s</em>'}</li>`).join('')}</ol></div>
+    <div class="mdrun" hidden></div>`;
+  document.body.appendChild(el);
+}
+function mdSay(t){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; speechSynthesis.speak(u); } catch(e){} }
+function mdPhase(i, phase){
+  const box = document.querySelector('.mdrun'); if (!box) return mdStop();
+  const L = mdSteps(MD.v); if (i >= L.length){ mdStop(); apqBeep(1320, .8); box.innerHTML = '<p class="mdbig">Bravo à tous !</p><button class="btn gold" data-act="md-back">Revenir à la fiche</button>'; mdSay('Bravo à tous !'); return; }
+  const x = L[i], sec = phase === 'pret' ? 8 : 30; Object.assign(MD, {i, phase, end: Date.now() + sec * 1000});
+  box.innerHTML = `<p class="mdstep">${phase === 'pret' ? 'Prépare-toi' : 'À toi, modèle !'} · ${i + 1} / ${L.length}</p>${mdFig(x.k)}<p class="mdbig">${esc(x.n)}</p><p>${esc(x.c)}</p><p class="mdclock">${sec}</p><p><button class="btn sm" data-act="md-next">Suivant ▶</button> <button class="btn ghost sm" data-act="md-back">Arrêter</button></p>`;
+  apqBeep(phase === 'pret' ? 660 : 990, .3); mdSay(phase === 'pret' ? 'Prépare-toi : ' + x.n : 'C’est parti !');
+}
+function mdGo(){
+  const box = document.querySelector('.mdrun'); box.hidden = false; document.querySelector('.mdbody').hidden = true; mdPhase(0, 'pret');
+  clearInterval(MD.t); MD.t = setInterval(() => {
+    const left = Math.ceil((MD.end - Date.now()) / 1000), c = document.querySelector('.mdrun .mdclock'); if (!c) return mdStop();
+    if (left > 0){ c.textContent = left; return; }
+    if (MD.phase === 'pret') mdPhase(MD.i, 'go'); else mdPhase(MD.i + 1, 'pret');
+  }, 200);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-act^="md-"]'); if (!t) return; const a = t.dataset.act;
+  if (a === 'md-open') mdOpen(t.dataset.id);
+  else if (a === 'md-x') mdClose();
+  else if (a === 'md-go') mdGo();
+  else if (a === 'md-next') mdPhase(MD.phase === 'pret' ? MD.i : MD.i + 1, MD.phase === 'pret' ? 'go' : 'pret');
+  else if (a === 'md-back'){ mdStop(); document.querySelector('.mdrun').hidden = true; document.querySelector('.mdbody').hidden = false; }
+  else if (a === 'md-print'){ mdStop(); document.querySelector('.mdrun').hidden = true; document.querySelector('.mdbody').hidden = false; window.print(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.mdov')) mdClose(); });
+
+
 /* compteur de pas : 4 animations par équipe (classement, tour du monde, premier à X pas, barre des 5 000) */
 ui.ka = {k: 'classement', cible: 100000};
 function kaTeams(){ return allTeamTotals().slice().sort((a, b) => b.total - a.total); }

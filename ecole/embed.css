@@ -28,6 +28,21 @@
 @keyframes kagrow{from{width:0}}
 .kawin{font-size:20px;font-weight:700}
 
+.mdbtn{width:100%;margin:6px 0}
+.mdov{position:fixed;inset:0;z-index:9999;background:#fff;color:#0f2231;overflow:auto;padding:0 14px 30px}
+.mdbar{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #dde5ec}
+.mdbar span{display:flex;gap:6px;flex-wrap:wrap}
+.mdgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.mdgrid li{border:2px solid #cfdae5;border-radius:12px;padding:8px;display:flex;flex-direction:column;text-align:center;break-inside:avoid;position:relative}
+.mdgrid svg{width:100%;height:auto;max-height:150px}
+.mdnum{position:absolute;top:6px;left:8px;font-weight:800;font-size:1.2em}
+.mdrun{text-align:center}
+.mdrun svg{width:min(60vw,360px);height:auto}
+.mdstep{font-weight:700;color:#0d6f5f}
+.mdbig{font-size:clamp(24px,6vw,44px);font-weight:800;margin:.2em 0}
+.mdclock{font-size:72px;font-weight:800;margin:.1em 0}
+@media print{body:has(>.mdov)>*:not(.mdov),html body:has(>.mdov)>#app.shell{display:none!important}body:has(>.mdov) .mdov{position:static;overflow:visible;padding:0}body:has(>.mdov) .mdbar,body:has(>.mdov) .mdrun{display:none}body:has(>.mdov) .mdgrid{grid-template-columns:repeat(4,1fr)}body:has(>.mdov) .mdgrid svg{max-height:110px}}
+
 .top,.pstrip,.pstrip3,html body #app #subtabs.tabs,html body #subtabs.tabs.tabs{display:none!important}
 #app.framed #view{border-top-left-radius:16px;border-top-right-radius:16px}
 #view{padding-top:14px}

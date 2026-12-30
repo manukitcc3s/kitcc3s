@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-LmCVtHj4KzFyMSvnu/dKK0gzdmeQ31oHEgUXR6Gy+VM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-SR0o0bQ3EZuifZ8l9EOr6Ti+O9Q2owKBh3C83nwHl64='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -1932,6 +1932,18 @@ html:has(.modal-bg){overflow:hidden}
 #k3dia #k3dia-slide>div:last-child{max-width:60vw}
 #k3dia .k3diaf .k3fig{width:clamp(180px,44vh,480px)}
 @media (max-width:700px){#k3dia #k3dia-slide>div:last-child{max-width:100%}#k3dia .k3diaf .k3fig{width:180px}}
+.k3art{margin:8px 0;text-align:center}
+.k3art img{max-width:100%;max-height:48vh;border-radius:12px;box-shadow:0 4px 18px rgba(15,33,48,.25)}
+.k3art figcaption{font-size:.8em;opacity:.7}
+.k3lib{margin:12px 0 0;border:1px solid #cfdae5;border-radius:12px;padding:8px 12px;background:#fff}
+.k3lib>summary{cursor:pointer;font-weight:700}
+.k3lib ul{max-height:420px;overflow:auto}
+.k3lib li.k3on{background:#e6f6f4}
+.k3lib small{display:block}
+.k3mine{font-size:.75em;color:#0d6f5f}
+.k3act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.k3addf{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.k3fl{display:flex;flex-direction:column;gap:4px;font-weight:600}
 .k3open{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;color:inherit}
 .k3open small{display:block}
 #k3pv{position:fixed;inset:0;z-index:2147483000;background:rgba(15,33,48,.6);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -2015,6 +2027,42 @@ html:has(.modal-bg){overflow:hidden}
   #r3box .r3head{margin:6px 8px;gap:8px}
   #r3box .r3tabs{margin:0;max-height:30vh;overflow:auto}
   #r3box .r3body{margin:0 4px 4px}
+}
+</style>
+<style>
+.hubgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#app .hubtile,#r3box .hubtile{padding:0 0 16px;overflow:hidden;background:#fff;border:1px solid #DCE4EB;box-shadow:0 2px 10px rgba(15,34,49,.08);transition:transform .15s,box-shadow .15s}
+.hubtile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,34,49,.16)}
+.hubtile b,.hubtile small{padding:0 12px}
+.hubban{position:relative;display:grid;place-items:center;justify-self:stretch;height:96px;background:var(--fam);margin-bottom:6px}
+.hubban .bg{position:absolute;inset:0;width:100%;height:100%}
+.hubban .hubic{position:relative;background:#fff;color:var(--fam)}
+.hubban .hubic svg{stroke:var(--fam)}
+.k3feedhead{display:flex;flex-direction:column;gap:14px;margin-bottom:16px;min-width:0}
+.k3feedhead h1{margin:0;font-size:26px}
+.k3stories{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.k3story{flex:0 0 108px;height:132px;border:3px solid transparent;border-radius:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:10px;cursor:pointer;font:700 14px/1.2 inherit;font-family:inherit}
+.k3story.pin{border-color:#FF8A73}
+.k3story b{font-size:26px}
+.k3prevs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.k3prev{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border:1px solid #DCE4EB;border-radius:16px;background:#fff;color:#13263A;cursor:pointer;font:inherit;box-shadow:0 2px 10px rgba(15,34,49,.08);transition:transform .15s,box-shadow .15s}
+.k3prev:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,34,49,.16)}
+.k3pic{position:relative;display:grid;place-items:center;height:130px}
+.k3pic .hubic{width:64px;height:64px;background:rgba(255,255,255,.18)}
+.k3pic .hubic svg{width:40px;height:40px;stroke:#fff;fill:none}
+.k3pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k3ptx{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
+.k3ptx small{color:#52667A;font-weight:600}.k3ptx b{font-size:17px}.k3ptx span{color:#52667A;font-size:14px}
+@media (prefers-reduced-motion:reduce){.hubtile,.k3prev{transition:none}}
+@media (max-width:600px){.k3prevs{grid-template-columns:1fr 1fr;gap:10px}html body .hubgrid{grid-template-columns:1fr 1fr;gap:10px}.k3pic{height:92px}.k3story{flex-basis:92px;height:112px}.hubban{height:72px}}
+@media (min-width:761px){
+  html body .wrap.shell{display:block;max-width:1280px}
+  html body aside.side{position:sticky;top:8px;z-index:40;flex-direction:row;flex-wrap:wrap;justify-content:center;max-height:none!important;overflow:visible;padding:6px!important;margin-bottom:16px;border-radius:26px}
+  html body aside.side .shello{display:none}
+  html body aside.side>.snav{width:auto;min-height:44px;border-radius:22px;padding:5px 14px;gap:8px}
+  html body aside.side>.snav.on{background:#fff!important}
+  html body aside.side>.snav.on,html body aside.side>.snav.on .slb{color:#13263A!important}
+  html body aside.side>.snav .sic{width:28px;height:28px}
 }
 </style>
 </head>
@@ -5779,7 +5827,7 @@ const k3Acc = () => {
   if (['ecole','classe','parent'].includes(me.license)) return me.license;
   const st = subStatus(me); return st === 'coach' ? 'mss' : st === 'gratuit' ? 'beneficiaire' : '';
 };
-const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => x[4] !== 'ap' && x[0] !== 'inter') : R3; };
+const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => (x[4] !== 'ap' || x[0] === 'sport') && x[0] !== 'inter') : R3; };
 const k3Tab = k => k3Acc() !== 'beneficiaire' || k === 'agenda' || k === 'param';
 function k3ParentView(){
   const P = (me.params = me.params || {}).pas || {}, L = Object.keys(P).sort().reverse().slice(0, 14);
@@ -5943,7 +5991,7 @@ const K3H = (() => {
   };
 })();
 const k3Tile = (g, page) => (K3H[g] || []).find(t => t[4].some(x => x[0] === page));
-const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile" ${attrs}><span class="hubic">${k3Svg(ic)}</span><b>${label}</b><small>${desc}</small></button>`;
+const k3TileBtn = (attrs, label, desc, ic) => `<button type="button" class="hubtile" ${attrs}>${k3Banner(ic)}<b>${label}</b><small>${desc}</small></button>`;
 const k3AllowedOld = g => { const L = r3List(); return (K3H[g] || []).filter(t => L.some(x => x[0] === t[0])); };
 function k3Tabs(g, btns){ return `<nav class="k3tabs f-${g}" aria-label="${K3G[g][0]}">${btns}</nav>`; }
 /* écran intermédiaire d'une famille */
@@ -11596,7 +11644,7 @@ document.addEventListener('change', e => {
     ['inter', 'Leçons', 'Par matière et par niveau.', 'lecon', [], 'inter|lecons', 1], ...interOld];
   const rc = R3.find(x => x[0] === 'recres'); if (rc) rc[4] = 'sed';
 })();
-function k3Allowed(g){ const L = r3List(); return (K3H[g] || []).filter(t => t[6] !== 0 && L.some(x => x[0] === t[0] || (t[0] === 'pas' && x[0] === 'defis'))); }
+function k3Allowed(g){ const L = r3List(); if (g === 'ap' && me && me.license === 'coach') return K3H.ap.filter(t => (t[4][0] || [])[0] === 'a-sport').map(t => [t[0], 'Fiches sports', 'Les fiches de séances par famille de sports.', t[3], t[4], '', 1]); return (K3H[g] || []).filter(t => t[6] !== 0 && L.some(x => x[0] === t[0] || (t[0] === 'pas' && x[0] === 'defis'))); }
 function r3Hub(g){
   const list = k3Allowed(g); if (!list.length) return r3Close();
   K3Back = ''; r3Stop(); const z = r3Box(); z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = ''; R3S.turn = (R3S.turn || 0) + 1;
@@ -12687,8 +12735,39 @@ arts|4|Représenter le mouvement|La chronophotographie décompose un geste.~Le f
 mus|2|La pulsation|La pulsation est le battement régulier de la musique.~On peut marcher dessus.~Elle peut être lente ou rapide.|pulsation, silence|Tape la pulsation de ta chanson préférée.
 mus|3|Le tempo|Le tempo est la vitesse de la pulsation.~Il se compte en battements par minute.~Un tempo rapide entraîne le mouvement.|tempo, mesure|Compare le tempo à ton pouls.
 mus|4|Musique et activité physique|La musique aide à garder un rythme.~Le volume doit protéger les oreilles.~Le choix du tempo suit les phases de la séance.|tempo, décibel|Pourquoi limiter le volume du casque ?`);
-/* interdisciplinaires : 5 routines du jour, fiches et leçons par discipline */
-const K3RT = [['dictee', 'Dictée du jour', '✏️'], ['probleme', 'Problème du jour', '🧮'], ['anglais', 'Anglais du jour', '🇬🇧'], ['date', 'La date du jour', '📅'], ['pays', 'Le pays du jour', '🌍']];
+/* interdisciplinaires : 6 routines du jour, fiches et leçons par discipline */
+const K3RT = [['dictee', 'Dictée du jour', '✏️'], ['probleme', 'Problème du jour', '🧮'], ['anglais', 'Anglais du jour', '🇬🇧'], ['date', 'La date du jour', '📅'], ['pays', 'Le pays du jour', '🌍'], ['art', 'L’œuvre d’art du jour', '🎨']];
+/* œuvres du domaine public : titre, artiste, date, lieu, article, image (Wikimedia Commons), repère, question, mouvement */
+const K3ART = [
+["La Joconde","Léonard de Vinci","vers 1503-1519","musée du Louvre, Paris","La Joconde","https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_natural_color.jpg/960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_natural_color.jpg","Le portrait le plus célèbre du monde. Les contours sont fondus, comme dans un léger brouillard.","Où regardent ses yeux ? Que vois-tu derrière elle ?","Assieds-toi bien droit, mains posées l’une sur l’autre, et garde la pose."],
+["La Jeune Fille à la perle","Johannes Vermeer","vers 1665","Mauritshuis, La Haye","La Jeune Fille à la perle","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/960px-1665_Girl_with_a_Pearl_Earring.jpg","La lumière vient d’un côté et le fond sombre fait ressortir le visage.","Quelles couleurs vois-tu sur le turban ?","Tourne seulement la tête pour regarder par-dessus ton épaule, de chaque côté."],
+["Le Discobole","d’après Myron (copie romaine)","original vers 450 av. J.-C.","Musée national romain, Rome","Discobole","https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Discobolus_in_National_Roman_Museum_Palazzo_Massimo_alle_Terme.JPG/960px-Discobolus_in_National_Roman_Museum_Palazzo_Massimo_alle_Terme.JPG","Un athlète au moment précis où il va lancer le disque.","Quelles parties du corps sont en tension ?","Mime lentement le lancer, d’un côté puis de l’autre, sans rien lancer."],
+["Le Derby d’Epsom","Théodore Géricault","1821","musée du Louvre, Paris","Le Derby d'Epsom","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708_-_photo_2.jpg/960px-Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708_-_photo_2.jpg","Une course de chevaux. Les photos ont montré plus tard que les chevaux ne galopent pas ainsi.","Comment le peintre donne-t-il une impression de vitesse ?","Galope sur place pendant vingt secondes."],
+["La Liberté guidant le peuple","Eugène Delacroix","1830","musée du Louvre, Paris","La Liberté guidant le peuple","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/960px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg","Le tableau évoque la révolution de juillet 1830.","Qu’est-ce que la femme tient dans la main ?","Avance sur place d’un pas décidé, un bras levé."],
+["Un dimanche après-midi à l’île de la Grande Jatte","Georges Seurat","1884-1886","Art Institute of Chicago","Un dimanche après-midi à l'île de la Grande Jatte","https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/960px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg","Le tableau est fait de petites touches de couleur posées côte à côte.","Que font les personnes pendant leur temps libre ?","Choisis un personnage et fige-toi comme lui."],
+["Le Penseur","Auguste Rodin","conçu vers 1880","musée Rodin, Paris","Le Penseur","https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_Penseur_in_the_Jardin_du_Mus%C3%A9e_Rodin%2C_Paris_March_2014.jpg/960px-Le_Penseur_in_the_Jardin_du_Mus%C3%A9e_Rodin%2C_Paris_March_2014.jpg","Une sculpture d’un homme assis, plongé dans ses réflexions.","Quel coude pose-t-il sur quel genou ?","Prends la pose, puis redresse-toi et étire ton dos."],
+["L’Homme de Vitruve","Léonard de Vinci","vers 1490","Galeries de l’Académie, Venise","Homme de Vitruve","https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Vitruvian_Man_by_Leonardo_da_Vinci.jpg/960px-Vitruvian_Man_by_Leonardo_da_Vinci.jpg","Une étude des proportions du corps humain, dans un cercle et un carré.","Combien de bras et de jambes comptes-tu ?","Ouvre bras et jambes en étoile, puis referme. Recommence cinq fois."],
+["Impression, soleil levant","Claude Monet","1872","musée Marmottan Monet, Paris","Impression, Soleil levant","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Claude_Monet%2C_Impression%2C_soleil_levant.jpg/960px-Claude_Monet%2C_Impression%2C_soleil_levant.jpg","Ce tableau a donné son nom à l’impressionnisme.","Quelle heure de la journée est peinte ?","Lève très lentement les bras, comme le soleil, en inspirant."],
+["Le Cirque","Georges Seurat","1890-1891","musée d’Orsay, Paris","Le Cirque (Seurat)","https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Georges_Seurat_019.jpg/960px-Georges_Seurat_019.jpg","Une écuyère et des acrobates en plein spectacle.","Quelles lignes donnent du mouvement ?","Tiens en équilibre sur un pied, bras ouverts, puis change."],
+["Des glaneuses","Jean-François Millet","1857","musée d’Orsay, Paris","Des glaneuses","https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg/960px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg","Trois femmes ramassent les épis restés au sol après la moisson.","Quelles postures du travail vois-tu ?","Baisse-toi en pliant les genoux, dos droit, pour ramasser un objet imaginaire."],
+["La Laitière","Johannes Vermeer","vers 1658","Rijksmuseum, Amsterdam","La Laitière","https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/960px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg","Une scène de cuisine calme, où seul le lait semble bouger.","Quels aliments vois-tu sur la table ?","Mime très lentement le geste de verser, sans trembler."],
+["Le Déjeuner des canotiers","Auguste Renoir","1880-1881","Phillips Collection, Washington","Le Déjeuner des canotiers","https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/960px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg","Des amis partagent un repas au bord de l’eau après le canotage.","Que trouves-tu à manger et à boire ?","Mime dix coups de rame, assis bien droit."],
+["La Grande Vague de Kanagawa","Hokusai","vers 1830","estampe conservée dans plusieurs musées","La Grande Vague de Kanagawa","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/960px-Tsunami_by_hokusai_19th_century.jpg","Une estampe japonaise : une vague immense devant le mont Fuji.","Trouve la montagne et les bateaux.","Fais la vague avec tes bras, d’une main à l’autre."],
+["Les Raboteurs de parquet","Gustave Caillebotte","1875","musée d’Orsay, Paris","Raboteurs de parquet","https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg/960px-Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg","Des ouvriers au travail : l’effort physique devient un sujet de peinture.","Quels muscles travaillent ?","À genoux ou assis, pousse tes mains loin devant puis reviens."],
+["La Petite Danseuse de quatorze ans","Edgar Degas","vers 1881","musée d’Orsay, Paris","La Petite Danseuse de quatorze ans","https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Danseuse2_degas_Musee_Orsay.jpg/960px-Danseuse2_degas_Musee_Orsay.jpg","Une sculpture de jeune danseuse, habillée d’un vrai tissu.","Où sont placés ses pieds et ses mains ?","Grandis-toi, mains jointes dans le dos, pour ouvrir la poitrine."],
+["L’Équipe de Cardiff","Robert Delaunay","1913","musée d’Art moderne de Paris","L'Équipe de Cardiff","https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Robert_Delaunay%2C_1913%2C_L%27%C3%89quipe_de_Cardiff%2C_oil_on_canvas%2C_326_%C3%97_208_cm%2C_Mus%C3%A9e_d%27Art_Moderne_de_la_ville_de_Paris.jpg/960px-Robert_Delaunay%2C_1913%2C_L%27%C3%89quipe_de_Cardiff%2C_oil_on_canvas%2C_326_%C3%97_208_cm%2C_Mus%C3%A9e_d%27Art_Moderne_de_la_ville_de_Paris.jpg","Des rugbymen sautent au milieu de la ville moderne.","Quel sport est représenté ? Quelles formes colorées vois-tu ?","Saute les bras tendus vers un ballon imaginaire, cinq fois."],
+["Dynamisme d’un cycliste","Umberto Boccioni","1913","collection Peggy Guggenheim, Venise","Dynamisme d'un cycliste","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Umberto_Boccioni%2C_1913%2C_Dynamism_of_a_Cyclist_%28Dinamismo_di_un_ciclista%29%2C_oil_on_canvas%2C_70_x_95_cm%2C_Gianni_Mattioli_Collection%2C_on_long-term_loan_to_the_Peggy_Guggenheim_Collection%2C_Venice.jpg/960px-thumbnail.jpg","Le peintre cherche à montrer la vitesse plutôt que le vélo lui-même.","Peux-tu deviner le cycliste ?","Pédale sur ta chaise, de plus en plus vite puis lentement."],
+["Le Berceau","Berthe Morisot","1872","musée d’Orsay, Paris","Le Berceau","https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Berthe_Morisot_-_Le_berceau.jpg/960px-Berthe_Morisot_-_Le_berceau.jpg","Une mère veille sur son bébé endormi.","Quelle impression de calme donne le tableau ?","Ferme les yeux et respire lentement cinq fois."],
+["Max Schmitt sur un skiff","Thomas Eakins","1871","Metropolitan Museum, New York","Max Schmitt in a Single Scull","https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Max_Schmitt_in_a_Single_Scull.jpg/960px-Max_Schmitt_in_a_Single_Scull.jpg","Un champion d’aviron se repose un instant sur la rivière.","Combien de bateaux trouves-tu ?","Assis, mime le mouvement de l’aviron : jambes, dos, bras."],
+["Le Cri","Edvard Munch","1893","Musée national, Oslo","Le Cri","https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Edvard_Munch_-_The_Scream.jpg/960px-Edvard_Munch_-_The_Scream.jpg","Les lignes qui ondulent expriment une forte émotion.","Quelle émotion vois-tu ? Que peut-on faire quand on la ressent ?","Inspire par le nez, puis souffle longuement pour te calmer."],
+["Les Tournesols","Vincent van Gogh","1888","National Gallery, Londres","Les Tournesols","https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_Willem_van_Gogh_127.jpg/960px-Vincent_Willem_van_Gogh_127.jpg","Van Gogh a peint plusieurs bouquets de tournesols.","Toutes les fleurs sont-elles au même stade ?","Comme un tournesol, suis lentement le soleil avec la tête et le buste."],
+["Une baignade à Asnières","Georges Seurat","1884","National Gallery, Londres","Une baignade à Asnières","https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Baigneurs_a_Asnieres.jpg/960px-Baigneurs_a_Asnieres.jpg","Un jour d’été au bord de la Seine.","Que voit-on au loin ?","Mime la brasse, puis le crawl, debout."],
+["Les Époux Arnolfini","Jan van Eyck","1434","National Gallery, Londres","Les Époux Arnolfini","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/The_Arnolfini_portrait_%281434%29.jpg/960px-The_Arnolfini_portrait_%281434%29.jpg","Un tableau célèbre pour ses détails très précis.","Cherche le miroir, le chien et les chaussures.","Observe un détail dix secondes, ferme les yeux et décris-le."],
+["Bal du moulin de la Galette","Auguste Renoir","1876","musée d’Orsay, Paris","Bal du moulin de la Galette (Renoir)","https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg/960px-Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg","Un après-midi de danse à Montmartre.","Comment la lumière tombe-t-elle sur les vêtements ?","Balance-toi d’un pied sur l’autre au rythme d’une valse."],
+["Les Jeux d’enfants","Pieter Brueghel l’Ancien","1560","Kunsthistorisches Museum, Vienne","Les Jeux d'enfants (Brueghel)","https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg/960px-Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg","Des dizaines de jeux d’enfants sont peints sur une même place.","Quels jeux connais-tu encore aujourd’hui ?","Choisis un jeu du tableau et mime-le."],
+["La Classe de danse","Edgar Degas","vers 1875","musée d’Orsay, Paris","La Classe de danse (Degas, Paris)","https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Edgar_Degas_-_La_Classe_de_danse.jpg/960px-Edgar_Degas_-_La_Classe_de_danse.jpg","Des danseuses pendant une leçon : certaines travaillent, d’autres attendent.","Qui donne le cours ?","Monte sur la pointe des pieds, tiens, redescends."],
+["La Danse à Bougival","Auguste Renoir","1883","Museum of Fine Arts, Boston","La Danse à Bougival","https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dance-At-Bougival.jpg/960px-Dance-At-Bougival.jpg","Un couple danse dans une guinguette.","Comment voit-on qu’ils tournent ?","Fais trois pas de danse, puis un tour sur place."]
+];
 const K3LVL = [['2', 'CP · CE1 · CE2'], ['3', 'CM1 · CM2 · 6e'], ['4', '5e · 4e · 3e']];
 const K3RS = {off: 0, show: false, guess: null};
 const k3Day = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); };
@@ -12701,26 +12780,96 @@ function k3WorldMap(extra){
 }
 const k3Km = (a, b, c, d) => { const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
 function k3TodayDate(){
-  const d = new Date(), k = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  let i = K3DATE.findIndex(x => x[0] > k); i = (i < 0 ? K3DATE.length : i) - 1; if (i < 0) i = K3DATE.length - 1;
-  const n = K3DATE.length; i = (((i + K3RS.off) % n) + n) % n; const x = K3DATE[i];
+  const d = new Date(), k = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, L = k3Items('date').map(x => x.r), C = k3Chosen('date')[0];
+  let x = C && C.r;
+  if (!x){ let i = L.findIndex(y => y[0] > k); i = (i < 0 ? L.length : i) - 1; if (i < 0) i = L.length - 1; const n = L.length; x = L[(((i + K3RS.off) % n) + n) % n]; }
   return {today: x[0] === k, jour: new Date(2024, +x[0].slice(0, 2) - 1, +x[0].slice(3)).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}), an: x[1], txt: x[2]};
 }
 function k3RoutineBody(id){
+  if (id === 'art'){ const [t, who, an, lieu, page, img, txt, q, move] = k3Cur('art').r, wiki = 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(page.replace(/ /g, '_'));
+    return `<h3>${esc(t)}</h3><p class="ztxt">${esc([who, an].filter(Boolean).join(', ') + (lieu ? ' · ' + lieu : ''))}</p>${img ? `<figure class="k3art"><img src="${img}" alt="${esc(t + ', ' + who)}" referrerpolicy="no-referrer"><figcaption>${page ? `Image : Wikimedia Commons · <a href="${wiki}" target="_blank" rel="noopener noreferrer">en savoir plus</a>` : ''}</figcaption></figure>` : ''}<p>${esc(txt)}</p>${q ? `<p><b>Observe :</b> ${esc(q)}</p>` : ''}${move ? `<p><b>À toi de bouger :</b> ${esc(move)}</p>` : ''}`; }
   const lv = k3Lvl(), lvls = `<div class="k3chips" role="group" aria-label="Niveau">${K3LVL.map(([v, l]) => `<button type="button" class="${v === lv ? 'on' : ''}" data-a="k3r-lvl" data-v="${v}">${l}</button>`).join('')}</div>`;
-  if (id === 'dictee'){ const x = k3Pick(K3DICT.filter(d => d[0] === lv));
+  if (id === 'dictee'){ const x = k3Cur('dictee').r;
     return `${lvls}<h3>${esc(x[1])}</h3><p class="ztxt">Thème sport et santé. L’enseignant dicte, ou l’appareil lit le texte.</p><p><button class="btn primary" data-a="k3r-say">🔊 Écouter</button> <button class="btn" data-a="k3r-show">${K3RS.show ? 'Cacher le texte' : 'Afficher la correction'}</button></p>${K3RS.show ? `<p class="k3big-t">${esc(x[2])}</p>` : ''}`; }
-  if (id === 'probleme'){ const x = k3Pick(K3PROB.filter(d => d[0] === lv));
+  if (id === 'probleme'){ const x = k3Cur('probleme').r;
     return `${lvls}<p class="k3big-t">${esc(x[1])}</p><p><button class="btn primary" data-a="k3r-show">${K3RS.show ? 'Cacher la réponse' : 'Voir la réponse'}</button></p>${K3RS.show ? `<p class="k3big-t k3ans">${esc(x[2])}</p>` : ''}`; }
-  if (id === 'anglais'){ const d = k3Day() + K3RS.off, L = [0, 1, 2].map(i => K3EN[(((d * 3 + i) % K3EN.length) + K3EN.length) % K3EN.length]);
-    return `<p class="ztxt">Trois phrases à écouter et à répéter.</p><ul class="k3rows">${L.map(x => `<li><div><b class="k3big-t" lang="en">${esc(x[0])}</b>${K3RS.show ? `<small>${esc(x[1])}</small>` : ''}</div><button class="btn sm" data-a="k3r-say" data-v="${esc(x[0])}">🔊</button></li>`).join('')}</ul><p><button class="btn" data-a="k3r-show">${K3RS.show ? 'Cacher la traduction' : 'Voir la traduction'}</button></p>`; }
+  if (id === 'anglais'){ const d = k3Day() + K3RS.off, E = k3Items('anglais').map(x => x.r), C = k3Chosen('anglais'), L = C.length ? C.map(x => x.r) : [0, 1, 2].map(i => E[(((d * 3 + i) % E.length) + E.length) % E.length]);
+    return `<p class="ztxt">${L.length > 1 ? 'Phrases' : 'Phrase'} à écouter et à répéter.</p><ul class="k3rows">${L.map(x => `<li><div><b class="k3big-t" lang="en">${esc(x[0])}</b>${K3RS.show ? `<small>${esc(x[1])}</small>` : ''}</div><button class="btn sm" data-a="k3r-say" data-v="${esc(x[0])}">🔊</button></li>`).join('')}</ul><p><button class="btn" data-a="k3r-show">${K3RS.show ? 'Cacher la traduction' : 'Voir la traduction'}</button></p>`; }
   if (id === 'date'){ const x = k3TodayDate(), now = new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
     return `<p class="k3big-t">Nous sommes le ${esc(now)}.</p><p class="ztxt">${x.today ? 'Ce jour dans l’histoire du sport et de la santé' : 'Date repère du calendrier : le ' + esc(x.jour)}</p><p class="k3big-t k3ans">${esc(x.jour)}${x.an ? ' ' + x.an : ''} : ${esc(x.txt)}</p>`; }
-  const x = k3Pick(K3PAYS), lat = +x[2], lon = +x[3], g = K3RS.guess;
+  const x = k3Cur('pays').r, has = x[2] !== '' && x[3] !== '', lat = +x[2], lon = +x[3], g = K3RS.guess;
   const mk = (la, lo, c) => `<circle cx="${lo}" cy="${-la}" r="3.5" fill="${c}" stroke="#fff" stroke-width="1"/>`;
-  return `<p class="k3big-t">${esc(x[0])}</p><p>Touche la carte à l’endroit où tu penses que se trouve ce pays.</p>${k3WorldMap((g ? mk(g[0], g[1], '#1e4fd8') : '') + (K3RS.show ? mk(lat, lon, '#e4572e') + (g ? `<line x1="${g[1]}" y1="${-g[0]}" x2="${lon}" y2="${-lat}" stroke="#14233a" stroke-width=".7" stroke-dasharray="3 2"/>` : '') : ''))}
-    <p><button class="btn primary" data-a="k3r-show">${K3RS.show ? 'Cacher la réponse' : 'Voir la réponse'}</button></p>${K3RS.show ? `<p class="k3ans"><b>${esc(x[0])}</b> · capitale : ${esc(x[1])} · ${esc(x[4])}. ${esc(x[5])}${g ? ` Ton point est à environ ${k3Km(g[0], g[1], lat, lon).toLocaleString('fr-FR')} km du repère.` : ''}</p>` : ''}`;
+  return `<p class="k3big-t">${esc(x[0])}</p><p>Touche la carte à l’endroit où tu penses que se trouve ce pays.</p>${k3WorldMap((g ? mk(g[0], g[1], '#1e4fd8') : '') + (K3RS.show && has ? mk(lat, lon, '#e4572e') + (g ? `<line x1="${g[1]}" y1="${-g[0]}" x2="${lon}" y2="${-lat}" stroke="#14233a" stroke-width=".7" stroke-dasharray="3 2"/>` : '') : ''))}
+    <p><button class="btn primary" data-a="k3r-show">${K3RS.show ? 'Cacher la réponse' : 'Voir la réponse'}</button></p>${K3RS.show ? `<p class="k3ans"><b>${esc(x[0])}</b> · capitale : ${esc(x[1])} · ${esc(x[4])}. ${esc(x[5])}${g && has ? ` Ton point est à environ ${k3Km(g[0], g[1], lat, lon).toLocaleString('fr-FR')} km du repère.` : ''}</p>` : ''}`;
 }
+/* listes complètes des routines : choisir, ajouter, supprimer ses ajouts (gardé sur cet appareil) */
+const K3RB = {dictee: () => K3DICT, probleme: () => K3PROB, anglais: () => K3EN, date: () => K3DATE, pays: () => K3PAYS, art: () => K3ART};
+const K3RADD = {
+  dictee: ['une dictée', [['Titre'], ['Texte de la dictée', 'area']]],
+  probleme: ['un problème', [['Énoncé du problème', 'area'], ['Réponse']]],
+  anglais: ['une phrase', [['Phrase en anglais'], ['Traduction en français']]],
+  date: ['une date', [['Jour et mois', 'date'], ['Année (facultatif)', 'opt'], ['Ce qui s’est passé', 'area']]],
+  pays: ['un pays', [['Pays'], ['Capitale'], ['Latitude, pour la carte (facultatif)', 'opt'], ['Longitude, pour la carte (facultatif)', 'opt'], ['Continent'], ['Une information sur le pays', 'area']]],
+  art: ['une œuvre', [['Titre de l’œuvre'], ['Artiste'], ['Date (facultatif)', 'opt'], ['Lieu de conservation (facultatif)', 'opt'], ['Image (facultatif)', 'file'], ['Quelques mots sur l’œuvre', 'area'], ['Question « Observe » (facultatif)', 'opt'], ['Mouvement « À toi de bouger » (facultatif)', 'opt']]]
+};
+const k3HasLvl = id => id === 'dictee' || id === 'probleme';
+const k3Mine = id => k3Get('mine-' + id, []);
+function k3Items(id){
+  const all = [...K3RB[id]().map((r, i) => ({k: 'b' + i, r})), ...k3Mine(id).map(m => ({k: m.k, r: m.r, mine: true}))];
+  const L = k3HasLvl(id) ? all.filter(x => x.r[0] === k3Lvl()) : all;
+  return id === 'date' ? L.sort((a, b) => a.r[0].localeCompare(b.r[0])) : L;
+}
+const k3PickKey = id => 'pick-' + id + (k3HasLvl(id) ? '-' + k3Lvl() : '');
+/* éléments choisis par l'enseignant pour aujourd'hui */
+function k3Chosen(id){ const p = k3Get(k3PickKey(id), null); if (!p || p.day !== k3Day()) return []; const L = k3Items(id); return p.keys.map(k => L.find(x => x.k === k)).filter(Boolean); }
+function k3Cur(id){ return k3Chosen(id)[0] || k3Pick(k3Items(id)); }
+function k3ItemText(id, r){
+  if (id === 'dictee') return [r[1], r[2]];
+  if (id === 'probleme') return [r[1], 'Réponse : ' + r[2]];
+  if (id === 'anglais') return [r[0], r[1]];
+  if (id === 'date') return [new Date(2024, +r[0].slice(0, 2) - 1, +r[0].slice(3)).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) + (r[1] ? ' ' + r[1] : ''), r[2]];
+  if (id === 'pays') return [r[0], 'capitale : ' + r[1] + ' · ' + r[4]];
+  return [r[0], r[1] + (r[2] ? ', ' + r[2] : '')];
+}
+function k3LibHTML(id){
+  const L = k3Items(id), on = k3Chosen(id).map(x => x.k), [what, F] = K3RADD[id], en = id === 'anglais';
+  const field = ([l, t], i) => `<label class="k3fl">${l}${t === 'area' ? `<textarea data-k3f="${i}" rows="3" maxlength="600"></textarea>` : t === 'file' ? `<input type="file" accept="image/*" data-k3f="${i}">` : t === 'date' ? `<input type="date" data-k3f="${i}">` : `<input type="text" data-k3f="${i}" maxlength="140">`}</label>`;
+  return `<details class="k3lib" data-k3d-lib="list" ${K3RS.lib ? 'open' : ''}><summary>📋 Toute la liste (${L.length})</summary>
+    <p class="ztxt">${en ? 'Choisissez jusqu’à trois phrases pour aujourd’hui.' : 'Cliquez sur « Choisir » pour l’afficher aujourd’hui.'} Demain, la routine reprend son tour automatique.</p>
+    <ul class="k3rows">${L.map(x => { const [a, b] = k3ItemText(id, x.r), s = on.includes(x.k); return `<li class="${s ? 'k3on' : ''}"><div><b>${esc(a)}</b><small>${esc(b)}</small>${x.mine ? '<em class="k3mine">Ajouté par vous</em>' : ''}</div><span class="k3act"><button type="button" class="btn sm${s ? ' primary' : ''}" data-a="k3r-choose" data-v="${x.k}" aria-pressed="${s}">${s ? '✓ Choisi' : 'Choisir'}</button>${x.mine ? `<button type="button" class="btn sm" data-a="k3r-del" data-v="${x.k}">Supprimer</button>` : ''}</span></li>`; }).join('')}</ul></details>
+    <details class="k3lib" data-k3d-lib="add" ${K3RS.add ? 'open' : ''}><summary>＋ Ajouter ${what}</summary><div class="k3addf">${F.map(field).join('')}${k3HasLvl(id) ? `<p class="ztxt">Sera ajouté au niveau affiché : ${K3LVL.find(y => y[0] === k3Lvl())[1]}.</p>` : ''}<p><button type="button" class="btn primary" data-a="k3r-add">Ajouter à la liste</button></p><p class="ztxt">Vos ajouts restent sur cet appareil.</p></div></details>`;
+}
+const k3ReadImg = file => new Promise((ok, ko) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { const m = Math.min(1, 900 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * m); c.height = Math.round(i.height * m); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .82)); }; i.onerror = ko; i.src = u; });
+async function k3AddItem(id){
+  const F = K3RADD[id][1], els = F.map((f, i) => document.querySelector(`#r3box .k3addf [data-k3f="${i}"]`));
+  const v = els.map(e => e.type === 'file' ? '' : e.value.trim());
+  const miss = F.findIndex((f, i) => !['opt', 'file'].includes(f[1]) && !v[i]);
+  if (miss >= 0){ els[miss].focus(); return toast('Il manque : ' + F[miss][0]); }
+  let r;
+  if (k3HasLvl(id)) r = [k3Lvl(), ...v];
+  else if (id === 'date') r = [v[0].slice(5), v[1], v[2]];
+  else if (id === 'pays'){ const n = s => { const x = parseFloat(s.replace(',', '.')); return isFinite(x) ? String(x) : ''; }; r = [v[0], v[1], n(v[2]), n(v[3]), v[4], v[5]]; }
+  else if (id === 'art'){ let img = ''; const f = els[4].files[0]; if (f){ try { img = await k3ReadImg(f); } catch(e){ return toast('Cette image ne peut pas être lue.'); } } r = [v[0], v[1], v[2], v[3], '', img, v[5], v[6], v[7]]; }
+  else r = v;
+  const k = 'm' + Date.now().toString(36), mine = [...k3Mine(id), {k, r}]; k3Set('mine-' + id, mine);
+  if (!k3Mine(id).some(m => m.k === k)) return;
+  k3Choose(id, k, true); K3RS.add = false; K3RS.lib = true; toast('Ajouté et choisi pour aujourd’hui'); k3Draw();
+}
+function k3Choose(id, k, force){
+  let keys = k3Chosen(id).map(x => x.k);
+  if (keys.includes(k)){ if (!force) keys = keys.filter(x => x !== k); }
+  else keys = id === 'anglais' ? [...keys, k].slice(-3) : [k];
+  k3Set(k3PickKey(id), {day: k3Day(), keys}); K3RS.off = 0;
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest && e.target.closest('details.k3lib > summary');
+  if (s){ const d = s.parentElement; K3RS[d.dataset.k3dLib === 'add' ? 'add' : 'lib'] = !d.open; return; }
+  const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, v = b.dataset.v || '', id = K3N.r || 'dictee';
+  if (a === 'k3r-choose'){ K3RS.show = false; K3RS.guess = null; k3Choose(id, v); k3Draw(); }
+  else if (a === 'k3r-add') k3AddItem(id);
+  else if (a === 'k3r-del'){ const m = k3Mine(id).find(x => x.k === v); if (m && confirm('Supprimer « ' + k3ItemText(id, m.r)[0] + ' » de la liste ?')){ k3Set('mine-' + id, k3Mine(id).filter(x => x.k !== v)); k3Draw(); } }
+});
+
 /* fiches et leçons */
 function k3Sheet(mode, i){
   if (mode === 'fiches'){ const x = K3FA[i]; return {t: x[2], disc: x[0], lv: x[1], blocks: [['Consigne', [x[3]]], ['À toi de jouer', x[4].split('~').map((q, n) => `${n + 1}. ${q}`)]], ans: x[5]}; }
@@ -12749,7 +12898,7 @@ function k3pInter(){
   if (mode === 'routines'){
     const id = K3N.r || 'dictee', on = k3Home().includes(id), R = K3RT.find(r => r[0] === id);
     return k3Screen('inter', 'Interdisciplinaires', 'inter', `${big}<nav class="k3disc" aria-label="Routines">${K3RT.map(([k, l, ic]) => `<button type="button" style="--d:#14a098" class="${k === id ? 'on' : ''}" data-a="k3r-sel" data-v="${k}">${ic} ${l}</button>`).join('')}</nav>
-      <div class="k3dbox" style="--d:#14a098"><p class="k3homeb"><button class="btn sm${on ? ' primary' : ''}" data-a="k3r-home" data-v="${id}" aria-pressed="${on}">${on ? '★ Bouton présent sur l’accueil (retirer)' : '☆ Mettre « ' + R[1] + ' » en bouton sur l’accueil'}</button></p>${k3RoutineBody(id)}<p><button class="btn sm" data-a="k3r-next">Une autre →</button></p></div>`);
+      <div class="k3dbox" style="--d:#14a098"><p class="k3homeb"><button class="btn sm${on ? ' primary' : ''}" data-a="k3r-home" data-v="${id}" aria-pressed="${on}">${on ? '★ Bouton présent sur l’accueil (retirer)' : '☆ Mettre « ' + R[1] + ' » en bouton sur l’accueil'}</button></p>${k3RoutineBody(id)}<p><button class="btn sm" data-a="k3r-next">Une autre →</button></p>${k3LibHTML(id)}</div>`);
   }
   const disc = K3N.disc || '', niv = K3N.niv || '', SRC = mode === 'fiches' ? K3FA : K3LE;
   const L = SRC.map((x, i) => [x, i]).filter(([x]) => (!disc || x[0] === disc) && (!niv || x[1] === niv));
@@ -12771,7 +12920,36 @@ async function k3PvOpen(mode, i){
 document.addEventListener('keydown', e => { if (e.key === 'Escape') k3PvClose(); });
 
 /* boutons choisis, en haut de l'accueil / agenda */
+/* ===================== Kit 3S 1.20 : vignettes et aperçus ===================== */
+/* bandeau dessiné en tête de chaque tuile */
+const k3Banner = ic => `<span class="hubban" aria-hidden="true"><svg class="bg" viewBox="0 0 240 90" preserveAspectRatio="xMidYMid slice"><circle cx="202" cy="22" r="13" fill="#FFC857"/><path d="M0 66 Q60 34 120 62 T240 52 V90 H0Z" fill="#fff" opacity=".22"/><path d="M0 80 Q80 58 160 76 T240 70 V90 H0Z" fill="#fff" opacity=".3"/></svg><span class="hubic">${k3Svg(ic)}</span></span>`;
+const K3STORY = {dictee: ['Aa', 'Dictée du jour', '#2D6CB5'], probleme: ['1+2', 'Problème du jour', '#6D4AA8'], anglais: ['Hi!', 'Anglais', '#0B6B5C'], date: ['31', 'La date du jour', '#B82A52'], pays: ['🌍', 'Le pays du jour', '#33495F'], art: ['🎨', 'Œuvre du jour', '#8A5A14']};
 function k3HomeBar(){
+  const old = document.getElementById('k3homebar'); if (old) old.remove();
+  if (!me || ui.tab !== 'agenda') return;
+  const host = document.querySelector('main') || document.querySelector('.main'); if (!host) return;
+  const may = (g, id) => k3Allowed(g).some(t => t[0] === id);
+  let stories = '', cards = [];
+  if (r3List().some(x => x[0] === 'inter')){
+    const pin = k3Home(), ids = [...pin, ...K3RT.map(r => r[0]).filter(id => !pin.includes(id))];
+    stories = `<div class="k3stories">${ids.map(id => { const s = K3STORY[id]; if (!s) return ''; return `<button type="button" class="k3story${pin.includes(id) ? ' pin' : ''}" style="background:${s[2]}" data-a="k3r-open" data-v="${id}"><b>${s[0]}</b><span>${s[1]}</span></button>`; }).join('')}</div>`;
+  }
+  const d = new Date(), n = Math.floor(d / 864e5);
+  const card = (go, over, title, text, pic, color) => `<button type="button" class="k3prev" ${go}><span class="k3pic" style="background:${color}">${pic}</span><span class="k3ptx"><small>${over}</small><b>${title}</b><span>${text}</span></span></button>`;
+  const photo = (src, ic) => `<span class="hubic">${k3Svg(ic)}</span><img class="k3pvimg" src="${esc(src)}" alt="" loading="lazy">`;
+  if (may('sed', 'rout')) cards.push(card('data-a="r3open" data-v="rout:s-videos"', 'Bouger maintenant', 'Pauses actives', 'Vidéos à projeter, ou élève modèle sans projecteur.', photo(`videos/apq-${d.getHours() < 12 ? 'matin' : 'aprem'}-5-${n % 3 + 1}.jpg`, 'pause'), '#6D3FD0'));
+  if (stories){ const r = (k3Cur('art') || {}).r; if (r) cards.push(card('data-a="k3r-open" data-v="art"', 'L’œuvre d’art du jour', esc(r[0]), esc(r[1]), photo(r[5] || '', 'lecon'), '#8A5A14')); }
+  if (may('sed', 'recres')) cards.push(card('data-a="r3open" data-v="recres:a-recre"', 'Dans la cour', 'Récrés actives', 'Des jeux avec marquage au sol.', `<span class="hubic">${k3Svg('recre')}</span>`, '#A84E0C'));
+  if (may('defi', 'defis')) cards.push(card('data-a="r3open" data-v="defis:d-pas"', 'Défi en cours', 'Challenge du pas', 'Saisir les pas et voir le classement.', `<span class="hubic">${k3Svg('pas')}</span>`, '#855D00'));
+  if (may('prev', 'memo')) cards.push(card('data-a="r3open" data-v="memo:paires"', 'Pour la santé', 'Mémoire', 'Jeux de mémoire et fiches à imprimer.', `<span class="hubic">${k3Svg('memo')}</span>`, '#B82A52'));
+  if (!stories && !cards.length) return;
+  const el = document.createElement('div'); el.id = 'k3homebar'; el.className = 'k3feedhead';
+  el.innerHTML = `<h1>Aujourd’hui, on bouge</h1>${stories}<div class="k3prevs">${cards.join('')}</div>`;
+  host.prepend(el);
+}
+document.addEventListener('error', e => { const t = e.target; if (t && t.classList && t.classList.contains('k3pvimg')) t.remove(); }, true);
+
+function k3HomeBarOld(){
   const old = document.getElementById('k3homebar'); if (old) old.remove();
   if (!me || ui.tab !== 'agenda') return;
   const L = k3Home(); if (!L.length || !r3List().some(x => x[0] === 'inter')) return;
@@ -12793,15 +12971,18 @@ document.addEventListener('click', e => {
   else if (a === 'k3pv-x') k3PvClose();
   else if (a === 'k3r-sel'){ K3N.r = v; K3RS.off = 0; reset(); k3Draw(); }
   else if (a === 'k3r-lvl'){ k3Set('lvl', v); reset(); k3Draw(); }
-  else if (a === 'k3r-next'){ K3RS.off++; reset(); k3Draw(); }
+  else if (a === 'k3r-next'){ const id = K3N.r || 'dictee'; if (k3Chosen(id).length) k3Set(k3PickKey(id), null); K3RS.off++; reset(); k3Draw(); }
   else if (a === 'k3r-show'){ K3RS.show = !K3RS.show; k3Draw(); }
-  else if (a === 'k3r-say') k3Say(v || k3Pick(K3DICT.filter(d => d[0] === k3Lvl()))[2], v ? 'en-GB' : 'fr-FR');
+  else if (a === 'k3r-say') k3Say(v || k3Cur('dictee').r[2], v ? 'en-GB' : 'fr-FR');
   else if (a === 'k3r-home'){ const L = k3Home(), i = L.indexOf(v); if (i < 0) L.push(v); else L.splice(i, 1); k3Set('home', L); toast(i < 0 ? 'Bouton ajouté à l’accueil' : 'Bouton retiré de l’accueil'); k3Draw(); k3HomeBar(); }
   else if (a === 'k3r-open'){ K3RS.off = 0; reset(); k3Nav('inter', 'routines'); K3N.r = v; k3Draw(); }
   else if (a === 'k3sh'){ const [mode, i, fmt] = v.split('|'), d = k3Sheet(mode, +i); k3Out(fmt, k3Slug(`${mode === 'fiches' ? 'fiche' : 'lecon'} ${d.t}`), () => [k3SheetPage(mode, d)], () => k3SheetOdt(mode, d)); }
 });
 const k3RenderHome = render;
 render = function(...args){ const r = k3RenderHome.apply(this, args); k3HomeBar(); return r; };
+
+/* image indisponible (pas de réseau, filtre de l'école) : le dire, le lien reste */
+document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.closest && i.closest('.k3art')){ i.replaceWith(Object.assign(document.createElement('p'), {className: 'k3artko', textContent: 'Image indisponible pour le moment : utilisez le lien « en savoir plus ».'})); } }, true);
 
 /* ===================== Kit 3S 1.14 : fiches routines (PDF, ODT, diaporama avec compte à rebours) ===================== */
 (() => {
@@ -13073,8 +13254,9 @@ function r3Box(){
   return z;
 }
 /* ===================== Kit 3S : défis de groupes, mêmes cadres que le compteur de pas ===================== */
-K3PAS[0][1][0][1] = [['u-players', '① Inscrire'], ['u-teams', '② Créer'], ['u-compose', '③ Composer']];
-const K3GRP = [['Équipes et défis', [['Créer et composer une équipe', [['e:u-players', '① Inscrire'], ['e:u-teams', '② Créer'], ['e:u-compose', '③ Composer']], 'eq'], ['Créer et composer un défi', [['param', '① Paramétrer'], ['sel', '② Choisir les défis']]]]],
+K3PAS[0][1][0][1] = [['u-teams', '① Créer'], ['u-compose', '② Composer']];
+K3PAS[0][1].unshift(['Créer des joueurs', [['u-players', '']]]);
+const K3GRP = [['Équipes et défis', [['Créer des joueurs', [['e:u-players', '']]], ['Créer et composer une équipe', [['e:u-teams', '① Créer'], ['e:u-compose', '② Composer']], 'eq'], ['Créer et composer un défi', [['param', '① Paramétrer'], ['sel', '② Choisir les défis']]]]],
   ['Les scores', [['Saisie des scores', [['res', '']]]]],
   ['Résultats', [['Classement', [['class', '']]], ['Médailles', [['med', '']]], ['En ligne', [['o:defis:d-inter', 'Défis d’écoles'], ['o:defis:d-inter-r', 'Résultats et badges']], 'online']]]];
 function k3GrpCards(cur){
@@ -13152,7 +13334,7 @@ function r3Open(v){
   /* on récupère d'abord la version du compte, puis on affiche (6 s au plus sans réseau) */
   Promise.race([r3Chain(r3Pull), new Promise(res => setTimeout(res, 6000))]).then(() => {
     if (turn !== R3S.turn || !body.isConnected) return;
-    body.innerHTML = `<iframe title="${F[2]}" src="ecole/index.html?u=${encodeURIComponent(me.id || '')}&p=${page}#${page}"></iframe>`;
+    body.innerHTML = `<iframe title="${F[2]}" src="ecole/index.html?u=${encodeURIComponent(me.id || '')}&p=${page}${me && me.license === 'coach' && page === 'a-sport' ? '&f=sport' : ''}#${page}"></iframe>`;
     r3Status(r3State);
     const fr = body.querySelector('iframe');
     fr.addEventListener('load', () => { try { const w = fr.contentWindow; w.addEventListener('hashchange', () => { const p = w.location.hash.slice(1); const own = Object.keys(R3K).find(k => r3Main(k, p));
@@ -13165,9 +13347,9 @@ function r3Place(){
   const z = document.getElementById('r3box'), s = document.querySelector('.side'), bar = document.querySelector('.topbar');
   if (!z) return;
   const wide = r3Cur() && s && bar && window.matchMedia('(min-width:761px)').matches;
-  z.style.top = wide ? Math.max(0, bar.getBoundingClientRect().bottom) + 'px' : '';
-  z.style.left = wide ? (s.getBoundingClientRect().right + 10) + 'px' : '';
-  if (s) s.style.maxHeight = wide ? `calc(100vh - ${Math.max(0, s.getBoundingClientRect().top) + 8}px)` : '';
+  z.style.top = wide ? Math.max(0, s.getBoundingClientRect().bottom + 6) + 'px' : '';
+  z.style.left = '';
+  if (s) s.style.maxHeight = '';
 }
 function r3Side(){
   const s = document.querySelector('.side'); if (!s || !me) return;
