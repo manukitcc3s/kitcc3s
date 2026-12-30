@@ -43,6 +43,14 @@
 .mdclock{font-size:72px;font-weight:800;margin:.1em 0}
 @media print{body:has(>.mdov)>*:not(.mdov),html body:has(>.mdov)>#app.shell{display:none!important}body:has(>.mdov) .mdov{position:static;overflow:visible;padding:0}body:has(>.mdov) .mdbar,body:has(>.mdov) .mdrun{display:none}body:has(>.mdov) .mdgrid{grid-template-columns:repeat(4,1fr)}body:has(>.mdov) .mdgrid svg{max-height:110px}}
 
+.lbf{flex-direction:row;flex-wrap:wrap;align-items:flex-start;margin:4px 0 8px}
+.lbfd{position:relative}
+.lbfd>summary{list-style:none;cursor:pointer}
+.lbfd>summary::-webkit-details-marker{display:none}
+.lbfpop{position:absolute;z-index:30;top:calc(100% + 4px);left:0;display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:min(320px,86vw);background:#fff;border:1px solid #c7d0da;border-radius:14px;padding:10px;box-shadow:0 8px 24px rgba(15,34,49,.18)}
+body.k3nosearch .lbbar{display:none!important}
+body.k3nosearch .lbwrap{min-height:260px}
+
 .top,.pstrip,.pstrip3,html body #app #subtabs.tabs,html body #subtabs.tabs.tabs{display:none!important}
 #app.framed #view{border-top-left-radius:16px;border-top-right-radius:16px}
 #view{padding-top:14px}
