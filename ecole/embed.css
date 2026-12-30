@@ -51,6 +51,8 @@
 body.k3nosearch .lbbar{display:none!important}
 body.k3nosearch .lbwrap{min-height:260px}
 
+html,body,.lbwrap,.lbbox,.lbres{background:#fff!important}
+
 .top,.pstrip,.pstrip3,html body #app #subtabs.tabs,html body #subtabs.tabs.tabs{display:none!important}
 #app.framed #view{border-top-left-radius:16px;border-top-right-radius:16px}
 #view{padding-top:14px}

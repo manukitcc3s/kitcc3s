@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-OfJI2SSwt08o4Y1vkJdb92Y7dOozGgsgQJETvJLlurU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-l/7HWNNu/fGP4ftU1aQeMPEAOrM8G6aMaTEeX95OxLI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2150,7 +2150,7 @@ html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!impo
 #k3rt-bulk{width:100%}
 </style><style>
 .k3frame .k3stories{gap:0;padding:6px 0 4px;align-items:flex-start}
-.k3frame .k3story{flex:1 0 118px;height:auto;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;border-radius:12px;background:none;box-shadow:none;padding:4px 0}
+.k3frame .k3story{flex:0 0 130px;height:auto;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;border-radius:12px;background:none;box-shadow:none;padding:4px 0}
 .k3frame .k3story:hover{box-shadow:none}
 .k3frame .k3story::before{content:"";position:absolute;top:47px;left:0;right:0;height:6px;background:#14A098}
 .k3frame .k3story:first-child::before{left:50%}
@@ -2162,7 +2162,7 @@ html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!impo
 .k3frame .k3story span{order:2;position:static;min-height:0;background:none;padding:0 4px}
 .k3frame + .k3frame{margin-top:34px}
 @media (max-width:600px){.k3frame .k3story{flex:0 0 96px;height:auto}.k3frame .k3story .k3scene{width:74px;height:74px}.k3frame .k3story::before{top:38px}.k3frame + .k3frame{margin-top:24px}}
-</style></head>
+</style><style>html,body,#r3box,.r3ov,#app{background:#fff !important}.k3frame,.k3fam{border:1px solid #D5DEE7}.k3nort{margin:0;color:#465A6E}</style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit 3S · Sport Santé Sédentarité</h1>
@@ -13585,8 +13585,8 @@ function k3HomeBar(){
   const host = document.querySelector('main') || document.querySelector('.main'); if (!host) return;
   let stories = '';
   if (r3List().some(x => x[0] === 'inter')){
-    const pin = k3Pins(), ids = [...pin, ...K3INTER.map(r => r[0]).filter(id => !pin.includes(id))];
-    stories = `<section class="k3frame"><h2>Routines du jour</h2><div class="k3stories">${ids.map(id => { const art = K3DMAP[id] || {svt: 'sed', emc: 'coop', mus: 'jeux'}[id], D = K3INTER.find(x => x[0] === id); return `<button type="button" class="k3story${pin.includes(id) ? ' pin' : ''}" data-a="k3r-open" data-v="${id}">${ART.svg(ART.has(art) ? art : 'home')}<span>${D[1]}</span></button>`; }).join('')}</div></section>`;
+    const pin = k3Pins(), ids = K3INTER.map(r => r[0]).filter(id => pin.includes(id));
+    stories = `<section class="k3frame"><h2>Routines du jour</h2>${ids.length ? '' : '<p class="k3nort">Aucune routine sur l’accueil. Dans Interdisciplinaires, ouvrez « Paramétrage routines » et cochez « Bouton présent sur l’accueil ».</p>'}<div class="k3stories">${ids.map(id => { const art = K3DMAP[id] || {svt: 'sed', emc: 'coop', mus: 'jeux'}[id], D = K3INTER.find(x => x[0] === id); return `<button type="button" class="k3story" data-a="k3r-open" data-v="${id}">${ART.svg(ART.has(art) ? art : 'home')}<span>${D[1]}</span></button>`; }).join('')}</div></section>`;
   }
   const fams = ['sed', 'ap', 'prev', 'defi', 'inter'].filter(g => r3List().some(x => x[4] === g) && k3Allowed(g).length);
   const cards = fams.map(g => `<button type="button" class="k3fam f-${g}" data-a="r3open" data-v="hub:${g}">${ART.svg(g)}<span class="k3famtx"><b>${K3G[g][0].replace(/&/g, '&amp;')}</b><small>${K3FAMTXT[g]}</small></span></button>`).join('');
