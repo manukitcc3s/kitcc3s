@@ -6012,7 +6012,7 @@ SECTIONS.splice(0, SECTIONS.length,
   {id: 'ap', label: 'Activités physiques', short: 'Activités', pages: [['k-apqf', 'Fiches APQ'], ['apq', 'Générateur de séances APQ', null, 'Générateur APQ'], ['k-recre', 'Récréations actives'], ['k-jeux', 'Jeux traditionnels sportifs'], ['apq-videos', 'Vidéos minutes actives']]},
   {id: 'eps', label: 'Accompagnement EPS', short: 'EPS', pages: [['seances', 'Générateur de séances'], ['k-biblio', 'Séances prêtes'], ['cycles', 'Projets pédagogiques', null, 'Cycles EPS'], ['k-projet', 'Projet pédagogique', 'cycles'], ['srav', 'Savoir rouler à vélo', 'cycles']]},
   {id: 'inter', label: 'Fiches interdisciplinaires', short: 'Interdisc.', pages: [['routines', 'Routines'], ['k-kits', 'Défis sportifs + apprentissages', null, 'Kits défis'], ['apq-maths', 'Défis maths', 'k-kits'], ['apq-ang', 'Défis anglais', 'k-kits'], ['i-fr', 'Bibliothèque de fiches', null, 'Français'], ['i-mat', 'Maternelle', 'i-fr'], ['i-maths', 'Mathématiques', 'i-fr'], ['i-hist', 'Histoire', 'i-fr'], ['i-geo', 'Géographie', 'i-fr'], ['i-ang', 'Anglais', 'i-fr'], ['i-svt', 'SVT', 'i-fr'], ['i-pc', 'Physique-chimie', 'i-fr'], ['i-tech', 'Technologie', 'i-fr'], ['i-emc', 'EMC', 'i-fr'], ['i-arts', 'Arts plastiques', 'i-fr'], ['i-mus', 'Éducation musicale', 'i-fr']]},
-  {id: 'challenge', label: 'Challenge compteur de pas', short: 'Challenge', pages: [['pas', 'Saisie des pas', null, 'Saisie'], ['k-feuilles', 'Feuilles à lecture automatique', 'pas'], ['classement', 'Résultats', null, 'Classements'], ['podium', 'Podium et vidéo', 'classement'], ['historique', 'Historique', 'classement'], ['medailles', 'Médailles', 'classement'], ['u-players', 'Gestion', null, 'Élèves'], ['u-teams', 'Groupes', 'u-players'], ['u-compose', 'Composer les groupes', 'u-players'], ['p-challenges', 'Challenges', 'u-players'], ['comptes', 'Comptes et codes', 'u-players'], ['k-acces', 'Accès utilisateurs', 'u-players']]},
+  {id: 'challenge', label: 'Challenge compteur de pas', short: 'Challenge', pages: [['pas', 'Saisie des pas', null, 'Saisie'], ['k-feuilles', 'Feuilles à lecture automatique', 'pas'], ['classement', 'Résultats', null, 'Classements'], ['k-anim', 'Animations', 'classement'], ['podium', 'Podium et vidéo', 'classement'], ['historique', 'Historique', 'classement'], ['medailles', 'Médailles', 'classement'], ['u-players', 'Gestion', null, 'Élèves'], ['u-teams', 'Groupes', 'u-players'], ['u-compose', 'Composer les groupes', 'u-players'], ['p-challenges', 'Challenges', 'u-players'], ['comptes', 'Comptes et codes', 'u-players'], ['k-acces', 'Accès utilisateurs', 'u-players']]},
   {id: 'sante', label: 'Santé', short: 'Santé', pages: [['sante', 'Quiz et questionnaires', null, 'Quiz'], ['k-sensib', 'Kits de sensibilisation'], ['k-tests', 'Tests et statistiques', null, 'Questionnaires'], ['k-stats', 'Statistiques', 'k-tests']]},
   {id: 'admin', label: 'Administration', short: 'Admin.', pages: [['params', 'Réglages'], ['k-design', 'Design et logo'], ['programmes', 'Programmes scolaires'], ['sauv', 'Sauvegardes'], ['r-boutons', 'Boutons d’accès rapide'], ['rgpd', 'Données personnelles (RGPD)'], ['securite', 'Sécurité'], ['confid', 'Confidentialité'], ['k-dev', 'Développeur']]}
 );
@@ -7038,7 +7038,7 @@ document.addEventListener('click', async e => {
 SECTIONS.splice(0, SECTIONS.length,
   {id: 'home', label: 'Accueil', short: 'Accueil', pages: [['accueil', 'Accueil']]},
   {id: 'sed', label: 'Sédentarité', short: 'Sédentarité', pages: [['s-routines', 'Routines'], ['s-videos', 'Pauses actives'], ['s-jeux', 'Jeux contre la sédentarité'],
-    ['u-teams', 'Compteur de pas', null, 'Créer les équipes'], ['u-compose', 'Composer les équipes', 'u-teams'], ['p-challenges', 'Créer les challenges', 'u-teams'], ['p-composech', 'Composer les challenges', 'u-teams'], ['pas', 'Saisie des pas', 'u-teams'], ['k-feuilles', 'Importer les pas', 'u-teams'], ['classement', 'Résultats challenges', 'u-teams'], ['podium', 'Résultats animations', 'u-teams'], ['medailles', 'Classement médailles', 'u-teams']]},
+    ['u-teams', 'Compteur de pas', null, 'Créer les équipes'], ['u-compose', 'Composer les équipes', 'u-teams'], ['p-challenges', 'Créer les challenges', 'u-teams'], ['p-composech', 'Composer les challenges', 'u-teams'], ['pas', 'Saisie des pas', 'u-teams'], ['k-feuilles', 'Importer les pas', 'u-teams'], ['classement', 'Résultats challenges', 'u-teams'], ['k-anim', 'Animations', 'u-teams'], ['podium', 'Résultats animations', 'u-teams'], ['medailles', 'Classement médailles', 'u-teams']]},
   {id: 'apqs', label: 'APQ & sports', short: 'APQ & sports', pages: [['a-recre', 'Récrés actives'], ['a-apq', 'APQ'], ['a-sport', 'Sports'], ['seances', 'Générateur de séances', 'a-sport'], ['a-cycles', 'Cycles'], ['cycles', 'Planificateur de cycle', 'a-cycles'], ['srav', 'Savoir rouler à vélo', 'a-cycles']]},
   {id: 'prev', label: 'Prévention santé', short: 'Santé', pages: [['h-tests', 'Tests', null, 'Bibliothèque'], ['h-tests-imp', 'Import', 'h-tests'], ['h-tests-res', 'Résultats', 'h-tests'],
     ['h-nutri-q', 'Nutrition', null, 'Bibliothèque de quiz'], ['h-nutri-i', 'Import', 'h-nutri-q'], ['h-nutri-r', 'Résultats', 'h-nutri-q'], ['h-nutri', 'Fiches leçons', 'h-nutri-q'],
@@ -7130,7 +7130,7 @@ function applyFam(){
 render = (f => (...a) => { const r = f(...a); try { applyFam(); } catch(e){} return r; })(render);
 
 /* Compteur de pas : sous-onglets sur 3 lignes (gestion, saisie, résultats) */
-const STEP_ROWS3 = [['Gestion du challenge', ['u-teams', 'u-compose', 'p-challenges', 'p-composech']], ['Saisie', ['pas', 'k-feuilles']], ['Résultats', ['classement', 'podium', 'medailles']]];
+const STEP_ROWS3 = [['Gestion du challenge', ['u-teams', 'u-compose', 'p-challenges', 'p-composech']], ['Saisie', ['pas', 'k-feuilles']], ['Résultats', ['classement', 'k-anim', 'podium', 'medailles']]];
 pageStrip = (f => () => {
   if (studentMode()) return f();
   const all = STEP_ROWS3.flatMap(r => r[1]); if (!all.includes(ui.tab)) return f();
@@ -7181,16 +7181,14 @@ function viewLibrary(key, o){
   const chips = Object.entries(F).filter(([, v]) => v).map(([k, v]) => `<span class="fchip">${esc(k === 'type' ? LIB_TYPES[v] : k === 'mat' ? MAT_TAGS[v] : k === 'lieu' ? LIEUX[v] : k === 'dur' ? '≤ ' + v + ' min' : k === 'cyc' ? CYC_LBL[v] : k === 'disc' ? DISC_LBL[v] : k === 'sfam' ? SFAM_LBL[v] : v)}<button data-act="lb-unf" data-key="${key}" data-k="${k}" aria-label="Retirer ce filtre">×</button></span>`).join('');
   return `${o.intro ? `<p class="muted lbintro">${o.intro}</p>` : ''}
   <div class="lbbar" role="search"><input class="in lbq" type="search" data-lbq="${key}" placeholder="Rechercher une fiche…" value="${esc(z.q)}" aria-label="Rechercher">
-    ${typeSet.length > 1 ? `<select class="in" data-lbf="${key}" data-k="type" aria-label="Type">${opt('type', '', 'Tous les types')}${typeSet.map(t => opt('type', t, LIB_TYPES[t])).join('')}</select>` : ''}
-    <select class="in" data-lbf="${key}" data-k="niv" aria-label="Niveau de classe">${opt('niv', '', 'Tous niveaux')}${NIVS.map(n => opt('niv', n, n)).join('')}</select>
-    ${lieux.length > 1 ? `<select class="in" data-lbf="${key}" data-k="lieu" aria-label="Lieu">${opt('lieu', '', 'Tous lieux')}${lieux.map(l => opt('lieu', l, LIEUX[l] || l)).join('')}</select>` : ''}
-    <select class="in" data-lbf="${key}" data-k="dur" aria-label="Durée">${opt('dur', '', 'Toute durée')}${[5, 10, 20, 45].map(d => opt('dur', d, '≤ ' + d + ' min')).join('')}</select></div>
-  ${chips ? `<div class="fchips">${chips}<button class="link" data-act="lb-clear" data-key="${key}">Tout effacer</button></div>` : ''}
+  </div>
+  <div class="lbf">${[['type', 'Type', typeSet.length > 1 ? typeSet.map(t => [t, LIB_TYPES[t]]) : []], ['niv', 'Niveau', NIVS.map(n => [n, n])], ['lieu', 'Lieu', lieux.length > 1 ? lieux.map(l => [l, LIEUX[l] || l]) : []], ['dur', 'Durée', [5, 10, 20, 45].map(d => [d, '≤ ' + d + ' min'])]].filter(g => g[2].length).map(([k, nom, vals]) => `<div class="lbfg" role="group" aria-label="${nom}"><b>${nom}</b>${vals.map(([v, l]) => { const on = String(F[k] || '') === String(v); return `<button type="button" class="lbfc ${on ? 'on' : ''}" aria-pressed="${on}" data-act="lb-f" data-key="${key}" data-k="${k}" data-v="${esc(String(v))}">${esc(l)}${on ? ' <span aria-hidden="true">×</span>' : ''}</button>`; }).join('')}</div>`).join('')}</div>
+  ${chips ? `<div class="fchips"><button class="link" data-act="lb-clear" data-key="${key}">Tout effacer les filtres</button></div>` : ''}
   <p class="muted lbcount">${L.length} fiche${L.length > 1 ? 's' : ''}${all.some(x => !isValid(x.id)) ? ' · version de démonstration : 3 fiches par bibliothèque, à valider' : ''}</p>
-  <div class="lbwrap"><section class="lbbox lbres"><h3 class="lbbh">Résultats <small>${L.length}</small></h3><ul class="lblist" role="listbox" aria-label="Fiches">${L.map(it => { const ok = isValid(it.id); return `<li><button class="lbrow ${z.sel === it.id ? 'on' : ''} ${ok ? '' : 'nv'}" data-act="lb-sel" data-key="${key}" data-id="${it.id}" role="option" aria-selected="${z.sel === it.id}">
+  <div class="lbwrap ${o.solo ? 'solo' : ''}"><section class="lbbox lbres"><h3 class="lbbh">Résultats <small>${L.length}</small></h3><ul class="lblist" role="listbox" aria-label="Fiches">${L.map(it => { const ok = isValid(it.id); return `<li><button class="lbrow ${z.sel === it.id ? 'on' : ''} ${ok ? '' : 'nv'}" data-act="lb-sel" data-key="${key}" data-id="${it.id}" role="option" aria-selected="${z.sel === it.id}">
       <span class="lbtop"><strong>${esc(it.t)}</strong>${ok ? '<span class="vok">Validée</span>' : '<span class="vno">Non validée</span>'}</span><span class="lbres">${esc(it.resume || '')}</span>
-      <span class="ktags"><span class="tag">${esc(LIB_TYPES[it.type])}</span>${(it.cyc || []).map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}${it.min ? `<span class="tag">${it.min} min</span>` : ''}${offList().includes(it.id) ? '<span class="tag off">hors ligne</span>' : ''}</span></button></li>`; }).join('') || '<li class="empty"><strong>Aucune fiche</strong>Changez la recherche ou les filtres.</li>'}</ul></section>
-  <section class="lbbox lbdetail"><h3 class="lbbh">Aperçu de la fiche</h3>${sel ? libDetail(sel) : '<p class="muted">Choisissez une fiche dans la liste.</p>'}</section></div>`;
+      <span class="ktags"><span class="tag">${esc(LIB_TYPES[it.type])}</span>${(it.cyc || []).map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}${it.min ? `<span class="tag">${it.min} min</span>` : ''}${offList().includes(it.id) ? '<span class="tag off">hors ligne</span>' : ''}</span></button>${o.solo && F2_TYPES.includes(it.type) ? `<div class="row lbsolo">${it.type === 'jsed' || it.dia ? `<button class="btn gold sm" data-act="dia-open" data-id="${it.id}">▶ Lancer le diaporama</button>` : ''}<a class="btn ghost sm" href="${esc(f2path(it, 'pdf'))}" download target="_blank" rel="noopener">PDF</a><a class="btn ghost sm" href="${esc(f2path(it, 'odp'))}" download>Impress</a></div>` : ''}</li>`; }).join('') || '<li class="empty"><strong>Aucune fiche</strong>Changez la recherche ou les filtres.</li>'}</ul></section>
+  ${o.solo ? '' : `<section class="lbbox lbdetail"><h3 class="lbbh">Aperçu de la fiche</h3>${sel ? libDetail(sel) : '<p class="muted">Choisissez une fiche dans la liste.</p>'}</section>`}</div>`;
 }
 function libDetail(it){
   const ok = isValid(it.id), saved = offList().includes(it.id);
@@ -7225,6 +7223,7 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t) return; const d = t.dataset;
   switch (d.act){
     case 'lb-sel': ui.lb[d.key].sel = d.id; render(); if (innerWidth < 900){ const el = document.querySelector('.lbdetail'); if (el) el.scrollIntoView({behavior: 'smooth'}); } break;
+    case 'lb-f': { const f = ui.lb[d.key].f; f[d.k] = String(f[d.k] || '') === d.v ? '' : d.v; render(); break; }
     case 'lb-unf': ui.lb[d.key].f[d.k] = ''; render(); break;
     case 'lb-clear': ui.lb[d.key].f = {}; ui.lb[d.key].q = ''; render(); break;
     case 'lb-word': { const it = libItem(d.id); await downloadBlob(fileSlug(it.t) + '.docx', await ficheDocx(it)); break; }
@@ -7756,7 +7755,7 @@ document.addEventListener('keydown', e => { if (!ui.dia) return;
   else if (e.key === 'Enter'){ e.preventDefault(); diaNextEx(); }
   else if (e.key === 'ArrowRight') diaStep(1); else if (e.key === 'ArrowLeft') diaStep(-1); });
 Object.assign(KIT_VIEWS, {
-  's-jeux': () => viewLibrary('s-jeux', {types: ['jsed'], intro: 'Jeux de 2 minutes à faire en classe pour se lever et bouger. Chaque jeu se lance en <b>diaporama</b> : nom du jeu, consigne et chronomètre, à projeter au tableau.'}),
+  's-jeux': () => viewLibrary('s-jeux', {solo: true, types: ['jsed'], intro: 'Jeux de 2 minutes à faire en classe pour se lever et bouger. Chaque jeu se lance en <b>diaporama</b> : nom du jeu, consigne et chronomètre, à projeter au tableau.'}),
   's-videos': () => `<p class="muted lbintro">Bibliothèque de vidéos routine : pauses actives à projeter en classe, filtrées par durée.</p>${apqVideosView()}`
 });
 
@@ -8140,7 +8139,7 @@ setTimeout(loadValid, 300);
 /* bibliothèques : vues */
 Object.assign(KIT_VIEWS, {
   's-routines': () => viewLibrary('s-routines', {types: ['routine'], intro: 'Routines et pauses actives de 2 à 5 minutes, à faire en classe.'}),
-  'a-recre': () => viewLibrary('seances', {types: ['recre', 'apq', 'sport'], preset: {f: {type: 'recre'}}, intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport. Le filtre « Type » change de sous-famille.'}),
+  'a-recre': () => viewLibrary('seances', {solo: true, types: ['recre', 'apq', 'sport'], preset: {f: {type: 'recre'}}, intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport. Le filtre « Type » change de sous-famille.'}),
   'a-apq': () => viewLibrary('seances', {types: ['recre', 'apq', 'sport'], intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport.'}),
   'a-sport': () => viewLibrary('seances', {types: ['recre', 'apq', 'sport'], intro: 'Bibliothèque des séances : récrés actives, séances APQ et séances sport.'}),
   'a-cycles': () => viewLibrary('cycles', {types: ['cycle'], intro: 'Cycles complets : progression de séances, situation de référence et évaluation.'}),
@@ -8690,6 +8689,43 @@ document.addEventListener('drop', e => {
 /* ---------- Démarrage ---------- */
 /* Crochet de rendu hors ligne (utilisé pour fabriquer les vidéos côté serveur) */
 window.__oiscl = {mods: () => ({EXOS, generateSheet, generateSession, ACTIVITES, FAMILLES, filterActs, MATERIEL, schemaSVG, FIG}), VW, VH, SCENES, drawVideoFrame, podiumItems, ui, makeEvents, preloadLogos, load: d => { state = normalize(d); }};
+/* compteur de pas : 4 animations par équipe (classement, tour du monde, premier à X pas, barre des 5 000) */
+ui.ka = {k: 'classement', cible: 100000};
+function kaTeams(){ return allTeamTotals().slice().sort((a, b) => b.total - a.total); }
+/* jour où chaque équipe atteint la cible */
+function kaReach(t, cible){
+  const jours = {}; state.players.filter(p => inTeam(p, t.id)).forEach(p => { for (const [d, n] of Object.entries(state.steps[p.id] || {})) jours[d] = (jours[d] || 0) + n; });
+  let cum = 0; for (const d of Object.keys(jours).sort()){ cum += jours[d]; if (cum >= cible) return d; } return '';
+}
+function viewKAnim(){
+  const K = [['classement', 'Classement simple'], ['monde', 'Tour du monde'], ['premier', 'Premier à ' + fi(ui.ka.cible) + ' pas'], ['barre', 'Barre des 5 000']], k = ui.ka.k, T = kaTeams();
+  const nav = `<div class="seg kanav" role="group" aria-label="Animation">${K.map(([v, l]) => `<button data-act="ka" data-v="${v}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
+  if (!T.length) return nav + '<p class="muted">Créez d’abord des équipes, composez-les puis saisissez les pas.</p>';
+  const max = Math.max(1, ...T.map(x => x.total));
+  const ligne = (x, i, pct, droite, sous) => `<li class="karow"><span class="kapos">${i + 1}</span><div class="kamid"><b>${esc(x.t.name)}</b><div class="kabar"><i style="width:${Math.max(2, Math.min(100, pct))}%;background:${x.t.color};animation-delay:${i * 0.15}s"></i></div>${sous ? `<small class="muted">${sous}</small>` : ''}</div><strong>${droite}</strong></li>`;
+  let body = '';
+  if (k === 'classement') body = `<ol class="kalist">${T.map((x, i) => ligne(x, i, x.total * 100 / max, fi(x.total) + ' pas')).join('')}</ol>`;
+  if (k === 'monde') body = `${T.map(x => worldBar(x)).join('')}<p><button class="btn gold" data-act="ka-monde">▶ Voir l’animation sur le planisphère</button></p>`;
+  if (k === 'premier'){
+    const L = T.map(x => ({...x, d: kaReach(x.t, ui.ka.cible)})).sort((a, b) => (a.d || '9999') < (b.d || '9999') ? -1 : (a.d || '9999') > (b.d || '9999') ? 1 : b.total - a.total);
+    body = `<label class="fl2">Nombre de pas à atteindre <input class="in num" type="number" min="1000" step="1000" data-kac value="${ui.ka.cible}" style="max-width:160px"></label>
+      ${L[0].d ? `<p class="kawin">🏁 ${esc(L[0].t.name)} : première équipe à ${fi(ui.ka.cible)} pas, le ${L[0].d.split('-').reverse().join('/')}.</p>` : '<p class="muted">Aucune équipe n’a encore atteint la cible.</p>'}
+      <ol class="kalist">${L.map((x, i) => ligne(x, i, x.total * 100 / ui.ka.cible, x.d ? '✓ ' + x.d.split('-').reverse().join('/') : fi(Math.max(0, ui.ka.cible - x.total)) + ' pas restants', fi(x.total) + ' pas')).join('')}</ol>`;
+  }
+  if (k === 'barre'){
+    const pts = x => Math.floor(x.total / 5000), m = Math.max(1, ...T.map(pts));
+    body = `<p class="muted">Chaque tranche de 5 000 pas faite par l’équipe rapporte 1 point.</p><ol class="kalist">${T.map((x, i) => ligne(x, i, pts(x) * 100 / m, pts(x) + ' point' + (pts(x) > 1 ? 's' : ''), `${fi(x.total)} pas · ${fi(5000 - x.total % 5000)} pas avant le prochain point`)).join('')}</ol>`;
+  }
+  return nav + body;
+}
+KIT_VIEWS['k-anim'] = viewKAnim;
+ALLOW.referent.push('k-anim'); ALLOW.lecteur.push('k-anim');
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-act="ka"], [data-act="ka-monde"]'); if (!b) return;
+  if (b.dataset.act === 'ka') ui.ka.k = b.dataset.v; else { ui.pod.anim = 'monde'; ui.pod.scope = 'teams'; go('podium'); return; }
+  render();
+});
+document.addEventListener('change', e => { if (e.target && e.target.dataset && 'kac' in e.target.dataset){ ui.ka.cible = Math.max(1000, Math.round(+e.target.value) || 100000); render(); } });
 (async function boot(){
   const h = (location.hash || '').replace('#','');
   if (ALL_PAGES.includes(h)) ui.tab = h; else if (h === 'equipes') ui.tab = 'u-players';

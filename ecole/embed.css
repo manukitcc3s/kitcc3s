@@ -1,6 +1,26 @@
 /* le menu, l'identité et les réglages sont ceux du Kit 3S */
 #side,#userbar,#status,#kitver,.topbar,.botnav{display:none!important}
 #app{display:block!important}
+.lbwrap.solo{grid-template-columns:1fr!important}
+.lbwrap.solo .lblist{max-height:none!important;overflow:visible!important}
+.lbwrap.solo .lbrow{cursor:default}
+.lbsolo{gap:8px;margin:6px 0 12px}
+.lbf{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.lbfg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lbfg>b{font-size:13px;min-width:58px}
+.lbfc{font:inherit;font-size:13px;border:1px solid #c7d0da;background:#fff;color:#1f2a36;border-radius:999px;padding:5px 12px;cursor:pointer}
+.lbfc.on{background:#1e4fd8;border-color:#1e4fd8;color:#fff;font-weight:600}
+.lbfc span{margin-left:4px;font-size:15px}
+
+.kanav{display:flex;flex-wrap:wrap;margin-bottom:14px}
+.kalist{list-style:none;margin:10px 0;padding:0}
+.karow{display:flex;gap:12px;align-items:center;margin:10px 0}
+.kapos{font-size:22px;font-weight:700;width:30px;text-align:center}
+.kamid{flex:1}
+.kabar{height:18px;border-radius:9px;background:#e3e9f0;overflow:hidden}
+.kabar i{display:block;height:100%;border-radius:9px;animation:kagrow 1.6s ease-out both}
+@keyframes kagrow{from{width:0}}
+.kawin{font-size:20px;font-weight:700}
 
 .top,.pstrip,.pstrip3,html body #app #subtabs.tabs,html body #subtabs.tabs.tabs{display:none!important}
 #app.framed #view{border-top-left-radius:16px;border-top-right-radius:16px}
