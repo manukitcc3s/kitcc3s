@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-cLYKfeXIhNpV2ZGFt7a9F1vwBD93E1S6FMRIlL/vLuM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-l/7HWNNu/fGP4ftU1aQeMPEAOrM8G6aMaTEeX95OxLI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2178,21 +2178,12 @@ html body .botnav button.on .sic{background:var(--fam)!important;color:#fff!impo
 .k3frame .k3famtx{padding:4px 6px;background:var(--fam);border:0;align-items:center;text-align:center}
 .k3frame .k3famtx b{font-size:14px;color:#fff}
 .k3frame .k3famtx small{display:none}
-.k3quick{display:flex;flex-wrap:wrap;gap:10px 14px}
-.k3quick h2{flex-basis:100%;margin:0}
-.k3qg h3{margin:0 0 5px;font-size:13px;color:var(--fam)}
-.k3qv{display:flex;flex-wrap:wrap;gap:8px}
-.k3mini{width:98px;height:84px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid var(--fam);border-radius:12px;background:#fff;padding:0;cursor:pointer;font:inherit;transition:transform .15s}
-.k3mini:hover{transform:translateY(-2px)}
-.k3mini .k3scene{position:absolute;top:0;left:0;width:100%;height:52px}
-.k3mini span{position:relative;height:34px;display:flex;align-items:center;justify-content:center;padding:0 2px;background:var(--fam);color:#fff;font-size:10.5px;font-weight:700;line-height:1.1;text-align:center}
 #app .hubtile.art,#r3box .hubtile.art,.hubtile.art{min-height:132px;border:3px solid var(--fam);border-radius:14px}
 .hubtile.art .k3scene{height:calc(100% - 34px)}
 .hubtile.art b{background:var(--fam) !important;color:#fff !important;font-size:14px !important;padding:7px 8px !important;text-align:center}
 .hubtile.art small{display:none}
 html body .hubgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-@media (prefers-reduced-motion:reduce){.k3mini{transition:none}}
-@media (max-width:600px){.k3frame .k3fams{flex-wrap:wrap;gap:6px}.k3frame .k3fam{flex:1 1 30%;height:92px}.k3frame .k3famtx b{font-size:12px}.k3frame .k3story{flex:0 0 80px}.k3frame .k3story .k3scene{width:56px;height:56px}.k3frame .k3story::before{top:28px}.k3qv{gap:6px}.k3mini{width:calc((100vw - 76px)/3);height:82px}.k3mini .k3scene{height:52px}.k3mini span{font-size:10.5px;height:30px}html body .hubgrid{grid-template-columns:1fr 1fr 1fr;gap:6px}#app .hubtile.art,#r3box .hubtile.art,.hubtile.art{min-height:108px}.hubtile.art b{font-size:11.5px !important;padding:5px 3px !important}}
+@media (max-width:600px){.k3frame .k3fams{flex-wrap:wrap;gap:6px}.k3frame .k3fam{flex:1 1 30%;height:92px}.k3frame .k3famtx b{font-size:12px}.k3frame .k3story{flex:0 0 80px}.k3frame .k3story .k3scene{width:56px;height:56px}.k3frame .k3story::before{top:28px}html body .hubgrid{grid-template-columns:1fr 1fr 1fr;gap:6px}#app .hubtile.art,#r3box .hubtile.art,.hubtile.art{min-height:108px}.hubtile.art b{font-size:11.5px !important;padding:5px 3px !important}}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -13624,7 +13615,7 @@ function k3HomeBar(){
   if (!stories && !cards) return;
   const side = fams.includes('defi') ? k3RankHTML() : '';
   const el = document.createElement('div'); el.id = 'k3homebar'; el.className = 'k3feedhead' + (side ? ' two' : '');
-  el.innerHTML = `<div class="k3fmain"><h1>Aujourd’hui, on bouge</h1>${stories}<section class="k3frame" aria-label="Rubriques"><div class="k3fams">${cards}</div></section><section class="k3frame k3quick" aria-label="Accès rapides"><h2>Accès rapides</h2>${fams.map(g => `<div class="k3qg f-${g}"><h3>${K3G[g][0].replace(/&/g, '&amp;')}</h3><div class="k3qv">${k3Allowed(g).map(t => `<button type="button" class="k3mini" ${t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`}>${ART.svg(k3SceneKey(t[1], t[3]))}<span>${t[1]}</span></button>`).join('')}</div></div>`).join('')}</section></div>${side}`;
+  el.innerHTML = `<div class="k3fmain"><h1>Aujourd’hui, on bouge</h1>${stories}<section class="k3frame" aria-label="Rubriques"><div class="k3fams">${cards}</div></section></div>${side}`;
   host.prepend(el);
 }
 
