@@ -5530,11 +5530,11 @@ function openVideo(id){
 }
 function closeVideo(){ document.querySelectorAll('.vplayer').forEach(x => { const vd = x.querySelector('video'); if (vd) vd.pause(); x.remove(); }); }
 ui.vf = {d: 'all', m: 'all'};
-APQ_LIB.forEach(v => { if (v.m !== 'cat') v.s = v.s.map(k => ({gainage: 'arbre', grimpeur: 'genoucoude'}[k] || k)); });
+APQ_LIB.forEach(v => { if (v.m !== 'cat') v.s = v.s.map(k => ({gainage: 'arbre', grimpeur: 'genoucoude', chaise: 'pointes', soleil: 'etirement'}[k] || k)); });
 function apqCatalogue(){
   const f = ui.vf, list = APQ_LIB.filter(v => v.m !== 'cat' && (f.d === 'all' || (f.d === 'long' ? v.d > 450 : v.d === +f.d) || (v.m === 'cat' && f.m === 'cat')) && (f.m === 'all' || v.m === f.m));
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="vf" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k]) === String(v)}">${l}</button>`).join('')}</div>`;
-  return `<section class="panel"><h2>Vidéos APQ avec Pep</h2><p class="muted" style="margin:0 0 12px">Des vidéos créées pour l’application : Pep montre chaque exercice (30 secondes), la consigne s’affiche en sous-titre, un compte à rebours et une musique originale libre de droits accompagnent la classe.</p>
+  return `<section class="panel"><h2>Vidéos avec Pep</h2><p class="muted" style="margin:0 0 12px">Lancer la vidéo devant la classe (ou devant un enfant qui se met devant la classe en mode miroir). Les autres enfants n’ont plus qu’à suivre.</p>
     <div class="row" style="gap:14px;margin-bottom:14px"><span class="vflt"><b>Durée</b>${seg('d', [['all', 'Toutes'], [300, '5 min'], [450, '7 min 30'], ['long', 'Plus longues']])}</span></div>
     <div class="vgrid">${list.map(v => { const today = [apqDaily('matin', v.d), apqDaily('aprem', v.d)].some(x => x && x.id === v.id);
       return `<article class="vcard"><button class="vposter" data-act="vp-open" data-id="${v.id}" aria-label="Lire ${esc(v.t)}"><img src="../videos/${v.id}.jpg" alt="" loading="lazy"><span class="vplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="vdur">${DUR_LBL[v.d]}</span></button>
@@ -5606,7 +5606,7 @@ MOM_LBL.cat = 'Catalogue'; DUR_LBL[464] = '7 min 44';
 ui.pc = 'cp';
 function pepCatalog(){
   const list = ui.pc === 'mat' ? CAT_MAT.map(([k, n, c]) => ({k, n, c})) : CAT_CP.map(k => ({k, n: FIG.EX[k].n, c: FIG.EX[k].c}));
-  return `<section class="panel"><div class="qhead"><h2>Tous les exercices de Pep</h2><div class="seg" role="group"><button data-act="pc" data-v="cp" aria-pressed="${ui.pc === 'cp'}">CP à 3e (50)</button><button data-act="pc" data-v="mat" aria-pressed="${ui.pc === 'mat'}">Maternelle (50)</button></div></div>
+  return `<section class="panel"><div class="qhead"><h2>Tous les exercices de Pep</h2><div class="seg" role="group"><button data-act="pc" data-v="cp" aria-pressed="${ui.pc === 'cp'}">CP à 3e (${CAT_CP.length})</button><button data-act="pc" data-v="mat" aria-pressed="${ui.pc === 'mat'}">Maternelle (${CAT_MAT.length})</button></div></div>
     <p class="muted" style="margin:0 0 12px">Mêmes numéros que dans la vidéo « Tous les exercices ». Note les numéros à garder pour composer les vidéos de 5 min et de 7 min 30.</p>
     <div class="pepgrid">${list.map((x, i) => `<figure class="pepcard"><span class="pepnum">${i + 1}</span><div class="pep-live" data-k="${x.k}">${FIG.svg(x.k, 0, {w: 300, h: 300})}</div><figcaption><strong>${esc(x.n)}</strong><small>${esc(x.c)}</small></figcaption></figure>`).join('')}</div></section>`;
 }
@@ -6768,6 +6768,7 @@ document.addEventListener('click', async e => {
         else if (it.kind === 'r'){ const Qz = libItem(it.meta.quiz), a = it.ans.map(x => x.v); state.prog.quizres = (state.prog.quizres || []).filter(r => r.sid !== it.id).concat([Object.assign({sid: it.id, quiz: it.meta.quiz, g: it.meta.g || '', n: it.meta.n, d: it.meta.d, a, score: Qz ? a.filter((v, i) => Qz.qs[i] && v === Qz.qs[i].a).length : 0}, it.meta.pid ? {pid: it.meta.pid} : {})]); nq++; }
         else if (it.kind === 'm'){ state.prog.mesures = (state.prog.mesures || []).filter(r => r.sid !== it.id).concat([(() => { const rr = it.rows.filter(r => r.val != null); return Object.assign({sid: it.id, test: it.meta.test, g: it.meta.g || '', d: it.meta.d, vals: rr.map(r => r.val)}, rr.some(r => r.pid) ? {p: rr.map(r => r.pid || null)} : {}); })()]); nq++; }
         else { it.rows.forEach(r => { if (r.val != null && pById(r.pid) && allowedPlayer(pById(r.pid))) setSteps(r.pid, it.meta.d, r.val); }); const L = ladReg(); L.read = (L.read || []).concat([it.id]).slice(-3000); np++; }
+        if (it.kind === 'r'){ ui.hq.quiz = it.meta.quiz; ui.hq.quizPicked = true; ui.hq.cg = ''; }
         it.saved = true; }
       touch(); z.msg = `${nq + np} feuille(s) enregistrée(s).`; render(); break; }
     case 'lad-csv': await downloadBlob('statistiques-' + fileSlug(QUESTIONNAIRES[z.sq].t) + '.csv', new Blob([csvTests()], {type: 'text/csv'})); break;
@@ -7553,7 +7554,7 @@ function viewCompil(th, mode){
   <label class="fl2">Groupe<select class="in" data-hqk="cg"><option value="">Tous</option>${groups.map(g => `<option value="${esc(g || '__none')}" ${z.cg === (g || '__none') ? 'selected' : ''}>${esc(g || 'Sans groupe')}</option>`).join('')}</select></label></div>
   ${RG.length && Qz ? `<div class="kpis"><div class="kpi" style="--c:#14A38B"><b>${RG.length}</b><span>fiches lues</span></div><div class="kpi" style="--c:#1E4FD8"><b>${avg.toFixed(1)} / ${Qz.qs.length}</b><span>score moyen</span></div><div class="kpi" style="--c:#F5B700"><b>${Math.round(RG.filter(r => r.score >= Qz.qs.length / 2).length / RG.length * 100)} %</b><span>au moins la moitié juste</span></div></div>
   ${Qz.qs.map((q, i) => { const v = RG.filter(r => r.a[i] != null), ok = v.filter(r => r.a[i] === q.a).length, p = v.length ? Math.round(ok / v.length * 100) : 0; return `<div class="sbar"><span class="sl">${i + 1}. ${esc(q.q.length > 60 ? q.q.slice(0, 58) + '…' : q.q)}</span><span class="st"><i style="width:${p}%;background:${p >= 70 ? '#14A38B' : p >= 40 ? '#F5B700' : '#E5486B'}"></i></span><span class="sv">${p} % juste</span></div>`; }).join('')}
-  ${RG.some(r => r.pid) ? `<h3>Résultats par élève</h3><table class="tbl"><tr><th>Élève</th><th>Groupe</th><th>Date</th><th>Score</th></tr>${RG.filter(r => r.pid).sort((a, b) => byName(pName(a.pid), pName(b.pid))).map(r => `<tr><td>${esc(pName(r.pid) || 'élève supprimé')}</td><td>${esc(r.g)}</td><td>${r.d.split('-').reverse().join('/')}</td><td><b>${r.score}</b> / ${Qz.qs.length}</td></tr>`).join('')}</table>` : ''}
+  ${corrTable()}
   <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="hq-csv">Export détaillé (CSV)</button></div>` : '<div class="empty"><strong>Aucune fiche lue pour ce quiz</strong>Ajoutez des photos de fiches réponses ci-dessus.</div>'}</section>`;
 }
 function csvQuiz(){
@@ -7757,7 +7758,7 @@ document.addEventListener('keydown', e => { if (!ui.dia) return;
   else if (e.key === 'ArrowRight') diaStep(1); else if (e.key === 'ArrowLeft') diaStep(-1); });
 Object.assign(KIT_VIEWS, {
   's-jeux': () => viewLibrary('s-jeux', {solo: true, types: ['jsed'], intro: 'Jeux de 2 minutes à faire en classe pour se lever et bouger. Chaque jeu se lance en <b>diaporama</b> : nom du jeu, consigne et chronomètre, à projeter au tableau.'}),
-  's-videos': () => `<p class="muted lbintro">Bibliothèque de vidéos routine : pauses actives à projeter en classe, filtrées par durée.</p>${apqVideosView()}`
+  's-videos': () => `${apqVideosView()}`
 });
 
 /* =====================================================================
@@ -8787,6 +8788,101 @@ document.addEventListener('click', e => {
   render();
 });
 document.addEventListener('change', e => { if (e.target && e.target.dataset && 'kac' in e.target.dataset){ ui.ka.cible = Math.max(1000, Math.round(+e.target.value) || 100000); render(); } });
+const K3REF = ['Burpee', 'Pompes', 'Gainage', 'Le pont', 'Le vélo', 'Superman', 'La chaise', 'Tir au but', 'Le grimpeur', 'Le guerrier', 'Le grand soleil', 'Ciseaux de jambes', 'Relevés de buste', 'Étirement des bras', 'Pompes contre le mur', 'Le chien tête en bas', 'Coups de pied arrière', 'Étirement des mollets'];
+for (let i = CAT_CP.length; i--;) if (K3REF.includes(FIG.EX[CAT_CP[i]].n)) CAT_CP.splice(i, 1);
+for (let i = CAT_MAT.length; i--;) if (K3REF.includes(CAT_MAT[i][1])) CAT_MAT.splice(i, 1);
+/* ===== résultats des quiz : tableau nom, prénom, résultat et fiches corrigées (PDF, ODT) ===== */
+function corrName(r){
+  const full = String(pName(r.pid) || '').trim();
+  if (!full) return r.pid ? ['élève supprimé', ''] : ['Feuille n° ' + (r.n || '?'), ''];
+  const w = full.split(/\s+/); if (w.length < 2) return ['', full];
+  const up = x => x.length > 1 && x === x.toLocaleUpperCase('fr') && x !== x.toLocaleLowerCase('fr');
+  if (w.some(up) && !w.every(up)) return [w.filter(up).join(' '), w.filter(x => !up(x)).join(' ')];
+  return [w.slice(1).join(' '), w[0]];
+}
+function corrData(){
+  const z = ui.hq, Qz = libItem(z.quiz);
+  const R = ((state.prog && state.prog.quizres) || []).filter(r => r.quiz === z.quiz && (!z.cg || r.g === (z.cg === '__none' ? '' : z.cg)));
+  const rows = R.map(r => { const [nom, prenom] = corrName(r); return {r, nom, prenom, score: Qz.qs.filter((q, i) => r.a[i] === q.a).length}; })
+    .sort((a, b) => byName(a.nom, b.nom) || byName(a.prenom, b.prenom));
+  return {Qz, rows, n: Qz.qs.length};
+}
+const corrDate = d => d ? d.split('-').reverse().join('/') : '';
+function corrTable(){
+  const {rows, n} = corrData(); if (!rows.length) return '';
+  return `<h3>Tableau des résultats</h3><table class="tbl corrtb"><tr><th>Nom</th><th>Prénom</th><th>Groupe</th><th>Date</th><th>Résultat</th></tr>${rows.map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.prenom)}</td><td>${esc(x.r.g)}</td><td>${corrDate(x.r.d)}</td><td><b>${x.score}</b> / ${n}</td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:10px"><button class="btn gold" data-act="corr-pdf">Fiches corrigées (PDF)</button><button class="btn gold" data-act="corr-odt">Fiches corrigées (ODT)</button></div><p class="muted" style="font-size:12.5px">Réponse fausse : case cochée et texte barrés. Bonne réponse : en rouge.</p>`;
+}
+function corrPdf(){
+  const {Qz, rows, n} = corrData(), RED = '0.8 0 0', pages = []; let o, y;
+  const page = () => { o = []; pages.push(o); y = 52; };
+  const line = (x1, y1, x2, y2, col, w) => o.push(`${col} RG ${w || 1} w ${pdfNum(x1)} ${pdfNum(PH - y1)} m ${pdfNum(x2)} ${pdfNum(PH - y2)} l S`);
+  const text = (x, str, size, bold, col, maxW, step) => pdfWrap(str, size, maxW, bold).map(l => { o.push(PD.txt(x, y, size, bold, l, col)); const s = {w: pdfW(l, size, bold), y}; y += step; return s; });
+  page(); text(48, 'Résultats : ' + Qz.t, 16, true, '0 0 0', PW - 96, 20); y += 10;
+  const head = () => { [[48, 'Nom'], [230, 'Prénom'], [390, 'Groupe'], [500, 'Résultat']].forEach(([x, t]) => o.push(PD.txt(x, y, 10.5, true, t))); line(48, y + 5, PW - 48, y + 5, '0.4 0.4 0.4'); y += 20; };
+  head();
+  rows.forEach(x => { if (y > PH - 60){ page(); head(); } [[48, x.nom.slice(0, 32)], [230, x.prenom.slice(0, 28)], [390, x.r.g.slice(0, 18)], [500, x.score + ' / ' + n]].forEach(([px, t]) => o.push(PD.txt(px, y, 10.5, false, t))); y += 17; });
+  rows.forEach(x => {
+    page();
+    text(48, Qz.t + ' : fiche corrigée', 14, true, '0 0 0', PW - 96, 18);
+    text(48, `Nom : ${x.nom}    Prénom : ${x.prenom}${x.r.g ? '    Groupe : ' + x.r.g : ''}    Résultat : ${x.score} / ${n}`, 11, false, '0 0 0', PW - 96, 15); y += 8;
+    Qz.qs.forEach((q, i) => {
+      if (y > PH - 60 - q.c.length * 15) page();
+      text(48, (i + 1) + '. ' + q.q, 11, true, '0 0 0', PW - 96, 14);
+      q.c.forEach((c, j) => {
+        const mine = x.r.a[i] === j, good = q.a === j, wrong = mine && !good;
+        o.push(`${good ? RED : '0 0 0'} RG 0.9 w ` + PD.rect(62, y - 8.5, 9, 9, false));
+        if (mine){ line(63.5, y - 7, 69.5, y - 1, good ? RED : '0 0 0', 1.4); line(69.5, y - 7, 63.5, y - 1, good ? RED : '0 0 0', 1.4); }
+        if (wrong) line(58, y + 2.5, 75, y - 11, '0 0 0', 1.6);
+        const ls = text(78, ABCD[j] + '.  ' + c, 10.5, good, good ? RED : '0 0 0', PW - 130, 13);
+        if (wrong) ls.forEach(s => line(78, s.y - 3.5, 78 + s.w, s.y - 3.5, '0 0 0', 1));
+        y += 1.5;
+      });
+      if (x.r.a[i] == null){ o.push(PD.txt(78, y, 9, false, 'Sans réponse', '0.4 0.4 0.4')); y += 12; }
+      y += 7;
+    });
+  });
+  return makePdf(pages);
+}
+function corrZip(files){
+  const enc = new TextEncoder(), T = Array.from({length: 256}, (_, k) => { let c = k; for (let i = 0; i < 8; i++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = u => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const parts = [], dir = []; let off = 0;
+  const rec = (size, f) => { const b = new Uint8Array(size), d = new DataView(b.buffer); f((p, v) => d.setUint16(p, v, true), (p, v) => d.setUint32(p, v, true)); return b; };
+  files.forEach(([name, data]) => { const nm = enc.encode(name), u = enc.encode(data), c = crc(u);
+    dir.push(rec(46, (s, l) => { l(0, 0x02014b50); s(4, 20); s(6, 20); s(14, 0x21); l(16, c); l(20, u.length); l(24, u.length); s(28, nm.length); l(42, off); }), nm);
+    parts.push(rec(30, (s, l) => { l(0, 0x04034b50); s(4, 20); s(12, 0x21); l(14, c); l(18, u.length); l(22, u.length); s(26, nm.length); }), nm, u); off += 30 + nm.length + u.length; });
+  const size = dir.reduce((a, x) => a + x.length, 0);
+  parts.push(...dir, rec(22, (s, l) => { l(0, 0x06054b50); s(8, files.length); s(10, files.length); l(12, size); l(16, off); }));
+  return new Blob(parts, {type: 'application/vnd.oasis.opendocument.text'});
+}
+function corrOdt(){
+  const {Qz, rows, n} = corrData(), X = s => String(s).replace(/[<>&"]/g, c => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;'}[c]));
+  const p = (st, t) => `<text:p text:style-name="${st}">${t}</text:p>`, cell = (st, t) => `<table:table-cell table:style-name="C">${p(st, X(t))}</table:table-cell>`;
+  let body = p('H', X('Résultats : ' + Qz.t)) + `<table:table table:name="Resultats"><table:table-column table:number-columns-repeated="4"/><table:table-row>${['Nom', 'Prénom', 'Groupe', 'Résultat'].map(t => cell('B', t)).join('')}</table:table-row>${rows.map(x => `<table:table-row>${[x.nom, x.prenom, x.r.g, x.score + ' / ' + n].map(t => cell('N', t)).join('')}</table:table-row>`).join('')}</table:table>`;
+  rows.forEach(x => {
+    body += p('NP', X(Qz.t + ' : fiche corrigée')) + p('N', X(`Nom : ${x.nom}    Prénom : ${x.prenom}${x.r.g ? '    Groupe : ' + x.r.g : ''}    Résultat : ${x.score} / ${n}`));
+    Qz.qs.forEach((q, i) => {
+      body += p('Q', X((i + 1) + '. ' + q.q));
+      q.c.forEach((c, j) => {
+        const mine = x.r.a[i] === j, good = q.a === j, wrong = mine && !good;
+        const t = X(ABCD[j] + '. ' + c);
+        body += p('A', wrong ? `<text:span text:style-name="S">☒ ${t}</text:span>` : good ? `<text:span text:style-name="R">${mine ? '☒' : '☐'} ${t}</text:span>` : '☐ ' + t);
+      });
+      if (x.r.a[i] == null) body += p('A', 'Sans réponse');
+    });
+  });
+  const NS = ['office', 'style', 'text', 'table'].map(k => `xmlns:${k}="urn:oasis:names:tc:opendocument:xmlns:${k}:1.0"`).join(' ') + ' xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"';
+  const ps = (name, para, text) => `<style:style style:name="${name}" style:family="paragraph"><style:paragraph-properties ${para}/><style:text-properties ${text.includes('font-size') ? '' : 'fo:font-size="11pt"'} ${text}/></style:style>`;
+  const content = `<?xml version="1.0" encoding="UTF-8"?><office:document-content ${NS} office:version="1.2"><office:automatic-styles>${ps('N', '', '')}${ps('B', '', 'fo:font-weight="bold"')}${ps('H', 'fo:margin-bottom="0.3cm"', 'fo:font-weight="bold" fo:font-size="15pt"')}${ps('NP', 'fo:break-before="page" fo:margin-bottom="0.2cm"', 'fo:font-weight="bold" fo:font-size="14pt"')}${ps('Q', 'fo:margin-top="0.25cm" fo:keep-with-next="always"', 'fo:font-weight="bold"')}${ps('A', 'fo:margin-left="0.6cm" fo:keep-with-next="auto"', '')}<style:style style:name="S" style:family="text"><style:text-properties style:text-line-through-style="solid" style:text-line-through-type="single"/></style:style><style:style style:name="R" style:family="text"><style:text-properties fo:color="#cc0000" fo:font-weight="bold"/></style:style><style:style style:name="C" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #888888" fo:padding="0.1cm"/></style:style></office:automatic-styles><office:body><office:text>${body}</office:text></office:body></office:document-content>`;
+  const manifest = `<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>`;
+  return corrZip([['mimetype', 'application/vnd.oasis.opendocument.text'], ['content.xml', content], ['META-INF/manifest.xml', manifest]]);
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest && e.target.closest('[data-act="corr-pdf"],[data-act="corr-odt"]'); if (!t) return;
+  const kind = t.dataset.act === 'corr-pdf' ? 'pdf' : 'odt', Qz = libItem(ui.hq.quiz); if (!Qz) return;
+  await downloadBlob('fiches-corrigees-' + fileSlug(Qz.t) + '.' + kind, kind === 'pdf' ? corrPdf() : corrOdt());
+});
 (async function boot(){
   const h = (location.hash || '').replace('#','');
   if (ALL_PAGES.includes(h)) ui.tab = h; else if (h === 'equipes') ui.tab = 'u-players';

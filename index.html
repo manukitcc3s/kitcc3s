@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-fNN0yKV9RrQTGVZF1NExb32FrXhTv/8duPeEuqeVoX8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-SA06SCZ0bTkeWdE7WjDUWZPE23o6nf6jfQY02aWRj9o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2206,7 +2206,18 @@ html body .hubgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap
 .k3diaf.statue{position:relative}
 .k3diaf.statue [data-pep]{filter:grayscale(1) contrast(1.15) brightness(.95)}
 .k3diaf.statue::after{content:"STATUE !";position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#5B6675;color:#fff;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
-</style></head>
+</style><style>
+.k3nv2{font-size:12.5px;font-weight:700;color:var(--fam,#6A3FD1);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+.k3nv2 i{font-style:normal;font-weight:400}
+.k3nvd select{width:auto!important;padding:2px 2px;min-height:30px;font-size:12px}
+</style><style>
+.k3cats{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;margin:8px 0 0}
+.k3cats button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;border-radius:12px 12px 0 0;background:var(--cat);color:#fff;cursor:pointer;opacity:.72}
+.k3cats button[aria-selected=true]{opacity:1;min-height:50px}
+.k3cats button:disabled{opacity:.3;cursor:default}
+.k3catp{border:3px solid var(--cat);border-radius:0 12px 12px 12px;padding:10px;margin-top:0;--fam:var(--cat)}
+.k3catp .k3vg{margin:0}
+</style><style>#r3box[data-page="s-videos"] .r3tabs{display:none!important}</style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
 <h1>CC2S Kit 3S · Sport Santé Sédentarité</h1>
@@ -4804,7 +4815,7 @@ function clubTabView(){
   const c = clubOf(me);
   if (isClubAccount(me) && (!me.clubId || !c)) return clubManageView();
   if (!me.clubId || !c) return `<div class="pane dense"><h4>🏟️ Club</h4><p class="ztxt" style="margin:0 0 8px">Vous n'êtes rattaché à aucun club. Demandez votre adhésion avec le numéro de votre club.</p>${clubJoinHTML()}</div>`;
-  ui.clsub = ui.clsub || (isClubAccount(me) ? 'gestion' : 'classement');
+  ui.clsub = ui.clsub || (isClubAccount(me) ? 'agenda' : 'classement');
   const opts = [['classement','🏆 Classements'],['agenda','📅 Agenda club'],['annee','📊 Année'], ...(clubLead() ? [['defis','🎯 Paramétrage défis']] : []), ...(canManageClub() ? [['gestion','⚙️ Gestion']] : [])];
   if (!opts.some(o => o[0] === ui.clsub)) ui.clsub = 'classement';
   const nav = `<div class="seg subnav clnav">${opts.map(([k, l]) => `<button class="${ui.clsub === k ? 'on' : ''}" data-a="clsub" data-v="${k}">${l}</button>`).join('')}</div>`;
@@ -4995,6 +5006,7 @@ function tutoView(){
     <div class="tutobox"><h5>❓ Questions fréquentes</h5><input id="faqq" class="pksearch" type="search" placeholder="🔎 Rechercher dans les questions (ex. montre, club, PDF…)" autocomplete="off">
     <div class="faq">${FAQ.map(([q, a]) => `<details data-q="${esc(noAcc(q + ' ' + a).toLowerCase())}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="ztxt" id="faqnone" hidden>Aucune question ne correspond. Essayez un autre mot.</p></div></div>`;
   return `<div class="pane dense tuto"><h4>🎓 Tutoriel</h4><p class="ztxt" style="margin:0 0 10px">Les gestes essentiels, rubrique par rubrique. Touchez un thème.</p>
+    ${k3OffHTML('Les offres en schémas')}<p class="ztxt" style="margin:4px 0 12px"><a href="documents/offres/Kit_3S_offres.odp" download>⬇ Télécharger les schémas (Impress)</a></p>
     ${tutoNav(k)}
     ${TUTO.filter(x => x[0] === k).map(([id, ic, t, steps]) => `<div class="tutobox"><h5>${ic} ${t}</h5><ol>${steps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
       ${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id] && (id !== 'club' || me.clubId) ? `<button class="btn primary sm" data-a="tab" data-v="${{semaine:'agenda', bilan:'agenda', stats:'stats', biblio:'biblio', mental:'mental', club:'club'}[id]}">Aller à la rubrique ›</button>` : ''}</div>`).join('')}</div>`;
@@ -5178,7 +5190,7 @@ function render(){
   if (needsSportProfile()){ $app.innerHTML = sportProfileView(); return; }
   armIdle();
   if (k3Acc() === 'parent'){ $app.innerHTML = actAsBar() + k3ParentView(); return; }
-  if (k3Acc() === 'beneficiaire'){ if (!k3Tab(ui.tab)) ui.tab = 'agenda'; if (ui.tab === 'param') ui.psub = 'compte'; }
+  if (k3Acc() === 'beneficiaire' || k3Acc() === 'joueur'){ if (!k3Tab(ui.tab)) ui.tab = 'agenda'; if (ui.tab === 'param') ui.psub = 'compte'; }
   let body = '';
   if (me.role === 'developpeur' && ui.view === 'home') body = coachHome();
   else if (me.role === 'developpeur' && ui.view === 'accounts') body = accountsView();
@@ -5211,6 +5223,17 @@ const creaErr = err => { const m = String(err && err.message || err || '');
   return m; };   // numérotation repartie de 1.00 le 27/12/2026 (ancienne v121) ; ensuite 1.01, 1.02…
 const APP_NUM = APP_VERSION;   // numéro de version affiché dans « À propos »
 const APP_BUILD = '28/12/2026 (Kit 3S)';
+const K3OFF = [['offre-ecole', 'Offre École et Classes'], ['offre-clubs', 'Offre Clubs et coachs']];
+const k3OffHTML = titre => `<div class="k3off"><h3>${titre}</h3><div class="k3offg">${K3OFF.map(([f, l]) => `<button type="button" data-offre="${f}" aria-label="Agrandir le schéma : ${l}"><img src="img/${f}.jpg" alt="Schéma ${l}" loading="lazy" width="1733" height="975"><span>🔍 ${l}</span></button>`).join('')}</div></div>`;
+function k3OffClose(){ const z = document.getElementById('k3offz'); if (z) z.remove(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-offre]');
+  if (!b){ if (e.target.closest && e.target.closest('#k3offz') && !e.target.closest('.k3offs')) k3OffClose(); return; }
+  e.preventDefault(); k3OffClose(); const f = b.dataset.offre, l = K3OFF.find(x => x[0] === f)[1];
+  document.body.insertAdjacentHTML('beforeend', `<div id="k3offz" role="dialog" aria-modal="true" aria-label="${l}"><button type="button" class="btn">✕ Fermer</button><div class="k3offs"><img src="img/${f}.jpg" alt="Schéma ${l}"></div></div>`);
+  document.querySelector('#k3offz button').focus();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') k3OffClose(); });
 function loginView(){
   const m = ui.authMode || 'login';
   const f = m === 'signup' ? `
@@ -5247,7 +5270,7 @@ function loginView(){
     <ul><li>💪 Séances de sport santé, gym et lutte contre la sédentarité, en mode simple ou détaillé.</li>
       <li>📚 Bibliothèque de séances, d'exercices et de plans.</li>
       <li>🎯 Un outil pour vous aider à planifier votre entraînement : <b>devenez votre propre coach</b>.</li></ul>
-    <p class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p></section></div>`;
+    <p class="ztxt">Développé par CC2S — Coach Consultant Santé &amp; Sport pour tous. L'application est une aide à la programmation : chacun reste responsable de sa pratique.</p>${k3OffHTML('Nos offres')}</section></div>`;
 }
 function pendingView(){
   return `<div class="login"><div class="card">
@@ -5257,7 +5280,7 @@ function pendingView(){
   </div></div>`;
 }
 // Choix de l'affichage de l'agenda
-const agvSeg = () => `<div class="seg agvseg">${[['day','Jour'],['week','Semaine'],['month','Mois'],['2m','2 mois']].map(([k, l]) => `<button class="${(ui.agv || 'day') === k ? 'on' : ''}" data-a="agv" data-v="${k}">${l}</button>`).join('')}</div>`;
+const agvSeg = () => `<div class="seg agvseg">${[['day','Jour'],['week','Semaine'],['month','Mois'],['2m','2 mois']].map(([k, l]) => `<button class="${(ui.agv || 'day') === k ? 'on' : ''}" data-a="agv" data-v="${k}">${l}</button>`).join('')}</div>${ui.tab === 'agenda' || (ui.tab === 'club' && ui.clsub === 'agenda') ? '<button type="button" class="btn sm" data-a="agpdf" title="Enregistrer ou imprimer en PDF les séances affichées">📄 PDF</button>' : ''}`;
 function weekNav(){
   return `<div class="weeknav">
     ${agvSeg()}
@@ -5966,24 +5989,10 @@ function sideTipHTML(){
 const k3Acc = () => {
   if (!me || me.role === 'developpeur' || isClubAccount(me)) return '';
   if (['ecole','classe','parent'].includes(me.license)) return me.license;
-  const st = subStatus(me); return st === 'coach' ? 'mss' : st === 'gratuit' ? 'beneficiaire' : '';
+  const st = subStatus(me); return st === 'coach' ? 'mss' : st === 'gratuit' ? (me.clubId && clubOk(clubOf(me)) ? 'joueur' : 'beneficiaire') : '';
 };
-const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'mss' ? R3.filter(x => (x[4] !== 'ap' || x[0] === 'sport') && x[0] !== 'inter') : R3; };
-const k3Tab = k => k3Acc() !== 'beneficiaire' || k === 'agenda' || k === 'param';
-function k3ParentView(){
-  const P = (me.params = me.params || {}).pas || {}, L = Object.keys(P).sort().reverse().slice(0, 14);
-  return `<div class="login"><div class="card"><h1>Saisie des pas</h1><p><b>${esc(me.name || '')}</b></p>
-    <div class="field"><label>Jour</label><input type="date" id="k3pas-d" value="${todayStr()}" max="${todayStr()}"></div>
-    <div class="field"><label>Nombre de pas</label><input type="number" id="k3pas-n" min="0" max="100000" inputmode="numeric"></div>
-    <div class="row" style="gap:8px"><button class="btn primary" data-a="k3pas">Enregistrer</button><button class="btn" data-a="logout">Déconnexion</button></div>
-    ${L.length ? `<table class="rep" style="width:100%;margin-top:12px"><tbody>${L.map(d => `<tr><td>${longDate(d)}</td><td style="text-align:right"><b>${P[d]}</b> pas</td></tr>`).join('')}</tbody></table>` : ''}</div></div>`;
-}
-document.addEventListener('click', e => {
-  if (!(e.target.closest && e.target.closest('[data-a="k3pas"]')) || k3Acc() !== 'parent') return;
-  const d = document.getElementById('k3pas-d').value, n = Math.round(+document.getElementById('k3pas-n').value);
-  if (!d || d > todayStr() || !(n > 0 && n <= 100000)) return toast('Indiquez un jour et un nombre de pas entre 1 et 100 000');
-  me.params.pas = Object.assign({}, me.params.pas, {[d]: n}); save(); render(); toast('Pas enregistrés');
-});
+const r3List = () => { const a = k3Acc(); return a === 'beneficiaire' || a === 'parent' ? [] : a === 'joueur' ? R3.filter(x => x[4] === 'defi') : a === 'mss' || isClubAccount(me) ? R3.filter(x => x[0] !== 'inter') : R3; };
+const k3Tab = k => { const a = k3Acc(); return (a !== 'beneficiaire' && a !== 'joueur') || k === 'agenda' || k === 'param' || (a === 'joueur' && k === 'club'); };
 /* ===================== Kit 3S : statistiques (séances faites, durées seulement) ===================== */
 const k3Done = (aid, a, b) => rangeTable(aid, a, b, 'realise').list.filter(isDone);
 const k3Dur = L => L.reduce((t, s) => t + sum(realZones(s)), 0);
@@ -6020,7 +6029,7 @@ function monthBilanView(aid){
 }
 document.addEventListener('click', e => {
   if (!(e.target.closest && e.target.closest('[data-a="k3home"]')) || !me) return;
-  if (me.role === 'developpeur' && ui.view !== 'athlete') ui.view = 'home'; else { ui.tab = 'agenda'; ui.agv = 'day'; ui.day = todayStr(); ui.week = mondayOf(todayStr()); ui.sessionId = null; ui.sfull = false; }
+  if (me.role === 'developpeur' && ui.view !== 'athlete') ui.view = 'home'; else { ui.tab = isClubAccount(me) && !realMe ? 'club' : 'agenda'; if (ui.tab === 'club') ui.clsub = 'agenda'; ui.agv = 'day'; ui.day = todayStr(); ui.week = mondayOf(todayStr()); ui.sessionId = null; ui.sfull = false; }
   r3Close(); closeModal(); render(); window.scrollTo(0, 0);
 });
 /* cadres ouverts : mémorisés sur cet appareil ; au départ, seul « Mon agenda » est déplié */
@@ -6166,7 +6175,7 @@ function k3Entries(){
   const E = [], L = r3List();
   if (dev){ E.push(['users', 'data-a="home"', 'Utilisateurs', 'Utilisateurs', pendingCount() ? 0 : 0], ['accounts', 'data-a="accounts"', 'Comptes', 'Comptes', pendingCount()]); }
   if (!inAth) return E;
-  if (!clubAcc) E.push(['home', 'data-a="tab" data-v="agenda"', K3G.home[0], K3G.home[1]]);
+  E.push(['home', clubAcc ? 'data-a="k3cluba"' : 'data-a="tab" data-v="agenda"', K3G.home[0], K3G.home[1]]);
   ['sed', 'ap', 'prev', 'defi', 'inter'].forEach(g => { if (L.some(x => x[4] === g)) E.push([g, `data-a="r3open" data-v="hub:${g}"`, K3G[g][0], K3G[g][1]]); });
   if (clubAcc || (me.clubId && !realMe && !dev)) E.push(['club', 'data-a="tab" data-v="club"', clubAcc ? 'Mon club' : 'Club', 'Club', ((state && state.clubDemandes || []).length + defisUnread().length)]);
   E.push(['param', 'data-a="tab" data-v="param"', K3G.param[0], K3G.param[1]]);
@@ -10860,6 +10869,7 @@ function coachHome(){
 
 // Changement de mot de passe (tout utilisateur connecté, avec ou sans e-mail)
 function pwFormHTML(){
+  if (me.params && me.params.famille) return '';
   return `<div class="pane dense" style="margin-top:8px"><h4>Mon mot de passe</h4>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       ${me.login ? `<span class="ztxt">Identifiant : <b>${esc(me.login)}</b></span>` : ''}
@@ -11619,7 +11629,7 @@ function k3Draw(){ ({routines: k3pRoutines, phys: k3pPhys, tests: k3pTests, them
 const K3R = [['Réveil et cardio', 'La météo du corps|Marche, pluie, vent, orage : l’intensité change au signal.|3\nLes animaux|Imiter cinq animaux, 20 secondes chacun.|3\nStop et go|Courir sur place, s’arrêter au signal.|3\nLa danse éclair|Danser sur une chanson, se figer au silence.|3'],
   ['Renforcement', 'Lever sans les mains|Se lever et s’asseoir dix fois.|2\nSur la pointe des pieds|Monter, tenir, redescendre.|2'],
   ['Mobilité et étirements', 'Le chat debout|Dos rond puis dos creux, debout.|2\nCueillir les pommes|S’étirer vers le haut, un bras après l’autre.|2\nLes cercles|Chevilles, poignets, épaules, cou.|3\nLe moulin|Rotations douces du buste.|2\nToucher ses pieds|Descendre lentement, genoux souples.|2'],
-  ['Coordination et concentration', 'Main gauche, pied droit|Toucher en croisant, de plus en plus vite.|3\nLe flamant rose|Tenir sur un pied en comptant à rebours.|2\nLa chaîne de gestes|Chacun ajoute un geste à la suite.|5']];
+  ['Coordination et concentration', 'Main gauche, pied droit|Toucher en croisant, de plus en plus vite.|3\nLe flamant rose|Tenir sur un pied en comptant à rebours.|2']];
 function k3pRoutines(){
   k3Screen('sed', 'Fiches routines', 'routine', `${K3R.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3rows">${k3L(l).map(([n, d, m]) => `<li><div><b>${n}</b><small>${m} min · ${d}</small></div></li>`).join('')}</ul></section>`).join('')}`);
 }
@@ -11910,13 +11920,16 @@ document.addEventListener('change', e => { if (e.target.id === 'k3prenoms') k3Se
     ['inter', 'Leçons', 'Par matière et par niveau.', 'lecon', [], 'inter|lecons', 1], ...interOld];
   const rc = R3.find(x => x[0] === 'recres'); if (rc) rc[4] = 'sed';
 })();
-function k3Allowed(g){ const L = r3List(); if (g === 'ap' && me && me.license === 'coach') return K3H.ap.filter(t => (t[4][0] || [])[0] === 'a-sport').map(t => [t[0], 'Fiches sports', 'Les fiches de séances par famille de sports.', t[3], t[4], '', 1]); return (K3H[g] || []).filter(t => t[6] !== 0 && L.some(x => x[0] === t[0] || (t[0] === 'pas' && x[0] === 'defis'))); }
+function k3Allowed(g){ const L = r3List(); const T = (K3H[g] || []).filter(t => t[6] !== 0 && L.some(x => x[0] === t[0] || (t[0] === 'pas' && x[0] === 'defis')));
+  if (g !== 'defi' || !T.length) return T;
+  if (k3Acc() === 'joueur') return [['pas', 'Saisir mes pas', 'Vos pas pour le challenge du club.', 'pas', [['fam-mine']], '', 1], ...T.filter(t => t[5] !== 'defi|pas')];
+  return [...T, ['pas', 'Comptes familles et joueurs', 'Un compte par participant pour saisir ses pas.', 'pas', [['fam-codes']], '', 1]]; }
 function r3Hub(g){
   const list = k3Allowed(g); if (!list.length) return r3Close();
   K3Back = ''; r3Stop(); const z = r3Box(); z.dataset.cur = 'hub'; z.dataset.hub = g; z.dataset.page = ''; R3S.turn = (R3S.turn || 0) + 1;
   const rows = [...new Set(list.map(t => t[6]))].sort();
   z.innerHTML = `<div class="k3hub f-${g}"><header class="k3top"><span class="k3tic">${k3Svg(g)}</span><h2>${K3G[g][0].replace(/&/g, '&amp;')}</h2></header><p>${K3INTRO[g]}</p>
-    ${[0].map(() => `<div class="hubgrid k3row">${list.slice().sort((x, y) => String(x[6]).localeCompare(String(y[6]))).map(t => k3TileBtn(t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>`).join('')}</div>`;
+    ${[0].map(() => `<div class="hubgrid k3row">${list.slice().sort((x, y) => String(x[6]).localeCompare(String(y[6]))).map(t => k3TileBtn(t[5] ? `data-a="k3n" data-v="${t[5]}"` : t[4][0][0].startsWith('fam-') ? `data-fam="${t[4][0][0].slice(4)}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`, t[1], t[2], t[3])).join('')}</div>`).join('')}</div>`;
   z.classList.add('on'); document.documentElement.classList.add('r3lock'); window.scrollTo(0, 0); z.scrollTop = 0; r3Side();
 }
 
@@ -12886,6 +12899,131 @@ select.k3val{cursor:pointer}.k3val option{background:#fff;color:#13263A}.k3val[d
 new MutationObserver(k3ValSoon).observe(document.documentElement, {childList: true, subtree: true});
 setInterval(k3ValSoon, 800);
 
+(function(){ const s = document.createElement('style'); s.textContent = `.k3off h3{margin:14px 0 8px;font-size:16px}.k3offg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.k3offg button{padding:0;border:2px solid #d5e0ea;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;font:inherit;color:#103A5C}.k3offg img{display:block;width:100%;height:auto}.k3offg span{display:block;padding:6px;font-weight:700;font-size:13px}
+#k3offz{position:fixed;inset:0;z-index:99999;background:rgba(10,24,40,.93);display:flex;flex-direction:column;padding:10px;gap:10px}#k3offz>button{align-self:flex-end}
+.k3offs{flex:1;overflow:auto;display:flex}.k3offs img{margin:auto;max-width:100%;max-height:100%;min-width:700px;border-radius:8px}`; document.head.appendChild(s); })();
+/* ===================== Kit 3S 1.28 : pas des familles et des joueurs ===================== */
+const K3FAM = {L: null, err: '', msg: ''};
+const k3FamOff = 'La saisie par les familles et les joueurs n’est pas encore activée sur le serveur.';
+const k3FamErr = e => /kit3s_pas|schema cache|does not exist|PGRST202/i.test(String(e && (e.message || e.code) || e)) ? k3FamOff : 'Connexion au serveur impossible. Réessayez.';
+async function k3FamCall(fn, args){ const r = await sb.rpc(fn, args || {}); if (r.error) throw r.error; return r.data; }
+async function k3FamLoad(){
+  try {
+    const rows = await k3FamCall('kit3s_pas_mes') || [], m = new Map();
+    rows.forEach(r => { const x = m.get(r.acces) || {id: r.acces, nom: r.nom, pas: []}; if (r.jour && r.pas) x.pas.push([r.jour, r.pas]); m.set(r.acces, x); });
+    K3FAM.L = [...m.values()]; K3FAM.err = '';
+  } catch(e){ K3FAM.L = []; K3FAM.err = k3FamErr(e); }
+  k3FamPaint();
+}
+function k3FamForm(){
+  if (K3FAM.L === null || K3FAM.uid !== me.id){ K3FAM.uid = me.id; K3FAM.L = null; K3FAM.msg = ''; setTimeout(k3FamLoad, 0); return '<p class="ztxt">Chargement…</p>'; }
+  if (K3FAM.err) return `<p class="iawarn">${K3FAM.err}</p>`;
+  if (!K3FAM.L.length) return '<p class="ztxt">Aucune saisie ouverte pour ce compte. Demandez à l’école ou au club un identifiant de saisie des pas.</p>';
+  return `${K3FAM.L.map(x => `<div class="k3pas"><h4>${esc(x.nom)}</h4>
+      <div class="field"><label>Jour</label><input type="date" data-d="${x.id}" value="${todayStr()}" max="${todayStr()}"></div>
+      <div class="field"><label>Nombre de pas</label><input type="number" data-n="${x.id}" min="0" max="100000" inputmode="numeric"></div>
+      <button type="button" class="btn primary" data-fam="save" data-v="${x.id}">Enregistrer</button>
+      ${x.pas.length ? `<table class="rep" style="width:100%;margin-top:8px"><tbody>${x.pas.slice(0, 14).map(([d, n]) => `<tr><td>${longDate(d)}</td><td style="text-align:right"><b>${n}</b> pas</td></tr>`).join('')}</tbody></table>` : ''}</div>`).join('')}
+    <p class="ztxt" role="status">${esc(K3FAM.msg)}</p>`;
+}
+function k3FamPaint(){ document.querySelectorAll('.k3famz').forEach(z => z.innerHTML = k3FamForm()); }
+function k3ParentView(){
+  return `<div class="login"><div class="card"><h1>Saisie des pas</h1><p><b>${esc(me.name || '')}</b></p><div class="k3famz">${k3FamForm()}</div>
+    <p><button class="btn" data-a="logout">Déconnexion</button></p></div></div>`;
+}
+/* organisme : participants de ses rubriques */
+const k3FamPlayers = () => ((r3Read(r3Key()) || {}).players || []).filter(p => p && p.id && p.name).map(p => ({id: p.id, nom: p.name}));
+async function k3FamMerge(){
+  try {
+    const rows = await k3FamCall('kit3s_pas_recues') || []; if (!rows.length) return 0;
+    const S = r3Read(r3Key()); if (!S) return 0;
+    const ids = new Set((S.players || []).map(p => p.id)); S.steps = S.steps || {}; let n = 0;
+    rows.forEach(r => { if (!ids.has(r.joueur)) return; const cur = S.steps[r.joueur] || {};
+      if (r.pas ? cur[r.jour] === r.pas : !(r.jour in cur)) return;
+      if (r.pas) cur[r.jour] = r.pas; else delete cur[r.jour]; S.steps[r.joueur] = cur; n++; });
+    if (n && r3Write(r3Key(), S)){ const m = r3Meta(); m.dirty = true; r3SetMeta(m); await r3Push(); }
+    return n;
+  } catch(e){ return 0; }
+}
+const K3FAMT = 'Comptes familles et joueurs';
+async function k3FamServer(body){
+  const tok = ((await sb.auth.getSession()).data.session || {}).access_token;
+  if (!tok) throw new Error('session expirée : reconnectez-vous');
+  const {data, error} = await sb.functions.invoke('comptes', {body, headers: {Authorization: 'Bearer ' + tok}});
+  if (error) throw error;
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+const k3FamMsg = e => { const m = String(e && e.message || e); return /action inconnue|kit3s_pas|schema cache|does not exist/i.test(m) ? k3FamOff : m; };
+async function k3FamCodes(){
+  const done = html => openModal(`<h3>${K3FAMT}</h3>${html}`, true);
+  done('<p class="ztxt">Chargement…</p>');
+  try {
+    await r3Chain(r3Pull);
+    const P = k3FamPlayers(), n = await r3Chain(k3FamMerge);
+    K3FAM.codes = await k3FamCall('kit3s_pas_liste') || [];
+    const faits = new Set(K3FAM.codes.map(c => c.joueur)), reste = P.filter(p => !faits.has(p.id));
+    done(`<p class="ztxt">Un compte par participant : la famille ou le joueur se connecte avec l’identifiant et le mot de passe remis, et saisit ses pas.${n ? ` <b>${n} saisie(s) récupérée(s).</b>` : ''}</p>
+      ${P.length ? '' : '<p class="iawarn">Créez d’abord les joueurs (Défis › challenge de pas), puis revenez ici.</p>'}
+      <p>${reste.length ? `<button type="button" class="btn primary" data-fam="create">Créer les comptes manquants (${reste.length})</button> ` : ''}${K3FAM.codes.length ? '<button type="button" class="btn" data-fam="print">Imprimer les fiches de connexion (PDF)</button>' : ''}</p>
+      ${K3FAM.codes.length ? `<div style="overflow-x:auto"><table class="rep" style="width:100%"><thead><tr><th style="text-align:left">Participant</th><th style="text-align:left">Identifiant</th><th style="text-align:left">Mot de passe</th><th></th></tr></thead><tbody>${K3FAM.codes.map(c => `<tr><td>${esc(c.nom)}</td><td>${esc(c.login)}</td><td style="white-space:nowrap"><b>${esc(c.mdp)}</b></td><td style="white-space:nowrap"><button type="button" class="btn sm" data-fam="renew" data-v="${esc(c.joueur)}">Nouveau mot de passe</button> <button type="button" class="btn sm danger-ghost" data-fam="drop" data-v="${esc(c.joueur)}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : ''}`);
+  } catch(e){ done(`<p class="iawarn">${esc(k3FamMsg(e))}</p>`); }
+}
+async function k3FamCreate(btn){
+  btn.disabled = true;
+  try {
+    const faits = new Set((K3FAM.codes || []).map(c => c.joueur)), reste = k3FamPlayers().filter(p => !faits.has(p.id));
+    for (let i = 0; i < reste.length; i += 20){ btn.textContent = `Création… ${i} / ${reste.length}`; await k3FamServer({action: 'famille_creer', liste: reste.slice(i, i + 20)}); }
+  } catch(e){ toast(k3FamMsg(e)); }
+  return k3FamCodes();
+}
+function k3PrintHTML(html, titre){
+  let z = document.getElementById('printzone'); if (!z){ z = document.createElement('div'); z.id = 'printzone'; document.body.appendChild(z); }
+  z.innerHTML = html;
+  const t0 = document.title, clean = () => { document.body.classList.remove('printing'); document.title = t0; window.removeEventListener('afterprint', clean); };
+  document.title = titre.replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80);
+  document.body.classList.add('printing'); window.addEventListener('afterprint', clean);
+  toast('Dans la fenêtre d’impression, choisissez « Enregistrer en PDF ».');
+  setTimeout(() => { try { window.print(); } catch(e){ clean(); } setTimeout(() => { if (document.body.classList.contains('printing') && !matchMedia('print').matches) clean(); }, 60000); }, 150);
+}
+/* PDF de l'agenda affiché : jour, semaine, mois ou 2 mois */
+function k3AgPdf(){
+  const aid = curAid(), v = ui.agv || 'day'; let a, b;
+  if (v === 'day'){ a = b = ui.day || todayStr(); }
+  else if (v === 'week'){ a = ui.week; b = addDays(ui.week, 6); }
+  else { a = ui.mstart || (ui.week.slice(0, 7) + '-01'); b = monthBounds((v === '2m' ? shiftMonth(a.slice(0, 7), 1) : a.slice(0, 7)))[1]; }
+  const L = state.sessions.filter(s => s.athleteId === aid && s.date >= a && s.date <= b).sort((x, y) => x.date.localeCompare(y.date) || byOrd(x, y));
+  if (!L.length) return toast('Aucune séance sur la période affichée.');
+  const who = (getUser(aid) || {}).name || '';
+  const sum1 = `<div class="pdoc"><h1>Agenda ${esc(who)}</h1><p>${a === b ? esc(longDate(a)) : 'Du ' + esc(longDate(a)) + ' au ' + esc(longDate(b))}</p><table class="ptab"><thead><tr><th>Date</th><th>Activité</th><th>Séance</th></tr></thead><tbody>${L.map(s => `<tr><td>${esc(longDate(s.date))}</td><td>${esc((SPORTS[s.sport] || {}).label || '')}</td><td>${esc(s.title || '')}</td></tr>`).join('')}</tbody></table></div>`;
+  k3PrintHTML(sum1 + L.map(s => `<div style="break-before:page;page-break-before:always">${sessPrintHTML(s)}</div>`).join(''), `Agenda ${a}`);
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest && e.target.closest('[data-fam],[data-a="k3cluba"],[data-a="agpdf"]'); if (!t) return;
+  if (t.dataset.a === 'k3cluba'){ ui.tab = 'club'; ui.clsub = 'agenda'; ui.agv = 'day'; ui.day = todayStr(); ui.week = mondayOf(todayStr()); ui.sessionId = null; ui.sfull = false; r3Close(); closeModal(); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.a === 'agpdf') return k3AgPdf();
+  const a = t.dataset.fam, v = t.dataset.v;
+  if (a === 'codes') return k3FamCodes();
+  if (a === 'mine'){ K3FAM.L = null; K3FAM.msg = ''; openModal(`<h3>Saisir mes pas</h3><div class="k3famz">${k3FamForm()}</div>`); return; }
+  if (a === 'print') return k3PrintHTML(`<div class="pdoc"><h1>Saisie des pas : vos accès</h1>${(K3FAM.codes || []).map(c => `<div style="break-inside:avoid;border:1.5px dashed #555;border-radius:8px;padding:10px;margin:8px 0"><b>${esc(c.nom)}</b><br>Ouvrez ${esc(location.host + location.pathname)}<br>Identifiant : <b style="font-size:17px">${esc(c.login)}</b><br>Mot de passe : <b style="font-size:17px">${esc(c.mdp)}</b></div>`).join('')}</div>`, 'Acces saisie des pas');
+  if (a === 'create') return k3FamCreate(t);
+  try {
+    if (a === 'renew'){ await k3FamServer({action: 'famille_mdp', joueur: v}); toast('Nouveau mot de passe créé.'); return k3FamCodes(); }
+    if (a === 'drop'){
+      if (t.dataset.sure !== '1'){ t.dataset.sure = '1'; t.textContent = 'Confirmer la suppression'; return; }
+      await k3FamServer({action: 'famille_supprimer', joueur: v}); return k3FamCodes();
+    }
+    if (a === 'save'){
+      const box = t.closest('.k3pas'), d = box.querySelector('[data-d]').value, raw = box.querySelector('[data-n]').value, n = Math.round(+raw);
+      if (!d || d > todayStr() || raw === '' || !(n >= 0 && n <= 100000)) return toast('Indiquez un jour et un nombre de pas entre 0 et 100 000');
+      if (!await k3FamCall('kit3s_pas_saisir', {p_acces: v, p_jour: d, p_pas: n})) return toast('Saisie refusée.');
+      K3FAM.msg = 'Pas enregistrés.'; return k3FamLoad();
+    }
+  } catch(err){ toast(k3FamMsg(err)); }
+});
+
+(function(){ const s = document.createElement('style'); s.textContent = `.k3pas{border:2px solid #d5e0ea;border-radius:12px;padding:10px;margin:0 0 10px}.k3pas h4{margin:0 0 6px}.k3pas .btn{margin-top:6px}`; document.head.appendChild(s); })();
 /* ----- mise en page (A4 paysage) : mêmes repères que les fiches de récrés actives ----- */
 let k3Meas = null, k3Logo = '';
 function k3Wrap(s, size, w, bold){
@@ -14014,8 +14152,7 @@ Les cercles~Cercles d’épaules~Aucun~Fais tourner doucement chaque articulatio
 Le moulin~Rotations douces du buste~Aucun~Tourne le buste doucement, les bras relâchés.~Pieds écartés, genoux souples.~Tourne à droite puis à gauche, les bras suivent.~Ralentis avant de t’arrêter.~Tourner seulement les épaules, mains sur les hanches.~Suivre des yeux la main arrière.~Espace d’un bras de chaque côté.
 Toucher ses pieds~r-pieds~Aucun~Descends lentement vers tes pieds, genoux souples.~Debout, inspire en te grandissant.~Souffle et déroule le dos vers le bas.~Remonte vertèbre après vertèbre.~Poser les mains sur les genoux ou sur une table.~Tenir dix secondes en respirant.~Remonter lentement pour éviter le vertige.
 Main gauche, pied droit~r-croise~Aucun~Touche en croisant : main gauche et pied droit.~Debout, lève le genou droit et touche-le de la main gauche.~Change de côté.~Accélère petit à petit.~Toucher le genou en restant lent.~Toucher le pied derrière soi.~Se tenir près d’un appui.
-Le flamant rose~Le flamant rose~Aucun~Tiens sur un pied en comptant à rebours.~Lève un pied et fixe un point devant toi.~Compte de 10 à 0.~Change de pied.~Garder une main sur la table.~Fermer les yeux, avec un appui tout proche.~Dégager les objets autour de soi.
-La chaîne de gestes~Boxe debout légère~Aucun~Ajoute un geste à la suite des autres.~Le premier élève propose un geste, tout le monde le fait.~Le suivant refait la chaîne et ajoute le sien.~Continuez jusqu’à dix gestes.~Limiter la chaîne à cinq gestes.~Refaire la chaîne à l’envers.~Choisir des gestes sans saut ni contact.`.trim().split('\n').map(l => { const [n, fig, mat, cons, e1, e2, e3, f, d, secu] = l.split('~'); return [n, {n, fig, mat, cons, steps: [e1, e2, e3], f, d, secu}]; }));
+Le flamant rose~Le flamant rose~Aucun~Tiens sur un pied en comptant à rebours.~Lève un pied et fixe un point devant toi.~Compte de 10 à 0.~Change de pied.~Garder une main sur la table.~Fermer les yeux, avec un appui tout proche.~Dégager les objets autour de soi.`.trim().split('\n').map(l => { const [n, fig, mat, cons, e1, e2, e3, f, d, secu] = l.split('~'); return [n, {n, fig, mat, cons, steps: [e1, e2, e3], f, d, secu}]; }));
 const k3RfInfo = n => { for (const [t, l] of K3R){ const r = k3L(l).find(x => x[0] === n); if (r) return Object.assign({cat: t, min: +r[2]}, K3RF[n]); } return null; };
 const k3RfFig = (d, x, y, w) => k3PepSvg(k3PepKey(d.fig), k3PepPeak(k3PepKey(d.fig)), `x="${x}" y="${y}" width="${w}" height="${w}"`);
 function k3RfPage(d){
@@ -14107,18 +14244,7 @@ Respiration lente~Ralentis et respire.~25`,
 Le flamant rose~Lève le pied gauche et ne bouge plus.~25
 Le flamant rose~Change : lève le pied droit.~25
 L’arbre~L’arbre : pied contre la jambe, bras en branches.~40~Pied gauche/20,Pied droit/20
-Respiration lente~Repose tes deux pieds et respire.~10`,
-'La chaîne de gestes': `Marche sur place~Mets-toi en cercle. Marche sur place en attendant ton tour.~30
-Boxe debout légère~Le 1er élève montre un geste : tout le monde le fait.~24
-Lever les bras au ciel~Le 2e refait la chaîne et ajoute son geste.~24
-Pas de côté~Au 3e : refais la chaîne, puis ajoute.~24
-Cercles d’épaules~Au 4e : refais la chaîne, puis ajoute.~24
-Squats~Au 5e : refais la chaîne, puis ajoute.~24
-Rotations douces du buste~Au 6e : refais la chaîne, puis ajoute.~24
-Extension de hanche debout~Au 7e : refais la chaîne, puis ajoute.~24
-Boxe debout légère~Au 8e : refais la chaîne, puis ajoute.~24
-Marche sur place~Toute la chaîne une dernière fois !~48
-Respiration lente~Bravo à tous ! Respirez lentement.~30`};
+Respiration lente~Repose tes deux pieds et respire.~10`,};
 const k3Phases = d => K3RGO[d.n].split('\n').map(l => { const [fig, txt, s, cues, mu] = l.split('~'); return {fig, txt, s: +s, mu: !!mu, cues: cues ? cues.split(/(?<=\/\d+),/).map(c => { const i = c.lastIndexOf('/'); return [c.slice(0, i), +c.slice(i + 1)]; }) : []}; });
 const K3PREP = 12;
 const K3D = {d: null, ph: [], i: -1, cue: '', el: 0, from: 0, t: null, ac: null, voice: true, lock: null, note: 0};
@@ -14231,11 +14357,44 @@ function k3DiaOpen(n){
 const K3RFCL = ['Maternelle', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', 'Lycée', 'Adultes'];
 /* classes conseillées : première et dernière (proposition à valider) */
 const K3RFLV = {'La météo du corps': [0, 5], 'Les animaux': [0, 3], 'Stop et go': [0, 5], 'La danse éclair': [0, 6], 'La statue gainée': [3, 11], 'Lever sans les mains': [4, 11], 'Sur la pointe des pieds': [1, 11], 'Le chat debout': [0, 5], 'Cueillir les pommes': [0, 3], 'Les cercles': [0, 11], 'Le moulin': [1, 11], 'Toucher ses pieds': [1, 11], 'Main gauche, pied droit': [1, 11], 'Le flamant rose': [0, 6], 'La chaîne de gestes': [2, 10]};
-const k3RfOk = (n, c) => { const i = K3RFCL.indexOf(c), r = K3RFLV[n]; return i < 0 || !r || (i >= r[0] && i <= r[1]); };
+const K3NIVKEY = 'niveaux_routines';
+let K3NIV = null, K3NIVQ = Promise.resolve();
+function k3NivAll(){
+  const row = (state && state.rules || []).find(r => r.cle === K3NIVKEY);
+  if (row && row !== k3NivAll.seen){ k3NivAll.seen = row; K3NIV = Object.assign({}, row.valeur); }
+  return K3NIV || (K3NIV = {});
+}
+const k3Niv = n => k3NivAll()[n] || K3RFLV[n] || [0, K3RFCL.length - 1];
+const k3NivTxt = ([a, b]) => a === b ? K3RFCL[a] : K3RFCL[a] + ' à ' + K3RFCL[b];
+function k3NivHtml(n){
+  const r = k3Niv(n);
+  if (!isDevUser()) return `<span class="k3nv2">${k3NivTxt(r)}</span>`;
+  const sel = (i, l) => `<select data-nv="${i}" data-n="${esc(n)}" aria-label="${l} : ${esc(n)}">${K3RFCL.map((c, j) => `<option value="${j}" ${j === r[i] ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
+  return `<span class="k3nv2 k3nvd">${sel(0, 'Première classe')}<i>à</i>${sel(1, 'Dernière classe')}</span>`;
+}
+function k3NivSet(n, i, v){
+  const all = k3NivAll(), old = all[n], r = k3Niv(n).slice();
+  r[i] = v; if (r[0] > r[1]) r[1 - i] = v;
+  all[n] = r; k3Draw();
+  K3NIVQ = K3NIVQ.then(async () => {
+    try {
+      const cur = await sb.from('regles_metier').select('valeur').eq('cle', K3NIVKEY);
+      if (cur.error) throw cur.error;
+      const base = Object.assign({}, cur.data && cur.data[0] ? cur.data[0].valeur : all, {[n]: r});
+      const {error} = await sb.from('regles_metier').upsert({cle: K3NIVKEY, libelle: 'Niveaux de classe des fiches routines', valeur: base, updated_at: new Date().toISOString()});
+      if (error) throw error;
+      K3NIV = base; toast('Niveaux enregistrés : ' + k3NivTxt(r));
+    } catch(e){ if (old) all[n] = old; else delete all[n]; k3Draw(); toast('Les niveaux n’ont pas pu être enregistrés.'); }
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="k3rcat"]'); if (b){ K3N.cat = b.dataset.v; k3Draw(); } });
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('select[data-nv]'); if (s) k3NivSet(s.dataset.n, +s.dataset.nv, +s.value); });
+const k3RfOk = (n, c) => { const i = K3RFCL.indexOf(c), r = k3Niv(n); return i < 0 || !r || (i >= r[0] && i <= r[1]); };
 k3pRoutines = function(){
   const c = K3N.cls || '';
   const groups = K3R.map(([t, l]) => [t, k3L(l).filter(([n]) => k3RfOk(n, c))]).filter(g => g[1].length);
-  k3Screen('sed', 'Fiches routines', 'routine', `<div class="k3chips k3cls" role="group" aria-label="Classe">${['', ...K3RFCL].map(v => `<button type="button" class="${v === c ? 'on' : ''}" aria-pressed="${v === c}" data-a="k3rfc" data-v="${v}">${v || 'Toutes les classes'}</button>`).join('')}</div>` + groups.map(([t, l]) => `<section class="k3group"><h3>${t}</h3><ul class="k3vg">${l.map(([n, d, m]) => `<li title="${esc(d)}">${k3Pep(K3RF[n].fig)}<b>${n}</b><small>${m} min</small><div class="k3f3">${k3Fbtns('k3rf', n, '')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}" aria-label="Diaporama ${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''));
+  k3Screen('sed', 'Fiches routines', 'routine', `<div class="k3chips k3cls" role="group" aria-label="Classe">${['', ...K3RFCL].map(v => `<button type="button" class="${v === c ? 'on' : ''}" aria-pressed="${v === c}" data-a="k3rfc" data-v="${v}">${v || 'Toutes les classes'}</button>`).join('')}</div>` + (() => { const col = i => ['#C2410C', '#1D4FD8', '#0B6B5C', '#7A2E8E'][i % 4], cur = groups.find(g => g[0] === K3N.cat) || groups[0];
+    return !cur ? '' : `<div class="k3cats" role="tablist" aria-label="Catégorie">${K3R.map(([t], i) => { const ok = groups.some(g => g[0] === t); return `<button type="button" role="tab" aria-selected="${t === cur[0]}" style="--cat:${col(i)}" data-a="k3rcat" data-v="${esc(t)}" ${ok ? '' : 'disabled'}>${t}</button>`; }).join('')}</div>` + [cur].map(([t, l]) => `<section class="k3group k3catp" role="tabpanel" aria-label="${esc(t)}" style="--cat:${col(K3R.findIndex(x => x[0] === t))}"><ul class="k3vg">${l.map(([n, d, m]) => `<li title="${esc(d)}">${k3Pep(K3RF[n].fig)}<b>${n}</b>${k3NivHtml(n)}<small>${m} min</small><div class="k3f3">${k3Fbtns('k3rf', n, '')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}" aria-label="Diaporama ${esc(n)}">▶ Diaporama</button></div></li>`).join('')}</ul></section>`).join(''); })());
 };
 window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const f = document.getElementById('k3dia') ? k3DiaClose : document.getElementById('k3peek') ? k3PeekClose : null; if (f){ e.stopImmediatePropagation(); f(); } }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a="k3rfc"]'); if (b){ K3N.cls = b.dataset.v; k3Draw(); } });
@@ -14297,7 +14456,7 @@ function r3Menu(l){
 const R3G = [['sed', 'Sédentarité'], ['ap', 'AP & Sport'], ['prev', 'Santé'], ['defi', 'Défis'], ['inter', 'Interdisciplinaires']];
 const r3Groups = () => { const L = r3List(); return R3G.map(([g, t]) => [g, t, L.filter(x => x[4] === g)]).filter(x => x[2].length); };
 /* les contenus du Kit École sont réservés aux coachs, aux clubs et au développeur ; la mémoire est ouverte à tous */
-const r3School = () => ['ecole','classe'].includes(k3Acc()) || has('libFull') || isDevUser() || isClubAccount(me);
+const r3School = () => ['ecole','classe','joueur'].includes(k3Acc()) || has('libFull') || isDevUser() || isClubAccount(me);
 const R3S = {cur: 'sed', game: 'paires', g: null, timer: null};
 const r3Stop = () => { clearInterval(R3S.timer); clearTimeout(R3S.timer); R3S.timer = null; };
 const r3Shuffle = a => { const t = a.slice(); for (let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
@@ -14387,9 +14546,9 @@ function r3Open(v){
   body.innerHTML = '<div class="r3wrap"><p class="ztxt">Chargement de vos données…</p></div>';
   const turn = R3S.turn = (R3S.turn || 0) + 1;
   /* on récupère d'abord la version du compte, puis on affiche (6 s au plus sans réseau) */
-  Promise.race([r3Chain(r3Pull), new Promise(res => setTimeout(res, 6000))]).then(() => {
+  Promise.race([r3Chain(r3Pull).then(() => r3Chain(k3FamMerge)), new Promise(res => setTimeout(res, 6000))]).then(() => {
     if (turn !== R3S.turn || !body.isConnected) return;
-    body.innerHTML = `<iframe title="${F[2]}" src="ecole/index.html?u=${encodeURIComponent(me.id || '')}&p=${page}${me && me.license === 'coach' && page === 'a-sport' ? '&f=sport' : ''}#${page}"></iframe>`;
+    body.innerHTML = `<iframe title="${F[2]}" src="ecole/index.html?u=${encodeURIComponent(me.id || '')}&p=${page}#${page}"></iframe>`;
     r3Status(r3State);
     const fr = body.querySelector('iframe');
     fr.addEventListener('load', () => { try { const w = fr.contentWindow; w.addEventListener('hashchange', () => { const p = w.location.hash.slice(1); const own = Object.keys(R3K).find(k => r3Main(k, p));
