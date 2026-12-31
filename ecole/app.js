@@ -5209,7 +5209,7 @@ function stuGames(pid){
 function setupChallenges2(){
   const w = canWrite, dis = w ? '' : 'disabled';
   return `<section class="panel boardwrap"><h2 class="sh">Challenges</h2>
-    <p class="muted" style="margin:0 0 12px">Un challenge regroupe plusieurs équipes. Choisis son type : classement, tour du monde ou un jeu où les pas débloquent des indices, des lettres ou des pièces de puzzle. Les paliers comptent les ${ul()} de chaque équipe (total compensé, pour que les petites équipes ne soient pas désavantagées).</p>
+    
     <form class="addrow needs-write" data-form="challenge"><input class="in" id="new-ch" placeholder="Nom du nouveau challenge" autocomplete="off" required><button class="btn sm">Ajouter</button></form>
     ${state.challenges.length ? '' : '<div class="empty"><strong>Aucun challenge</strong>Crée un challenge pour commencer.</div>'}
     ${state.challenges.map(c => { const T = CH_TYPES[c.type], n = chUnits(c);
@@ -7224,7 +7224,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t) return; const d = t.dataset;
   switch (d.act){
-    case 'lb-sel': ui.lb[d.key].sel = d.id; ui.lbPop = ui.tab === 'a-recre' ? d.id : null; render(); if (innerWidth < 900){ const el = document.querySelector('.lbdetail'); if (el) el.scrollIntoView({behavior: 'smooth'}); } break;
+    case 'lb-sel': ui.lb[d.key].sel = d.id; ui.lbPop = ui.tab === 'a-recre' || ui.tab === 's-jeux' ? d.id : null; render(); if (innerWidth < 900){ const el = document.querySelector('.lbdetail'); if (el) el.scrollIntoView({behavior: 'smooth'}); } break;
     case 'lb-f': { const f = ui.lb[d.key].f; f[d.k] = String(f[d.k] || '') === d.v ? '' : d.v; render(); break; }
     case 'lb-unf': ui.lb[d.key].f[d.k] = ''; render(); break;
     case 'lb-clear': ui.lb[d.key].f = {}; ui.lb[d.key].q = ''; render(); break;
@@ -8693,7 +8693,7 @@ document.addEventListener('drop', e => {
 window.__oiscl = {mods: () => ({EXOS, generateSheet, generateSession, ACTIVITES, FAMILLES, filterActs, MATERIEL, schemaSVG, FIG}), VW, VH, SCENES, drawVideoFrame, podiumItems, ui, makeEvents, preloadLogos, load: d => { state = normalize(d); }};
 /* Récrés actives : l'aperçu de la fiche s'ouvre dans une fenêtre */
 function lbPopHTML(){
-  if (!ui.lbPop || ui.tab !== 'a-recre') return '';
+  if (!ui.lbPop || (ui.tab !== 'a-recre' && ui.tab !== 's-jeux')) return '';
   const it = libItem(ui.lbPop); if (!it) return '';
   return `<div class="lbpop" data-act="lb-popx"><div class="lbpopw" role="dialog" aria-modal="true" aria-label="Aperçu de la fiche" data-act="lb-popin"><header><h3>Aperçu de la fiche</h3><button class="btn sm" data-act="lb-popx">Fermer ✕</button></header><div class="lbpopc">${libDetail(it)}</div></div></div>`;
 }
@@ -8704,7 +8704,9 @@ document.addEventListener('click', e => {
   ui.lbPop = null; render();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.lbPop){ ui.lbPop = null; render(); } });
-render = (f => (...a) => { if (ui.tab !== 'a-recre') ui.lbPop = null; return f(...a); })(render);
+/* aperçu ouvert : le cadre de la rubrique couvre toute la place sous le menu */
+new MutationObserver(() => { try { parent.document.documentElement.classList.toggle('k3popup', !!document.querySelector('.lbpop')); } catch (e){} }).observe(document.documentElement, {childList: true, subtree: true});
+render = (f => (...a) => { if (ui.tab !== 'a-recre' && ui.tab !== 's-jeux') ui.lbPop = null; return f(...a); })(render);
 /* sans vidéoprojecteur : un élève fait le modèle (fiche à imprimer ou guide sur tablette) */
 const MD = {v: null, t: null, i: 0, end: 0, phase: ''};
 function mdSteps(v){ const cat = v.cat === 'mat' ? Object.fromEntries(CAT_MAT.map(x => [x[0], {n: x[1], c: x[2]}])) : null;

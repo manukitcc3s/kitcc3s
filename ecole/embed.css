@@ -6,8 +6,9 @@
 .lbwrap.solo .lbrow{cursor:default}
 .lbsolo{gap:8px;margin:6px 0 12px}
 .lbwrap.solo .lbrow{cursor:pointer}
-.lbpop{position:fixed;inset:0;z-index:9000;background:rgba(15,33,48,.6);display:flex;align-items:center;justify-content:center;padding:12px}
-.lbpopw{background:#fff;border-radius:16px;width:min(900px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.lbpop{position:fixed;inset:0;z-index:9000;background:rgba(15,33,48,.6);display:flex;align-items:stretch;justify-content:center;padding:4px}
+.lbpop .nvbanner{display:none}
+.lbpopw{background:#fff;border-radius:16px;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
 .lbpopw>header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #e3e8ee}
 .lbpopw h3{margin:0}
 .lbpopc{overflow:auto;padding:12px 16px}
@@ -18,6 +19,24 @@
 .lbfc.on{background:#1e4fd8;border-color:#1e4fd8;color:#fff;font-weight:600}
 .lbfc span{margin-left:4px;font-size:15px}
 
+/* écrans compacts : moins de marges, cadres côte à côte */
+body:has(.pstrip3){zoom:.86}
+.pstrip3:empty,#view>.pstrip3{display:none}
+#view .panel{padding:10px 12px;margin:0 0 8px}
+#view h2,#view h2.sh{font-size:16px;margin:0 0 6px}
+#view h3{margin:8px 0 4px;font-size:14px}
+#view h2.subh{margin:2px 0 4px}
+#view p{margin:4px 0}
+#view .empty{padding:10px}
+#view .drop{padding:12px}
+#view .toolbar,#view .row{margin-top:4px;margin-bottom:6px;gap:8px}
+@media (min-width:700px){
+  #view:has(>h2.subh){column-count:2;column-gap:10px}
+  #view:has(>h2.subh)>section{break-inside:avoid}
+  #view:has(>form),#view:has(>.pstrip3+section+section){display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;align-items:start}
+  .lbwrap.solo .lblist .btn{padding:4px 8px;font-size:12px;min-height:0}
+  .lbwrap.solo .lblist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;align-items:start}
+}
 .kanav{display:flex;flex-wrap:wrap;margin-bottom:14px}
 .kalist{list-style:none;margin:10px 0;padding:0}
 .karow{display:flex;gap:12px;align-items:center;margin:10px 0}
