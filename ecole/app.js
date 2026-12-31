@@ -617,9 +617,10 @@ function weekFilters(){
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`;
   const sel = (k, label, all, opts, cur) => `<label class="wkf"><span>${label}</span><select class="in" data-chg="wk-f" data-k="${k}" aria-label="Filtrer par ${label.toLowerCase()}">${opt('', all, cur)}${opts}</select></label>`;
   const parts = [];
-  if (groups.length) parts.push(sel('fG', 'Groupe-source', 'Tous', groups.map(g => opt(g, g, e.fG || '')).join('') + opt('__none', 'Sans groupe-source', e.fG || ''), e.fG || ''));
+  if ((state.challenges || []).length) parts.push(sel('fC', 'Challenge', 'Tous', state.challenges.map(ch => opt(ch.id, ch.name, c)).join(''), c));
+  const grp = !c ? groups : groups.filter(g => state.players.some(p => p.list === g && pTeamsOf(p).some(t => inChal(t, c))));
+  if (groups.length) parts.push(sel('fG', 'Groupe-source', 'Tous', grp.map(g => opt(g, g, e.fG || '')).join('') + (!c || state.players.some(p => !p.list && pTeamsOf(p).some(t => inChal(t, c))) ? opt('__none', 'Sans groupe-source', e.fG || '') : ''), e.fG || ''));
   if (state.teams.length) parts.push(sel('fT', 'Équipe', 'Toutes', teams.map(t => opt(t.id, t.name, e.fT || '')).join(''), e.fT || ''));
-  if (multiCh()) parts.push(sel('fC', 'Challenge', 'Tous', state.challenges.map(ch => opt(ch.id, ch.name, c)).join(''), c));
   const on = !!(e.fG || e.fT || e.fC);
   return parts.length ? `<div class="wkfilters">${parts.join('')}${on ? '<button class="btn ghost sm" data-act="wk-fclear">Tout afficher</button>' : ''}</div>` : '';
 }
@@ -753,24 +754,22 @@ function viewWeek(){
   const range = `${f(days[0], {day:'numeric', month: f(days[0], {year:'numeric'}) === f(days[6], {year:'numeric'}) && parseISO(days[0]).getMonth() === parseISO(days[6]).getMonth() ? undefined : 'long'})} au ${f(days[6], {day:'numeric', month:'long', year:'numeric'})}`;
   const isCur = weekStartOf(todayISO(), state.weekStart) === days[0];
   const groups = state.teams.map(t => ({t, ps: ps.filter(x => (primaryTeam(x) || {}).id === t.id)})).concat([{t:null, ps: ps.filter(x => !primaryTeam(x))}]).filter(g => g.ps.length);
-  return `<section class="panel wk">
-    ${weekFilters()}
+  return `<section class="panel wk k3wk">
+    <div class="k3wkhead"><div class="k3wkg">${weekFilters()}
     <div class="wk-top">
       <div class="daynav"><button class="btn ghost sm" data-act="wk-pl" data-n="-1" aria-label="Joueur précédent">‹</button>
         <select class="in wk-pick" id="wk-player" data-chg="wk-player" aria-label="Joueur">${groups.map(g => `<optgroup label="${g.t ? esc(g.t.name) : 'Sans équipe'}">${g.ps.map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <button class="btn ghost sm" data-act="wk-pl" data-n="1" aria-label="Joueur suivant">›</button>
         <span class="muted tn">${idx + 1}/${ps.length}</span></div>
-      <button class="btn ghost sm" data-act="pdf-open" aria-expanded="${!!ui.entry.pdf}">📄 Fiches PDF</button>
       <span class="wk-start muted">La semaine commence le ${DOW[state.weekStart].toLowerCase()}${fullStaff() ? ' · <button class="link" data-act="tab" data-tab="params">modifier</button>' : ''}</span>
     </div>
-    ${ui.entry.pdf ? pdfBox(p) : ''}
     <div class="daybar">
       <div class="daynav"><button class="btn ghost sm" data-act="wk-week" data-n="-1" aria-label="Semaine précédente">‹</button>
         <span class="daylabel">Semaine du ${esc(range)}</span>
         <button class="btn ghost sm" data-act="wk-week" data-n="1" aria-label="Semaine suivante">›</button>
         ${isCur ? '' : `<button class="btn ghost sm" data-act="wk-today">Cette semaine</button>`}</div>
       <div class="muted tn" id="wk-sum"></div>
-    </div>
+    </div></div>${pdfBox(p)}</div>
     <div class="wlist2">${days.map(d => weekRow(p, d)).join('')}</div>
     <div class="wk-foot">
       <div class="wk-fill"><span class="muted">Remplir les jours vides :</span><span class="chips">${presets().map(n => `<button class="chip" data-act="wk-fill" data-n="${n}">${fmt(n)}</button>`).join('')}</span></div>
@@ -8546,7 +8545,7 @@ document.addEventListener('change', e => {
     case 'pl-sel': { const m = ui.setup.selp = ui.setup.selp || {}; if (t.checked) m[id] = 1; else delete m[id]; armed = null; render(); break; }
     case 'pl-selall': { const m = ui.setup.selp = ui.setup.selp || {}; const q = norm(ui.setup.plq || ''); const lf = ui.setup.list; $$('#pl-rows .prow:not([hidden]) [data-chg=pl-sel]').forEach(c => { if (t.checked) m[c.dataset.id] = 1; else delete m[c.dataset.id]; }); armed = null; render(); break; }
     case 'gs-rename': { if (!canWrite) break; const nv = val.trim().slice(0, 40); state.players.forEach(p => { if (p.list === id) p.list = nv; }); if (ui.setup.list === id) ui.setup.list = nv; touch(); render(); break; }
-    case 'wk-f': ui.entry[t.dataset.k] = val; if (t.dataset.k === 'fC' && ui.entry.fT){ const tm = teamOf(ui.entry.fT); if (val && tm && !inChal(tm, val)) ui.entry.fT = ''; } render(); break;
+    case 'wk-f': ui.entry[t.dataset.k] = val; if (t.dataset.k === 'fC') ui.entry.fG = ui.entry.fT = ''; render(); break;
     case 'hide-placed': ui.setup.hidePlaced = t.checked; render(); break;
     case 'team-name': { const tm = teamOf(id); if (tm && val.trim()){ tm.name = val.trim(); touch(); } else if (tm) t.value = tm.name; break; }
     case 'player-name': { const p = state.players.find(x => x.id === id); if (p && val.trim()){ p.name = val.trim(); touch(); } else if (p) t.value = p.name; break; }
