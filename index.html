@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-0HK1PHDDOa5nNKrPjwOKUqCTvSpeOOhrV5GG/W8xaq4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DFGHxUOamixZMjB4JoyQc8vdyExj5k0jUkJQCExFA1k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2337,6 +2337,14 @@ html.k3popup #r3box .r3body iframe{position:absolute;inset:0;width:100%;height:1
 #r3box .k3line li.k3cod>.k3val{flex:none;padding:5px 2px;align-self:center}
 #r3box .k3line li.k3cod>button.k3open{min-height:0;height:auto;align-self:center;padding:4px 0;line-height:1.4}
 @media (max-width:600px){#r3box .k3line li.k3cod{flex-wrap:wrap}#r3box .k3line li.k3cod>.k3open{flex-basis:100%;white-space:normal;flex-wrap:wrap}}
+.k3onglets{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;padding:8px 12px 0;border-bottom:2px solid #6b3fd0;margin:0 0 8px}
+#r3box .k3onglets button{border:1px solid #d8ccf3;border-bottom:0;border-radius:10px 10px 0 0;padding:7px 18px;font:600 13.5px inherit;font-family:inherit;background:#efeafb;color:#5b21b6;cursor:pointer}
+#r3box .k3onglets button.on{background:#6b3fd0;border-color:#6b3fd0;color:#fff}
+#r3box .k3body>.k3onglets{margin:-10px -12px 10px}
+#r3box .r3body:has(>.k3onglets){position:relative}
+#r3box .r3body>.k3onglets{position:relative;z-index:51;background:#fff;height:44px;box-sizing:border-box;margin:0}
+#r3box .r3body:has(>.k3onglets) iframe{top:44px;height:calc(100% - 44px)}
+#r3box.k3eqmode .k3onglets{display:none}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -15995,6 +16003,22 @@ document.addEventListener('change', e => {
   c.off = (c.off || []).filter(k => k !== t.value); if (!t.checked) c.off.push(t.value);
   k3RtSave(d, c); k3Draw(); document.getElementById('r3box').scrollTop = y;
 });
+/* étapes « Créer / Composer » : en onglets au-dessus du cadre central, plus sous le menu */
+function k3Onglets(){
+  const box = document.getElementById('r3box'); if (!box) return;
+  const tabs = [...box.querySelectorAll('.r3tabs')].find(t => t.querySelector(':scope > .k3pas'));
+  if (!tabs){ box.querySelectorAll('.k3onglets').forEach(o => o.remove()); return; }
+  const src = tabs.querySelector(':scope > .k3pass');
+  if (src){ tabs._etapes = src.innerHTML; src.remove(); }
+  const body = tabs.parentElement.querySelector(':scope > .r3body, :scope > .k3body'); if (!body) return;
+  let o = body.querySelector(':scope > .k3onglets');
+  if (!tabs._etapes){ if (o) o.remove(); return; }
+  if (o && o._html === tabs._etapes) return;
+  if (!o){ o = document.createElement('div'); o.className = 'k3onglets'; body.prepend(o); }
+  o._html = tabs._etapes; o.innerHTML = tabs._etapes;
+}
+new MutationObserver(k3Onglets).observe(document.body, {childList: true, subtree: true});
+
 (async () => {
   if (!sb){ $app.innerHTML = '<div class="loading">Configuration manquante : renseignez le fichier config.js.</div>'; return; }
   sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY'){ ui.authMode = 'newpw'; me = null; state = null; render(); } });
