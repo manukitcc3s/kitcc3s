@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-3Z7MGqpaB8ab5EsTjfOvKSEKHL/n8HEsIv5DULofa5o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-0HK1PHDDOa5nNKrPjwOKUqCTvSpeOOhrV5GG/W8xaq4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2231,8 +2231,8 @@ html body .hubgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap
 .sgframe,.sgraph,.pgraph,.ilab,select.sfint,select.sfcrit,[data-f="simpleint"],.qvrow:has(.rpechips){display:none!important}
 table.st thead th:nth-child(2),table.st thead th:nth-child(3),table.st tr.stm td:nth-child(2),table.st tr.stm td:nth-child(3){display:none}
 #k3mini{flex:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 8px 0}
-#k3mini button{display:flex;align-items:center;gap:5px;border:1px solid #cfd9e4;background:#fff;color:#1f2a36;border-radius:999px;padding:3px 10px;font:inherit;font-size:.76rem;cursor:pointer}
-#k3mini button.on{background:#0f1c2e;border-color:#0f1c2e;color:#fff}
+#k3mini button{display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--fam,#46596A) 35%,#fff);background:color-mix(in srgb,var(--fam,#46596A) 14%,#fff);color:var(--fam,#1f2a36);font-weight:600;border-radius:999px;padding:3px 10px;font-family:inherit;font-size:.76rem;cursor:pointer}
+#k3mini button.on{background:var(--fam,#0f1c2e);border-color:var(--fam,#0f1c2e);color:#fff}
 #k3mini svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
 #k3pv{top:var(--k3top,0px)!important;align-items:stretch!important;padding:6px!important}
 #k3pv .k3pvw{width:100%!important;height:100%}
@@ -15953,7 +15953,7 @@ function k3sMini(){
   const hub = z.dataset.cur === 'hub', F = R3.find(x => x[0] === z.dataset.cur), g = K3Back.startsWith('hub:defi') || K3Back.startsWith('defi|') ? 'defi' : hub ? z.dataset.hub : F && F[4];
   if (!['sed', 'prev', 'defi'].includes(g) || (hub && !z.dataset.page) || !z.classList.contains('on')) return;
   const list = k3Allowed(g).slice().sort((x, y) => String(x[6]).localeCompare(String(y[6])));
-  const nav = document.createElement('nav'); nav.id = 'k3mini';
+  const nav = document.createElement('nav'); nav.id = 'k3mini'; nav.className = 'f-' + g;
   nav.innerHTML = list.map(t => { const d = t[5] ? `data-a="k3n" data-v="${t[5]}"` : `data-a="r3open" data-v="${t[0]}:${t[4][0][0]}"`;
     const on = t[5] ? z.dataset.page.startsWith('n:' + t[5].replace('|', '')) : z.dataset.cur === t[0];
     return `<button type="button" class="${on ? 'on' : ''}" ${d}>${k3Svg(t[3])}<span>${esc(t[1])}</span></button>`; }).join('');
