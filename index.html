@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-DFGHxUOamixZMjB4JoyQc8vdyExj5k0jUkJQCExFA1k='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-sC5rdRjkMF/HcoHLfG64rnSL2EEAa170a75Cn+5Q8ZY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2345,6 +2345,14 @@ html.k3popup #r3box .r3body iframe{position:absolute;inset:0;width:100%;height:1
 #r3box .r3body>.k3onglets{position:relative;z-index:51;background:#fff;height:44px;box-sizing:border-box;margin:0}
 #r3box .r3body:has(>.k3onglets) iframe{top:44px;height:calc(100% - 44px)}
 #r3box.k3eqmode .k3onglets{display:none}
+.k3corb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;width:100%;margin:4px 0 0;grid-column:1/-1}
+.k3corb button{border:1px solid #c9d3de;background:#fff;border-radius:999px;padding:2px 9px;font:600 11.5px inherit;font-family:inherit;color:#33475b;cursor:pointer}
+.k3corb em{font-style:normal;font-size:11.5px;font-weight:700;color:#C2630A;width:100%;text-align:center}
+#k3cor{position:fixed;inset:0;z-index:10000;background:rgba(10,20,35,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+#k3cor form{background:#fff;border-radius:16px;padding:16px 20px;width:min(560px,100%);color:#13263A}
+#k3cor label{display:block;font-weight:600;font-size:13px;margin:8px 0}
+#k3cor input,#k3cor textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 10px;border:1px solid #c9d3de;border-radius:8px;font:inherit;font-weight:400}
+.k3corn{font-size:12.5px;color:#5b6b7c}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -16018,6 +16026,149 @@ function k3Onglets(){
   o._html = tabs._etapes; o.innerHTML = tabs._etapes;
 }
 new MutationObserver(k3Onglets).observe(document.body, {childList: true, subtree: true});
+
+/* ===================== Kit 3S 1.33 : corrections des routines par le développeur =====================
+   Enregistrées dans regles_metier (modifiable par le seul développeur, règle de la base), puis intégrées
+   aux textes de l'application à la livraison suivante. K3COR_FAIT : date des corrections déjà intégrées. */
+const K3CKEY = 'corrections_routines', K3COR_FAIT = '';
+let K3COR = null, K3CQ = Promise.resolve();
+function k3CorAll(){
+  const row = (state && state.rules || []).find(r => r.cle === K3CKEY);
+  if (row && row !== k3CorAll.seen){ k3CorAll.seen = row; K3COR = Object.assign({}, row.valeur); }
+  return K3COR || (K3COR = {});
+}
+const k3CorGet = k => { const c = k3CorAll()[k]; return c && c.date > K3COR_FAIT ? c : null; };
+function k3CorSet(key, val){
+  const all = k3CorAll(), old = all[key];
+  if (val) all[key] = Object.assign({date: new Date().toISOString()}, val); else delete all[key];
+  const rec = all[key]; k3CorPaint();
+  K3CQ = K3CQ.then(async () => {
+    try {
+      const cur = await sb.from('regles_metier').select('valeur').eq('cle', K3CKEY);
+      if (cur.error) throw cur.error;
+      const base = Object.assign({}, cur.data && cur.data[0] ? cur.data[0].valeur : all);
+      if (rec) base[key] = rec; else delete base[key];
+      const {error} = await sb.from('regles_metier').upsert({cle: K3CKEY, libelle: 'Corrections des routines à intégrer', valeur: base, updated_at: new Date().toISOString()});
+      if (error) throw error;
+      K3COR = base; toast(val ? 'Enregistré : pris en compte à la prochaine livraison' : 'Correction annulée'); k3CorPaint();
+    } catch(e){ if (old) all[key] = old; else delete all[key]; k3CorPaint(); toast('La correction n’a pas pu être enregistrée.'); }
+  });
+}
+/* champs modifiables de chaque sorte de routine */
+function k3CorInfo(key){
+  const [sorte, a] = key.split('|');
+  if (sorte === 'fiche'){ const d = k3RfInfo(a); if (!d) return null; let desc = '';
+    for (const [, l] of K3R){ const r = k3L(l).find(x => x[0] === a); if (r) desc = r[1]; }
+    return {titre: a, champs: [['nom', 'Nom', a], ['desc', 'Description', desc], ['min', 'Durée (minutes)', String(d.min)], ['cons', 'Consigne', d.cons], ['etapes', 'Déroulement (une étape par ligne)', (d.steps || []).join('\n')], ['facile', 'Plus facile', d.f], ['difficile', 'Plus difficile', d.d], ['materiel', 'Matériel', d.mat]]}; }
+  const r = K3_ROUTINES.find(x => x[0] === a); if (!r) return null;
+  return {titre: r[1], champs: [['nom', 'Nom', r[1]], ['desc', 'Description', r[2]], ['etapes', 'Étapes (une par ligne)', r[3].join('\n')]]};
+}
+function k3CorOpen(key){
+  const i = k3CorInfo(key); if (!i) return;
+  const c = k3CorGet(key) || {};
+  const e = document.createElement('div'); e.id = 'k3cor'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Modifier ' + i.titre);
+  e.innerHTML = `<form><h3>Modifier « ${esc(i.titre)} »</h3>${i.champs.map(([k, l, v]) => { const val = c.champs && k in c.champs ? c.champs[k] : v || '';
+    return `<label>${l}${['etapes', 'cons', 'facile', 'difficile'].includes(k) ? `<textarea name="${k}" rows="${k === 'etapes' ? 5 : 2}">${esc(val)}</textarea>` : `<input name="${k}" value="${esc(val)}">`}</label>`; }).join('')}
+    <p class="k3corn">La modification sera intégrée à la prochaine livraison.</p><p><button type="submit" class="btn primary">Enregistrer</button> <button type="button" class="btn" data-x="1">Annuler</button></p></form>`;
+  document.body.appendChild(e);
+  e.addEventListener('click', ev => { ev.stopPropagation(); if (ev.target === e || ev.target.dataset.x) e.remove(); });
+  e.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Escape') e.remove(); });
+  e.querySelector('form').addEventListener('submit', ev => { ev.preventDefault();
+    const champs = {}; i.champs.forEach(([k, , v]) => { const n = ev.target.elements[k].value.trim(); if (n !== String(v || '').trim()) champs[k] = n; });
+    if (champs.nom === '') return toast('Le nom est nécessaire.');
+    e.remove(); k3CorSet(key, Object.keys(champs).length ? {champs} : null); });
+}
+function k3CorBar(key){
+  const c = k3CorGet(key), b = document.createElement('div'); b.className = 'k3corb'; b.dataset.k = key;
+  b.dataset.s = c ? (c.suppr ? 's' : 'm') : '';
+  b.innerHTML = (c ? `<em>${c.suppr ? 'Suppression' : 'Modification'} à la prochaine livraison</em>` : '') +
+    (c && c.suppr ? '' : '<button type="button" data-c="mod">✎ Modifier</button><button type="button" data-c="sup">✕ Supprimer</button>') +
+    (c ? '<button type="button" data-c="ann">Annuler</button>' : '');
+  b.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); const x = ev.target.dataset.c; if (!x) return;
+    if (x === 'mod') k3CorOpen(key);
+    else if (x === 'ann') k3CorSet(key, null);
+    else if (confirm('Supprimer cette routine à la prochaine livraison ?')) k3CorSet(key, {suppr: 1}); });
+  return b;
+}
+function k3CorPut(host, key, apres){
+  const old = apres ? host.parentNode.querySelector(':scope > .k3corb') : host.querySelector(':scope > .k3corb');
+  const c = k3CorGet(key), s = c ? (c.suppr ? 's' : 'm') : '';
+  if (old && old.dataset.k === key && old.dataset.s === s) return;
+  if (old) old.remove();
+  const b = k3CorBar(key); if (apres) host.after(b); else host.appendChild(b);
+}
+function k3CorPaint(){
+  if (!me || !isDevUser()) return;
+  document.querySelectorAll('li [data-a="k3dia"][data-v]').forEach(x => k3CorPut(x.closest('li'), 'fiche|' + x.dataset.v));
+  k3CorGen();
+  const chip = document.querySelector('[data-a="k3preset"].on');
+  if (chip){ const row = chip.parentElement, k = chip.dataset.v;
+    if (k === 'libre') row.parentNode.querySelectorAll(':scope > .k3corb').forEach(x => x.remove()); else k3CorPut(row, 'agenda|' + k, true); }
+  /* routines interdisciplinaires : les boutons ✎ et ✕ de la liste servent ; on affiche seulement l'état */
+  document.querySelectorAll('.k3rtl > li[data-k]').forEach(li => {
+    const key = 'inter|' + (K3N.d || 'fr') + '|' + li.dataset.k, c = k3CorGet(key), s = c ? (c.suppr ? 's' : 'm') : '';
+    let b = li.querySelector(':scope > .k3corb');
+    if (b && b.dataset.s === s && b.dataset.k === key) return;
+    if (b) b.remove(); if (!c) return;
+    b = document.createElement('div'); b.className = 'k3corb'; b.dataset.k = key; b.dataset.s = s;
+    b.innerHTML = `<em>${c.suppr ? 'Suppression' : 'Modification : « ' + esc(c.champs.t + ' · ' + c.champs.x) + ' »'} à la prochaine livraison</em><button type="button">Annuler</button>`;
+    b.querySelector('button').addEventListener('click', ev => { ev.stopPropagation(); k3CorSet(key, null); });
+    li.appendChild(b);
+  });
+}
+/* développeur : modifier ou supprimer une routine d'origine enregistre une correction officielle */
+window.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-a="k3rt-del"],[data-a="k3rt-ok"]');
+  if (!b || !me || !isDevUser()) return;
+  const d = K3N.d || 'fr', k = b.dataset.v || ''; if (!/^[bn]\d+$/.test(k)) return;
+  const o = k3RtBase(d).find(x => x.k === k); if (!o) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const avant = {t: o.t, x: o.x, a: o.a || ''};
+  if (b.dataset.a === 'k3rt-del'){ if (confirm('Supprimer « ' + (o.t === 'Problème' ? o.x : o.t) + ' » à la prochaine livraison ?')) k3CorSet('inter|' + d + '|' + k, {suppr: 1, avant}); return; }
+  const champs = k3RtVals(b.closest('.k3addf')); if (!champs.t || !champs.x) return toast('Le titre et le texte sont nécessaires.');
+  K3RS.edit = ''; k3CorSet('inter|' + d + '|' + k, {champs, avant}); k3Draw();
+}, true);
+setInterval(() => { try { k3CorPaint(); } catch(e){ console.warn(e); } }, 900);
+new MutationObserver(() => { if (!k3CorPaint.t) k3CorPaint.t = setTimeout(() => { k3CorPaint.t = 0; try { k3CorPaint(); } catch(e){ console.warn(e); } }, 150); }).observe(document.documentElement, {childList: true, subtree: true});
+/* tous les autres contenus qui ont un statut (fiches, vidéos, exercices, séances, plans, quiz, défis) :
+   « Corriger » à côté du statut. La suppression se fait avec le statut « Refusé ». */
+function k3CorTexte(sel){
+  const avant = sel.previousElementSibling;
+  const h = sel.dataset.kv.startsWith('plan|') && avant ? avant : sel.closest('li, article, figure, .lrow, .excard, .k3body') || sel.parentElement;
+  const net = e => e ? [...e.childNodes].filter(n => !(n.matches && n.matches('select,button,.k3ed,.k3val,.k3corb'))).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim() : '';
+  const t = net(h.querySelector('b,strong,h3,.tt,figcaption,summary')) || net(h.querySelector('[data-id]')) || sel.dataset.kv.split('|').pop();
+  const blocs = h.classList.contains('k3body') ? [] : [...h.querySelectorAll('p,small,div,span')].filter(e => !e.querySelector('div,p,select,button,h3,ul')).map(net).filter(y => y.length > 20 && y !== t);
+  const x = blocs.sort((a, b) => b.length - a.length)[0] || '';
+  return {titre: t, texte: x === t ? '' : x};
+}
+function k3CorOuvrir(kv, vu){
+  const key = 'texte|' + kv, c = k3CorGet(key) || {}, v = Object.assign({titre: vu.titre, texte: vu.texte, note: ''}, c.champs);
+  const e = document.createElement('div'); e.id = 'k3cor'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Corriger ' + vu.titre);
+  e.innerHTML = `<form><h3>Corriger « ${esc(vu.titre)} »</h3><label>Titre<input name="titre" value="${esc(v.titre)}"></label><label>Texte<textarea name="texte" rows="4">${esc(v.texte)}</textarea></label>
+    <label>Autre correction (contenu de la fiche, schéma, durée…)<textarea name="note" rows="4" placeholder="Décrivez le changement voulu">${esc(v.note)}</textarea></label>
+    <p class="k3corn">Intégré à la prochaine livraison. Pour supprimer l’élément, choisissez le statut « Refusé ».</p>
+    <p><button type="submit" class="btn primary">Enregistrer</button> <button type="button" class="btn" data-x="1">Annuler</button>${c.date ? ' <button type="button" class="btn" data-x="2">Retirer la correction</button>' : ''}</p></form>`;
+  document.body.appendChild(e);
+  e.addEventListener('click', ev => { ev.stopPropagation(); if (ev.target.dataset.x === '2') k3CorSet(key, null); if (ev.target === e || ev.target.dataset.x) e.remove(); });
+  e.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Escape') e.remove(); });
+  e.querySelector('form').addEventListener('submit', ev => { ev.preventDefault();
+    const champs = {}; ['titre', 'texte', 'note'].forEach(k => { const n = ev.target.elements[k].value.trim(); if (n !== (k === 'note' ? '' : vu[k])) champs[k] = n; });
+    e.remove(); k3CorSet(key, Object.keys(champs).length ? {champs, avant: vu} : null); });
+}
+function k3CorGen(){
+  k3ValDocs().forEach(doc => {
+    if (!doc.getElementById('k3ed-css')) doc.head.insertAdjacentHTML('beforeend', '<style id="k3ed-css">.k3ed{border:1px solid #c9d3de;background:#fff;color:#33475b;border-radius:999px;padding:3px 9px;margin:4px 2px;font:600 11.5px sans-serif;cursor:pointer;align-self:center;flex:none;width:auto!important}.k3ed.on{background:#C2630A;border-color:#C2630A;color:#fff}</style>');
+    doc.querySelectorAll('select.k3val').forEach(sel => {
+      const kv = sel.dataset.kv; if (kv.startsWith('fiche-routine|') || kv.startsWith('routine|')) return;
+      let b = sel.nextElementSibling; const on = !!k3CorGet('texte|' + kv);
+      if (!b || !b.classList.contains('k3ed')){ b = doc.createElement('button'); b.type = 'button'; b.className = 'k3ed';
+        b.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); const s = b.previousElementSibling; if (s && s.dataset.kv) k3CorOuvrir(s.dataset.kv, k3CorTexte(s)); });
+        b.addEventListener('keydown', ev => ev.stopPropagation()); sel.after(b); }
+      const txt = on ? '✎ Correction en attente' : '✎ Corriger';
+      if (b.textContent !== txt){ b.textContent = txt; b.classList.toggle('on', on); }
+    });
+  });
+}
 
 (async () => {
   if (!sb){ $app.innerHTML = '<div class="loading">Configuration manquante : renseignez le fichier config.js.</div>'; return; }
