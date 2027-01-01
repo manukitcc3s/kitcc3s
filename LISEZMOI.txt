@@ -1,13 +1,14 @@
-Kit 3S - mise à jour 1.39 (01/01/2027)
+Kit 3S - mise à jour 1.41 (contient aussi la 1.40)
 
-À envoyer sur GitHub (dépôt manukitcc3s/kitcc3s, branche main) :
-1. Décompressez ce fichier zip sur votre ordinateur.
-2. Sur GitHub : « Add file » puis « Upload files ».
-3. Faites glisser ensemble : index.html, sw.js et le dossier « ecole » entier.
-4. Cliquez sur « Commit changes », attendez 2 à 3 minutes, puis rechargez le site deux fois.
+1. Sur GitHub (dépôt manukitcc3s/kitcc3s) : Add file > Upload files.
+2. Glisser ensemble index.html, sw.js et le dossier ecole (sans LISEZMOI.txt), puis Commit changes.
+3. Attendre 1 à 2 minutes, puis recharger le site deux fois.
+Ne pas toucher à config.js. Rien à faire dans Supabase.
 
-Rien à faire dans Supabase. Ne touchez pas à config.js.
+Contenu
+- Fiches au format « La passe à 5 / La course relais » : exercices (forme, équilibre, santé, chaise),
+  routines, jeux, fiches et leçons interdisciplinaires, tests physiques.
+- Tests physiques : la fiche, puis la feuille de résultats en page 2.
+- Apport de la 1.40 : schéma, muscles en rouge, position, consigne, sécurité ; contenus « Supprimé » retirés.
 
-Contenu :
-- AP, Sports et Cycles : seuls les contenus « Définitif » restent.
-- Routines « Se grandir » et « Se grandir assis » supprimées.
+Les rotations, variables, positions et règles de sécurité ajoutées sont à valider par un professionnel.

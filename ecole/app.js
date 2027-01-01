@@ -9100,6 +9100,15 @@ const FUSER = [ADR, CHN, REL, BAS, COR, EQU, LOU, P5];
     ['v1', 'v2', 'defi'].forEach(k => delete f[k]);
     Object.assign(f, {seul: F, t: F.titre, resume: F.resume, schema: () => svg(F), consigne: F.cons.join(' '), rot: F.rot, secu: F.secu, dispo: [F.mise], vreg: []});
   });
+  /* 1.41 : toutes les autres fiches au même format */
+  LIB.forEach(it => {
+    if (it.seul || !F2_TYPES.includes(it.type)) return;
+    const x = f2(it), sch = it.schema ? it.schema() : '';
+    const F = {titre: x.t, resume: x.sous, mat: '', mise: (it.dispo || []).join(' ') || x.baseTxt, cons: [it.consigne].filter(Boolean), rot: x.rot,
+      vars: [...(x.vars || []), ...(it.vreg || []), ...(it.defi ? ['Défi : ' + it.defi] : [])], secu: it.secu || 'Espace dégagé, chaises rangées ; chacun à son rythme.',
+      sch: () => String(sch).replace(/<svg([^>]*)>/, (m, a) => `<svg width="520" height="348"${a.replace(/\s(width|height|class)="[^"]*"/g, '')}>`)};
+    it.seul = F;
+  });
   const a = LIB.find(x => x.id === 'rc-adresse'), c = LIB.find(x => x.id === 'rc-chenille');
   if (a) a.vjeu = [['Ligne de lancer', ['2 m', '3 m', '4 m']], ['Lancer', ['à deux mains', 'main droite / main gauche', 'à rebond']], ['Cibles', ['taille des cibles']]];
   if (c) Object.assign(c, {cyc: ['mat', 'c2', 'c3'], n: 'Équipes de 4 à 6', dur: '10 à 15 min', vjeu: [['Passes', ['par-dessus la tête', 'entre les jambes', 'alterner haut / bas']], ['Remonter', ['en slalomant', 'en dribblant', 'à cloche-pied']], ['Plot de départ', ['avancé', 'reculé']]]});

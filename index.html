@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HoRe1yXTdCzcp8LGTIZn4KeAO0V9wgLgLsFkOfCFWOE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-2Ncpy0D3a+cTylnCy9jr101lyarykASHwthgwUJyQVQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2379,6 +2379,8 @@ html.k3popup #r3box .r3body iframe{position:absolute;inset:0;width:100%;height:1
 .k3nrf figure{margin:0;text-align:center}.k3vg .k3nrf svg{width:100%;height:auto;max-height:96px}.k3nrf figcaption{font-size:10.5px;line-height:1.2;color:#425466}
 .k3nrfd .k3nrf figure{width:120px}.k3nrfd .k3nrf svg{width:100%;max-height:120px}
 .k3val[data-s=d]{background:#1E4FD8!important;color:#fff}
+.k3exf .k3exfig{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.k3exf figure{margin:0;flex:1 1 220px;max-width:300px;text-align:center;border:1px solid var(--line,#dde3ea);border-radius:12px;padding:8px;background:#fff}
+.k3exf figure svg{width:100%;height:190px}.k3bth{display:block;height:74px;margin:4px 0}.k3bth svg{height:74px;width:100%}.k3exf figcaption{font-size:12px;color:#5b6b7b}.k3exf h4{margin:12px 0 4px}.k3exf p{margin:0}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -3767,17 +3769,17 @@ function bodySVG(e){
   const fig = (x0, back) => { const X = v => x0 + v;
     let h = `<circle cx="${X(20)}" cy="8" r="6.5" fill="${g}"/>` + R(null, X(17), 13, 6, 5, 1);
     if (!back){ h += E('epaules', X(9.5), 21, 5, 4.2) + E('epaules', X(30.5), 21, 5, 4.2) + R('pecs', X(13), 18, 6.6, 9, 3) + R('pecs', X(20.4), 18, 6.6, 9, 3)
-      + E('biceps', X(6.5), 31, 3, 6) + E('biceps', X(33.5), 31, 3, 6) + E(null, X(4.5), 45, 2.6, 6.5) + E(null, X(35.5), 45, 2.6, 6.5)
+      + E('biceps', X(6.5), 31, 3, 6) + E('biceps', X(33.5), 31, 3, 6) + E('avantbras', X(4.5), 45, 2.6, 6.5) + E('avantbras', X(35.5), 45, 2.6, 6.5)
       + R('abdos', X(15.5), 28.5, 9, 17, 3) + R('obliques', X(11.5), 29, 3.6, 15, 2) + R('obliques', X(24.9), 29, 3.6, 15, 2)
       + R(null, X(12), 45.5, 16, 7, 3) + E('quadriceps', X(14.5), 64, 4.6, 12) + E('quadriceps', X(25.5), 64, 4.6, 12) + `<path d="M${X(18.4)} 53 L${X(21.6)} 53 L${X(20)} 66 Z" fill="${c('adducteurs')}"/>`
-      + E(null, X(14.5), 87, 3.4, 9) + E(null, X(25.5), 87, 3.4, 9); }
+      + E('jambiers', X(14.5), 87, 3.4, 9) + E('jambiers', X(25.5), 87, 3.4, 9); }
     else { h += `<path d="M${X(14)} 15 L${X(26)} 15 L${X(31)} 22 L${X(20)} 30 L${X(9)} 22 Z" fill="${c('trapezes')}"/>` + E('epaules', X(8.5), 22, 4.6, 4) + E('epaules', X(31.5), 22, 4.6, 4)
       + E('triceps', X(5.5), 31, 3, 6.2) + E('triceps', X(34.5), 31, 3, 6.2) + E(null, X(4.5), 45, 2.6, 6.5) + E(null, X(35.5), 45, 2.6, 6.5)
       + `<path d="M${X(11)} 25 L${X(19.4)} 31 L${X(19.4)} 42 L${X(13)} 40 Z" fill="${c('dorsaux')}"/><path d="M${X(29)} 25 L${X(20.6)} 31 L${X(20.6)} 42 L${X(27)} 40 Z" fill="${c('dorsaux')}"/>`
       + R('lombaires', X(15), 41, 10, 7, 2) + E('abducteurs', X(10.5), 51, 2.6, 4) + E('abducteurs', X(29.5), 51, 2.6, 4) + E('fessiers', X(15.6), 53, 4.6, 5) + E('fessiers', X(24.4), 53, 4.6, 5)
       + E('ischios', X(15), 67, 4.2, 9.5) + E('ischios', X(25), 67, 4.2, 9.5) + E('mollets', X(15), 86, 3.6, 8) + E('mollets', X(25), 86, 3.6, 8); }
     return h; };
-  const lab = [...M].map(m => ({pecs:'pectoraux', epaules:'épaules', biceps:'biceps', triceps:'triceps', abdos:'abdominaux', obliques:'obliques', trapezes:'trapèzes', dorsaux:'dorsaux', lombaires:'lombaires', fessiers:'fessiers', abducteurs:'abducteurs', adducteurs:'adducteurs', quadriceps:'quadriceps', ischios:'ischio-jambiers', mollets:'mollets'})[m]).join(', ');
+  const lab = [...M].map(m => ({jambiers:'muscles du devant de la jambe', avantbras:'avant-bras', pecs:'pectoraux', epaules:'épaules', biceps:'biceps', triceps:'triceps', abdos:'abdominaux', obliques:'obliques', trapezes:'trapèzes', dorsaux:'dorsaux', lombaires:'lombaires', fessiers:'fessiers', abducteurs:'abducteurs', adducteurs:'adducteurs', quadriceps:'quadriceps', ischios:'ischio-jambiers', mollets:'mollets'})[m]).join(', ');
   return `<svg class="bodysvg" viewBox="0 0 92 104" role="img" aria-label="Muscles travaillés : ${esc(lab)}"><title>Muscles travaillés : ${esc(lab)}</title>${fig(2, false)}${fig(50, true)}<text x="22" y="102" text-anchor="middle">face</text><text x="70" y="102" text-anchor="middle">dos</text></svg>`;
 }
 
@@ -16316,7 +16318,7 @@ function k3bList(){
   const n = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const L = (K3B.act === 'tous' ? k3bAllEx() : k3bItems(K3B.act, K3B.tile)).filter(i => (!K3B.kind || i.k === K3B.kind) && (!k3bDev() || K3B.st === 'tous' || k3bSt(i) === K3B.st) && (!K3B.q || n(i.t + ' ' + i.s).includes(n(K3B.q))));
   ul._items = L;
-  ul.innerHTML = L.map((i, x) => `<li data-x="${x}"><button type="button" data-a="k3b-item" data-v="${x}"><em class="k3bk-${i.k}">${K3BK.find(k => k[0] === i.k)[1].slice(0, -1)}</em><b>${esc(i.t)}</b><small>${esc(i.s)}</small></button></li>`).join('') || '<li class="ztxt">Aucun contenu.</li>';
+  ul.innerHTML = L.map((i, x) => `<li data-x="${x}"><button type="button" data-a="k3b-item" data-v="${x}"><em class="k3bk-${i.k}">${K3BK.find(k => k[0] === i.k)[1].slice(0, -1)}</em>${i.thumb ? `<span class="k3bth">${i.thumb()}</span>` : ''}<b>${esc(i.t)}</b><small>${esc(i.s)}</small></button></li>`).join('') || '<li class="ztxt">Aucun contenu.</li>';
   if (k3bDev()){ ul.querySelectorAll('li[data-x]').forEach(li => li.appendChild(k3ValEl(document, L[+li.dataset.x].key))); k3ValPaint(); }
 }
 const k3bClose = () => { const e = document.getElementById('k3bd'); if (e) e.remove(); };
@@ -16829,6 +16831,183 @@ const FUSER = [ADR, CHN, REL, BAS, COR, EQU, LOU, P5];
     const M = KW.kind === 'ap' ? K3W_AP : K3W_SPORT;
     w.querySelectorAll('[data-a="k3w-axis"]').forEach(b => { if (!(M[b.dataset.v] || []).length) b.remove(); });
   };
+})();
+/* ===================== Kit 3S 1.40 : fiche de chaque exercice (gym forme, équilibre, gym santé, gym sur chaise) :
+   schéma, muscles en rouge, position, consigne, règle de sécurité (demande du 01/01/2027) ===================== */
+(() => {
+  /* nom | muscles | position de départ | règle de sécurité */
+  const L = `Debout sur un pied avec appui|fessiers, moyen fessier, mollets, abdos|Debout à côté d’une chaise, une main sur le dossier, pieds largeur de bassin.|Chaise stable et sans roulettes ; reposer le pied dès que l’on vacille.
+Debout sur un pied sans appui|fessiers, moyen fessier, mollets, abdos|Debout près d’un mur ou d’une table, bras ouverts, regard fixe devant.|Toujours un appui à portée de main et un sol dégagé.
+L’arbre|moyen fessier, fessiers, adducteurs, mollets, abdos|Debout, pieds joints, regard posé sur un point fixe.|Ne jamais poser le pied contre le genou ; appui à portée de main.
+L’avion|lombaires, fessiers, ischios, abdos|Debout sur une jambe légèrement fléchie, bras ouverts, près d’un appui.|Dos long ; descendre seulement tant que l’équilibre et le dos restent tenus.
+Sur la pointe des pieds|mollets|Debout, pieds largeur de bassin, mains sur un dossier.|Monter et descendre lentement, sans tordre les chevilles.
+Sur les talons|jambiers, abdos|Debout, pieds largeur de bassin, une main sur un appui.|Appui obligatoire : le risque est de partir en arrière.
+Lever latéral de jambe|moyen fessier, abducteurs|Debout de profil à une chaise, une main sur le dossier, buste droit.|Lever peu et lentement, sans pencher le buste.
+Marche talon-pointe|mollets, moyen fessier, abdos|Debout au début d’une ligne au sol, près d’un mur.|Longer un mur et regarder devant soi, pas ses pieds.
+Marche en arrière près d’un mur|fessiers, ischios, mollets|Debout, une main près du mur, espace libre derrière soi.|Vérifier que rien ne traîne derrière ; petits pas.
+Pas chassés|moyen fessier, adducteurs, quadriceps|Debout de côté, genoux souples, espace dégagé.|Ne pas croiser les pieds ; ralentir si l’on se sent instable.
+Marche avec demi-tours|quadriceps, mollets, moyen fessier, abdos|Debout au début d’un couloir dégagé, près d’un appui.|Tourner par petits pas, sans pivoter sur un seul pied.
+Cercles de hanches|abdos, obliques, lombaires|Debout, pieds écartés largeur de hanches, mains sur les hanches.|Mouvement lent et sans douleur dans le bas du dos.
+Attraper un foulard en équilibre|fessiers, mollets, épaules, abdos|Debout, pieds serrés ou sur un pied, près d’un appui.|Lancer le foulard près du corps pour ne pas provoquer de déséquilibre.
+Passer un ballon autour de la taille|abdos, obliques, épaules|Debout, pieds écartés, ballon tenu à deux mains.|Ballon léger et souple ; s’arrêter en cas de vertige.
+Tendre les bras loin devant|lombaires, ischios, mollets, épaules|Debout à côté d’un mur, pieds à plat, bras tendus devant.|Rester près d’un appui et s’arrêter avant de devoir faire un pas.
+Bras en croix sur un pied|épaules, moyen fessier, fessiers, abdos|Debout, bras à l’horizontale, regard fixe.|Appui à portée de main ; poser le pied dès la perte d’équilibre.
+Ballon lancé en appui sur un pied|épaules, moyen fessier, mollets, abdos|Debout face à un partenaire, sur un pied, sol dégagé.|Ballon léger, lancers doux à hauteur de poitrine.
+Toucher des plots avec le pied|quadriceps, moyen fessier, fessiers, abdos|Debout sur un pied, plots placés devant et sur les côtés.|Plots souples et proches ; un appui à côté de soi.
+Équilibre sur coussin avec appui|mollets, jambiers, fessiers, abdos|Debout sur un coussin ferme, une main sur une chaise.|Coussin posé sur un sol non glissant ; monter et descendre avec l’appui.
+Marche sur place|quadriceps, mollets, fessiers|Debout, pieds largeur de bassin, bras le long du corps.|Garder une allure où l’on peut encore parler.
+Montées de genoux douces|quadriceps, abdos, mollets|Debout, dos droit, près d’un appui.|Monter le genou sans douleur ni à-coup.
+Talons-fesses doux|ischios, mollets|Debout, genoux joints, une main sur un appui si besoin.|Sans cambrer ; amplitude confortable.
+Pas de côté|moyen fessier, adducteurs, quadriceps|Debout, pieds joints, espace libre de chaque côté.|Sol non glissant ; chaussures fermées.
+Boxe debout légère|épaules, triceps, pectoraux, abdos|Un pied légèrement devant l’autre, poings devant la poitrine.|Ne pas verrouiller les coudes et garder de la distance avec les autres.
+Se lever d’une chaise|quadriceps, fessiers, ischios|Assis au bord d’une chaise, pieds à plat sous les genoux.|Chaise contre un mur ; s’aider des mains si nécessaire.
+Demi-flexions au mur|quadriceps, fessiers|Dos contre le mur, pieds un pas en avant, écartés largeur de bassin.|Genoux dans l’axe des pieds, sans descendre sous la douleur.
+Pointes de pieds|mollets|Debout derrière une chaise, mains sur le dossier.|Appui stable ; redescendre lentement.
+Pompes contre le mur|pectoraux, triceps, épaules, abdos|Face au mur à un grand pas, mains à hauteur d’épaules.|Sol non glissant ; corps gainé, sans cambrer.
+Flexion de bras avec bouteilles|biceps, avant-bras|Debout, une bouteille dans chaque main, coudes près du corps.|Bouteilles bien fermées ; souffler en montant, sans élan.
+Élévations latérales des bras|épaules, trapèzes|Debout, bras le long du corps, genoux souples.|Ne pas dépasser la hauteur des épaules ni hausser celles-ci.
+Gainage debout au mur|abdos, épaules, fessiers|Avant-bras au mur, pieds reculés, corps en ligne.|Respirer sans bloquer ; arrêter si le bas du dos tire.
+Cercles d’épaules|épaules, trapèzes|Debout ou assis, dos droit, bras relâchés.|Lentement et sans forcer dans la douleur.
+Ouverture de la poitrine|trapèzes, épaules, pectoraux|Debout, bras devant soi à hauteur de poitrine.|Ne pas cambrer ; ouvrir seulement jusqu’à l’aise.
+Rotations douces du buste|obliques, abdos, lombaires|Debout, pieds écartés, mains sur la poitrine.|Rotation lente, bassin fixe, sans à-coup.
+Étirement des mollets|mollets|Face au mur, mains posées, une jambe tendue en arrière.|Étirer sans rebondir et sans douleur.
+Étirement des cuisses|quadriceps|Debout à côté d’un appui, genoux joints.|Tenir l’appui ; ne pas tirer fort sur le genou.
+Se grandir bras au ciel|épaules, trapèzes, dorsaux|Debout, pieds largeur de bassin, bras le long du corps.|Baisser les bras en cas de vertige ou de gêne à l’épaule.
+Respiration lente|abdos|Assis ou debout, épaules relâchées, une main sur le ventre.|Respirer sans forcer ; reprendre un rythme normal si la tête tourne.
+Relâchement nuque et épaules|trapèzes, épaules|Assis ou debout, dos droit, bras relâchés.|Incliner la tête doucement, jamais de grands cercles rapides.
+Marche assise|quadriceps, abdos, mollets|Assis au bord du siège, dos droit, pieds à plat.|Chaise stable sans roulettes, contre un mur.
+Boxe assise|épaules, triceps, pectoraux, abdos|Assis bien droit, poings devant la poitrine.|Ne pas verrouiller les coudes ; garder ses distances.
+Jumping jack assis|épaules, adducteurs, moyen fessier|Assis au milieu du siège, pieds joints, bras le long du corps.|Chaise sans accoudoirs et stable ; amplitude confortable.
+Pédalage assis|quadriceps, abdos, ischios|Assis, mains qui tiennent l’assise, pieds décollés du sol.|Dos soutenu ; commencer avec un seul pied.
+Extension de jambe assis|quadriceps|Assis au fond du siège, dos droit, pieds à plat.|Tendre le genou sans le claquer ; arrêter en cas de douleur.
+Lever de genou assis|quadriceps, abdos|Assis au bord du siège, dos décollé du dossier.|Mains sur l’assise si besoin, sans partir en arrière.
+Pointes et talons|mollets, jambiers|Assis, pieds à plat sous les genoux.|Mouvement lent ; pieds sur un sol non glissant.
+Lever les bras au ciel|épaules, trapèzes, dorsaux|Assis bien droit, bras le long du corps.|Sans hausser les épaules ni cambrer.
+Flexion de bras assis avec bouteilles|biceps, avant-bras|Assis, une bouteille dans chaque main, coudes près du corps.|Bouteilles bien fermées ; souffler en montant.
+Rowing assis avec élastique|dorsaux, trapèzes, biceps|Assis au bord du siège, élastique bloqué sous les pieds.|Vérifier l’élastique et le bloquer solidement avant de tirer.
+Gainage assis sans dossier|abdos, lombaires|Assis au milieu du siège, pieds à plat, mains sur les cuisses.|Continuer à respirer ; revenir au dossier si le dos fatigue.
+Rouler les épaules|épaules, trapèzes|Assis droit, bras relâchés.|Lentement, sans douleur.
+Cercles de poignets|avant-bras|Assis, bras tendus devant, épaules basses.|Petite amplitude si le poignet est sensible.
+Cercles de chevilles|mollets, jambiers|Assis, une jambe légèrement tendue, talon décollé.|Se tenir à l’assise ; cercles lents.
+Rotation du buste assis|obliques, abdos, lombaires|Assis au milieu du siège, mains croisées sur la poitrine.|Tourner sans à-coup, bassin immobile.
+Inclinaison sur le côté|obliques, dorsaux|Assis droit, les deux fesses posées, une main sur l’assise.|Se pencher doucement sans décoller la fesse opposée.
+S’enlacer puis ouvrir les bras|pectoraux, trapèzes, épaules|Assis droit, bras ouverts à hauteur de poitrine.|Amplitude confortable pour les épaules.
+Étirement de l’arrière de la cuisse|ischios, mollets|Assis au bord du siège, une jambe tendue, talon au sol.|Chaise bien calée ; avancer le buste sans rebond.
+Se grandir et respirer|dorsaux, abdos, trapèzes|Assis droit, mains sur les cuisses, pieds à plat.|Sans cambrer ni bloquer la respiration.
+Souffler longuement|abdos|Assis confortablement, dos droit, une main sur le ventre.|Ne pas forcer ; respirer normalement si la tête tourne.`;
+  const key = n => String(n).replace(/'/g, '’');
+  const D = {}; L.split('\n').forEach(l => { const [n, m, p, s] = l.split('|'); D[n] = {m, p, s}; });
+  BODY_KW.unshift([/jambiers/, ['jambiers']], [/avant-bras/, ['avantbras']]);
+  const strength = n => EXERCISES.find(e => e.sport === 'strength' && key(e.title) === key(n));
+  const fig = k3FigSVG;
+  k3FigSVG = n => fig(n) || fig(key(n)) || (strength(n) ? exPoseSVG(strength(n)) : '');
+  const bloc = (t, x) => x ? `<h4>${t}</h4><p>${esc(x)}</p>` : '';
+  const data = n => {
+    const e = strength(n), d = D[key(n)];
+    if (!e && !d) return '';
+    const muscles = bodySVG(e || {muscles: d.m, title: n});
+    const pos = e ? (e.steps || [])[0] : d.p;
+    const cons = e ? e.desc : k3Cons(n) || k3Cons(key(n)) || (EXERCISES.find(x => key(x.title) === key(n)) || {}).desc || '';
+    const secu = e ? 'Arrêter en cas de douleur.' + ((e.errors || []).length ? ' À éviter : ' + e.errors.map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(' ; ') + '.' : '') : d.s;
+    return {fig: k3FigSVG(n), body: muscles, pos, cons, secu, steps: e ? (e.steps || []).slice(1) : [], cat: e ? e.cat : ''};
+  };
+  const K3MX = {};
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('[data-a="k3mx"]'); if (!b) return;
+    const [n, fmt] = b.dataset.v.split('|'), [tile, x] = K3MX[n];
+    k3Out(fmt, 'fiche-' + k3Slug(n), () => [k3ExoPage(tile, n, x)], async () => {
+      const P = (v, st = 'p') => `<text:p text:style-name="${st}">${k3X(v)}</text:p>`, H = v => `<text:h text:style-name="h2" text:outline-level="2">${k3X(v)}</text:h>`;
+      const img = await k3Raster(k3ExoPage(tile, n, x), 1684, 1191, 'image/png');
+      return k3OdtWrap(`<text:p text:style-name="p"><draw:frame draw:name="f" text:anchor-type="as-char" svg:width="25cm" svg:height="17.68cm"><draw:image xlink:href="Pictures/f.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>`
+        + H('Mise en place') + P(x.pos) + H('Consigne') + P(x.cons) + x.steps.map(P).join('') + H('Sécurité') + P(x.secu), new Map([['Pictures/f.png', img]]));
+    });
+  });
+  const items = k3bItems;
+  k3bItems = (act, tile) => {
+    let out = items(act, tile);
+    if (act === 'sed' && tile === 'mvt') out = out.filter(i => !['Inclinaison sur le côté', 'Le chat et la vache', 'Relâchement nuque et épaules', 'r-croise', 'r-pieds', 'r-animaux'].includes(i.t));
+    if (act !== 'ap' || !['strength', 'balance', 'health', 'chair'].includes(tile)) return out;
+    const seen = new Set();
+    return out.filter(i => { if (i.k !== 'exercice') return true; const k = key(i.t); if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(i => { if (i.k !== 'exercice') return i; const d = i.d; return Object.assign({}, i, {d: () => { const x = data(i.t); if (!x) return d(); x.cat = x.cat || i.s; K3MX[i.t] = [tile, x]; return `<p class="k3mpb"><button type="button" class="btn sm primary" data-a="k3mx" data-v="${esc(i.t)}|pdf">⬇ PDF</button><button type="button" class="btn sm" data-a="k3mx" data-v="${esc(i.t)}|odt">⬇ ODT</button></p><div class="k3mp">${k3ExoPage(tile, i.t, x)}</div>`; }, thumb: () => k3FigSVG(i.t)}); });
+  };
+})();
+/* ===================== Kit 3S 1.41 : toutes les fiches au format « La passe à 5 / La course relais » (demande du 01/01/2027) ===================== */
+(() => {
+  /* o : {fam, title, sub, tags[], sch (fragment SVG dans 460×440), cap, mise, cons[], rot, vars[], secu} */
+  const page = o => {
+    const T = (x, y, s, size, opt) => k3T(x, y, s, size, opt);
+    const card = (x, y, w, h, label, lines, o2 = {}) => {
+      let s = `<rect x="${x + 2}" y="${y + 3}" width="${w}" height="${h}" rx="12" fill="#d9d5cd"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="#c9bca4" stroke-width="1.4"/>`;
+      const lw = Math.max(110, label.length * 9.5 + 36);
+      s += `<rect x="${x + 12}" y="${y + 10}" width="${lw}" height="24" rx="3" fill="#14233a"/>` + T(x + 12 + lw / 2, y + 27, label, 13, {b: 1, c: '#fff', a: 'middle'});
+      let size = o2.size || 15, L;
+      for (;;){ L = []; lines.filter(Boolean).forEach(t => k3Wrap(t, size, w - 30, o2.b).forEach(l => L.push(l)));
+        if (L.length * size * 1.33 <= h - 52 || size <= 9) break; size -= .5; }
+      const max = Math.floor((h - 46) / (size * 1.33));
+      return s + L.slice(0, max).map((l, i) => T(x + 15, y + 40 + size + i * size * 1.33, l, size, o2)).join('');
+    };
+    let s = '<rect width="1123" height="794" fill="#faf9f6"/>' + T(40, 34, String(o.fam).toUpperCase(), 12, {b: 1, c: '#5b6b7c'});
+    let ts = 33; const title = String(o.title).toUpperCase();
+    while (ts > 18 && k3Wrap(title, ts, 860, true).length > 1) ts -= 1;
+    s += T(40, 72, title, ts, {b: 1}) + k3Para(40, 96, o.sub || '', 14, 860, {max: 1}).svg + '<rect x="40" y="108" width="70" height="4" fill="#14a098"/>';
+    if (k3Logo) s += `<image href="${k3Logo}" x="940" y="16" width="143" height="90"/>`;
+    s += T(40, 132, (o.tags || []).filter(Boolean).join(' · ').slice(0, 150), 12, {b: 1});
+    s += '<rect x="42" y="160" width="492" height="598" rx="34" fill="#d9d5cd"/><rect x="40" y="157" width="492" height="598" rx="34" fill="#f3eee6" stroke="#c9bca4"/>';
+    s += '<rect x="92" y="145" width="390" height="32" rx="3" fill="#fff" stroke="#c9bca4"/>' + T(287, 167, '1. SITUATION DE BASE', 17, {b: 1, a: 'middle'});
+    s += '<rect x="58" y="190" width="456" height="506" fill="#fff" stroke="#a5916b" stroke-width="3"/>';
+    [[58, 190], [514, 190], [58, 696], [514, 696]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="7" fill="#f5b700" stroke="#14233a"/>`; });
+    s += `<svg x="64" y="196" width="444" height="494" viewBox="0 0 460 440" preserveAspectRatio="xMidYMid meet">${o.sch || ''}</svg>`;
+    s += k3Para(286, 724, o.cap || '', 13, 450, {b: 1, a: 'middle', max: 2}).svg;
+    s += card(550, 150, 537, 96, 'MISE EN PLACE', [o.mise], {b: 1, size: 14});
+    s += card(550, 258, 537, 196, 'CONSIGNE', o.cons || [], {size: 16});
+    s += card(550, 466, 262, 128, 'ROTATION', [o.rot], {size: 14});
+    s += card(825, 466, 262, 128, 'SÉCURITÉ', [o.secu], {size: 14});
+    s += card(550, 606, 537, 149, 'VARIABLES', (o.vars || []).map(v => '• ' + v), {size: 14});
+    return k3Svg2(s + T(40, 780, 'CC2S Kit 3S', 11, {c: '#5b6b7c'}) + T(1087, 780, 'CC2S · Coach consultant · Santé & sport pour tous', 11, {c: '#5b6b7c', a: 'end'}));
+  };
+  window.k3Model = page;
+  setTimeout(() => k3LoadLogo(), 0);
+  const vb = (svg, x, y, w, h) => String(svg).replace(/<svg([^>]*)>/, (m, a) => `<svg x="${x}" y="${y}" width="${w}" height="${h}"${a.replace(/\s(width|height|x|y|class)="[^"]*"/g, '')}>`);
+  window.k3Vb = vb;
+
+  /* ----- exercices de gym forme, équilibre, santé, chaise ----- */
+  const EX = {
+    strength: ['Gym forme', 'Après la série, on récupère 45 secondes pendant que le partenaire travaille.', ['Nombre de répétitions ou durée', 'Amplitude réduite ou complète', 'Vitesse lente, pause de 2 secondes en bas', 'Avec ou sans charge légère'], '2 à 3 séries de 8 à 12 répétitions, ou 20 à 30 secondes.'],
+    balance: ['Équilibre', 'On change de côté ou de rôle à chaque passage ; un partenaire veille.', ['Avec ou sans appui', 'Durée : 10 à 30 secondes', 'Regard fixe, puis qui se déplace', 'Sol dur, puis coussin ferme'], '2 passages de chaque côté.'],
+    health: ['Gym santé', 'Tout le groupe en même temps ; on récupère entre deux exercices.', ['Plus ou moins lentement', 'Petite ou grande amplitude', 'Avec un appui (chaise, mur)', 'En musique'], '2 × 30 secondes, à un rythme qui permet de parler.'],
+    chair: ['Gym sur chaise', 'Chaises en cercle : chacun propose à son tour le nombre de répétitions.', ['Un membre, puis les deux', 'Plus ou moins vite', 'Avec un ballon ou des bouteilles', 'En musique'], '2 × 30 secondes, à son rythme.']};
+  window.k3ExoPage = (tile, name, d) => {
+    const R = EX[tile], fig = vb(d.fig, 10, 0, 440, 240), body = vb(d.body, 60, 248, 340, 190);
+    return page({fam: `AP & Sport · ${R[0]}`, title: name, sub: d.cons, tags: [R[0], d.cat, R[3]], sch: fig + body, cap: 'L’exercice · en rouge : les muscles travaillés',
+      mise: d.pos, cons: [d.cons, ...(d.steps || []).map((t, i) => `${i + 1} – ${t}`)], rot: R[1], vars: R[2], secu: d.secu});
+  };
+
+  /* ----- fiches routines ----- */
+  k3RfPage = d => page({fam: `Sédentarité · Fiche routine · ${d.cat}`, title: d.n, sub: d.cons, tags: [`${d.min} min`, 'Classe ou groupe', 'Sur place', d.mat],
+    sch: vb(k3RfFig(d, 0, 0, 440), 10, 0, 440, 440), cap: d.ex ? d.ex.join(' → ') : '', mise: 'Chacun a un espace libre autour de lui. Matériel : ' + d.mat + '.',
+    cons: d.steps.map((t, i) => `${i + 1} – ${t}`), rot: 'Tout le monde fait la routine ensemble ; un meneur différent à chaque séance.', vars: ['Plus facile : ' + d.f, 'Plus difficile : ' + d.d], secu: d.secu});
+
+  /* ----- fiches et leçons interdisciplinaires ----- */
+  k3SheetPage = (mode, d) => {
+    const D = K3INTER.find(x => x[0] === d.disc), lv = K3LVL.find(x => x[0] === d.lv)[1], pose = K3IPOSE[d.disc] || 'marche', fiche = mode === 'fiches';
+    const [b0, b1, b2] = d.blocks, geste = PEP.EX[pose].n;
+    return page({fam: `Interdisciplinaire · ${D[1]} · ${fiche ? 'Fiche d’activité' : 'Leçon'}`, title: d.t, sub: `${D[1]} et activité physique · ${lv}`, tags: [lv, D[1], 'Prénom : ....................', 'Date : ....................'],
+      sch: vb(k3Fig(pose, 0, 0, 440), 10, 0, 440, 440), cap: 'Je bouge : ' + geste, mise: 'Debout à côté de sa chaise, espace libre. Une fiche et un crayon par élève.',
+      cons: fiche ? [...b0[1], ...b1[1]] : b0[1], rot: 'On répond par deux : l’un lit, l’autre répond en faisant le mouvement, puis on échange.',
+      vars: fiche ? ['Répondre à l’oral en restant debout', 'Faire le mouvement 30 secondes entre deux questions', 'Défi : expliquer sa réponse à un camarade debout']
+        : [`${b1[0]} : ${b1[1].join(' ')}`, `${b2[0]} : ${b2[1].join(' ')}`],
+      secu: 'Espace dégagé autour de chacun, mouvements doux, chacun peut passer son tour.'});
+  };
+
+  /* ----- tests physiques : la fiche au modèle, puis la feuille de résultats ----- */
+  const oldTest = k3TestPages;
+  k3TestPages = s => { const d = K3TS[s];
+    return [page({fam: 'AP & Sport · Test physique', title: d.t, sub: d.goal, tags: [d.who, 'Résultat : ' + d.mes], sch: vb(k3Fig(d.pose, 0, 0, 440), 10, 0, 440, 440), cap: d.goal,
+      mise: 'Matériel : ' + d.mat, cons: d.steps.map((t, i) => `${i + 1} – ${t}`), rot: 'Par deux : l’un passe le test, l’autre compte et note, puis on échange.',
+      vars: d.sc.map((l, i) => `Niveau ${i + 1} : ${l}`), secu: 'Échauffement avant le test. Chacun peut passer son tour. Arrêter en cas de douleur, de malaise, de vertige ou d’essoufflement inhabituel.'}), ...oldTest(s)];
+  };
+  document.head.insertAdjacentHTML('beforeend', '<style>#k3bd section:has(.k3mp){max-width:1100px;width:96vw}.k3mp>svg{width:100%;height:auto;border:1px solid #dde3ea;border-radius:10px}.k3mpb{display:flex;gap:8px;margin:0 0 8px}</style>');
 })();
 
 (async () => {
