@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-qon8Beem0wwyL9+96e7p9bzqRBiLiw6t6sOpu5E8oI0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HoRe1yXTdCzcp8LGTIZn4KeAO0V9wgLgLsFkOfCFWOE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -16487,6 +16487,8 @@ const k3NewFig = (n, attrs) => k3PepSvg(K3PEP[n], k3PepPeak(K3PEP[n]), attrs || 
     ['Se grandir assis', 'grandira', 'Assis : tirer les bras vers le haut.', 1, C, 'Assis, grandis-toi le plus possible.', [['Tirer les bras vers le haut assis', 60]], 'Monter un bras après l’autre.', 'Tenir dix secondes en haut.', sc],
     ['Boxe et petits cercles assis', 'assis', 'Assis : boxe devant, bras sur les côtés et petits cercles.', 2, C, 'Assis, fais travailler tes bras.', [['Boxe devant assis', 45], ['Bras sur les côtés, petits cercles', 45]], 'Faire des pauses, bras baissés.', 'Accélérer la boxe, agrandir les cercles.', sc]
   ];
+  /* 1.39 : routines passées en « Supprimé » par CC2Sdev */
+  for (let i = R.length; i--;) if (['Se grandir', 'Se grandir assis'].includes(R[i][0])) R.splice(i, 1);
   K3R.length = 0; K3R.push(['Routines', R.map(r => `${r[0]}|${r[2]}|${r[3]}`).join('\n')]);
   Object.keys(K3RF).forEach(k => delete K3RF[k]); Object.keys(K3RGO).forEach(k => delete K3RGO[k]);
   R.forEach(([n, id, desc, min, mat, cons, ex, fa, di, secu]) => {
@@ -16805,6 +16807,27 @@ const FUSER = [ADR, CHN, REL, BAS, COR, EQU, LOU, P5];
     s += box(F.rot ? 849 : 590, 502, F.rot ? 238 : 497, 110, 'SÉCURITÉ', k3Para(F.rot ? 863 : 604, 534, F.secu, F.secu.length > 110 ? 10.5 : 12.5, F.rot ? 214 : 469).svg, '#2e9e5b');
     s += box(590, 632, 497, 122, 'VARIABLES', lines(F.vars.map(v => '• ' + v), 604, F.vars.length > 3 ? 660 : 666, F.vars.length > 3 ? 11 : 12, 469).replace(/^/, F.vars.length > 3 ? '<g transform="translate(0,-2)">' : '<g>') + '</g>', '#1e4fd8');
     return k3Svg2(s);
+  };
+})();
+/* ===================== Kit 3S 1.39 : AP, Sports et Cycles limités aux contenus « Définitif » (demande du 01/01/2027) ===================== */
+(() => {
+  const KEEP = new Set([...FUSER, ...P5S].map(F => F.n));
+  [K3W_AP, K3W_SPORT].forEach(M => Object.keys(M).forEach(ax => { M[ax] = M[ax].filter(e => KEEP.has(e[0])); }));
+  ['ap', 'sport'].forEach(k => { if (K3W_SEA[k]) K3W_SEA[k].length = 0; });
+  for (let i = K3CY.length; i--;) if (K3CY[i].kind === 'ap' || K3CY[i].kind === 'sport') K3CY.splice(i, 1);
+  /* plus de vignette « Cycles » dans la bibliothèque */
+  const tiles = k3bTiles; k3bTiles = act => tiles(act).filter(t => !(act === 'ap' && t[0] === 'cycles'));
+  /* création de séance AP / Sports : plus de séances ni de cycles tout prêts, donc choix des exercices directement */
+  const show = k3wShow;
+  k3wShow = () => {
+    if (!KW || KW.kind === 'gym') return show();
+    if (KW.step === 'mode'){ KW.mode = 'man'; KW.step = 'time'; }
+    show();
+    const w = document.querySelector('.k3wz'); if (!w) return;
+    if (KW.step === 'time'){ const b = w.querySelector('[data-a="k3w-back"]'); if (b) b.remove(); }
+    const s = w.querySelector('.k3steps'); if (s) s.innerHTML = s.innerHTML.replace(/Étape (\d) sur 5/, (m, i) => `Étape ${i - 1} sur 4`);
+    const M = KW.kind === 'ap' ? K3W_AP : K3W_SPORT;
+    w.querySelectorAll('[data-a="k3w-axis"]').forEach(b => { if (!(M[b.dataset.v] || []).length) b.remove(); });
   };
 })();
 

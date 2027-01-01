@@ -9103,6 +9103,8 @@ const FUSER = [ADR, CHN, REL, BAS, COR, EQU, LOU, P5];
   const a = LIB.find(x => x.id === 'rc-adresse'), c = LIB.find(x => x.id === 'rc-chenille');
   if (a) a.vjeu = [['Ligne de lancer', ['2 m', '3 m', '4 m']], ['Lancer', ['à deux mains', 'main droite / main gauche', 'à rebond']], ['Cibles', ['taille des cibles']]];
   if (c) Object.assign(c, {cyc: ['mat', 'c2', 'c3'], n: 'Équipes de 4 à 6', dur: '10 à 15 min', vjeu: [['Passes', ['par-dessus la tête', 'entre les jambes', 'alterner haut / bas']], ['Remonter', ['en slalomant', 'en dribblant', 'à cloche-pied']], ['Plot de départ', ['avancé', 'reculé']]]});
+  /* 1.39 : aucune fiche AP, Sport ou Cycle du Kit École n’est « Définitif » */
+  for (let i = LIB.length; i--;) if (['apq', 'sport', 'cycle'].includes(LIB[i].type)) LIB.splice(i, 1);
   const base = fiche2HTML;
   fiche2HTML = it => {
     if (!it.seul) return base(it);
