@@ -7822,6 +7822,8 @@ ficheBody = (g => it => F2_TYPES.includes(it.type) ? fiche2HTML(it) : g(it))(fic
 /* recherche : mots-clés de l'index */
 function f2Match(it, q){ if (!q) return true; const I = idxOf(it), hay = norm([I.titre, I.resume, I.rubrique, I.sous, ...I.kw, ...(it.vjeu || []).flat(2), it.v1 ? it.v1.t + ' ' + it.v1.txt : '', it.v2 ? it.v2.t + ' ' + it.v2.txt : '', it.rot || ''].join(' ')); return q.split(/\s+/).every(w => hay.includes(w)); }
 /* hooks utilisés par la génération des fichiers (build) */
+window.__kit3sLib = () => LIB.map(it => ({id: it.id, type: it.type, t: it.t, r: String(it.resume || '').slice(0, 90)}));
+window.__kit3sOpen = id => { ui.lbPop = id; render(); };
 window.__kitFiche2 = {ids: () => LIB.filter(it => F2_TYPES.includes(it.type)).map(it => ({id: it.id, type: it.type, dir: F2_RUB[it.type][0]})), data: id => f2(libItem(id)),
   print: id => { let z = document.getElementById('f2zone'); if (!z){ z = document.createElement('div'); z.id = 'f2zone'; document.body.appendChild(z); } z.innerHTML = fiche2HTML(libItem(id)); const el = z.firstElementChild; el.classList.add('printme'); document.body.classList.add('printing'); pageLandscape(true); return true; },
   index: () => LIB.filter(it => F2_TYPES.includes(it.type)).map(it => { const I = idxOf(it); return {id: it.id, titre: it.t, type: it.type, rubrique: F2_RUB[it.type][1], sous_rubrique: F2_RUB[it.type][2], niveaux: it.cyc || [], effectif: it.n || '', duree: it.dur || (it.min ? it.min + ' min' : ''), lieux: (it.lieux || []).map(l => LIEUX[l]), materiel: (it.mats || []).map(m => MAT_TAGS[m]), mots_cles: kwAuto(it), resume: it.resume || '', pdf: 'fiches/' + F2_RUB[it.type][0] + '/' + it.id + '.pdf', odp: 'fiches/' + F2_RUB[it.type][0] + '/' + it.id + '.odp'}; })};
@@ -8792,6 +8794,7 @@ document.addEventListener('change', e => { if (e.target && e.target.dataset && '
 const K3REF = ['Burpee', 'Pompes', 'Gainage', 'Le pont', 'Le vélo', 'Superman', 'La chaise', 'Tir au but', 'Le grimpeur', 'Le guerrier', 'Le grand soleil', 'Ciseaux de jambes', 'Relevés de buste', 'Étirement des bras', 'Pompes contre le mur', 'Le chien tête en bas', 'Coups de pied arrière', 'Étirement des mollets'];
 for (let i = CAT_CP.length; i--;) if (K3REF.includes(FIG.EX[CAT_CP[i]].n)) CAT_CP.splice(i, 1);
 for (let i = CAT_MAT.length; i--;) if (K3REF.includes(CAT_MAT[i][1])) CAT_MAT.splice(i, 1);
+for (let i = LIB.length; i--;) if (['rc-mur'].includes(LIB[i].id)) LIB.splice(i, 1);   // passé en « Supprimé » le 01/01/2027
 /* ===== résultats des quiz : tableau nom, prénom, résultat et fiches corrigées (PDF, ODT) ===== */
 function corrName(r){
   const full = String(pName(r.pid) || '').trim();
