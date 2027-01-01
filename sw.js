@@ -1,6 +1,6 @@
 // CC2S Kit 3S : service worker (application installable, ouverture même sans réseau)
 // Les données (Supabase) passent toujours par le réseau ; seul l'écran de l'application est mis en cache.
-const CACHE = 'kit3s-1.35';
+const CACHE = 'kit3s-1.37';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/logo-entete.png', './icons/logo-complet.png', './fonts/inter-Regular.woff', './fonts/inter-Medium.woff', './fonts/inter-SemiBold.woff', './fonts/inter-Bold.woff', './fonts/figtree-400.woff2', './fonts/figtree-600.woff2', './fonts/figtree-700.woff2', './fonts/figtree-800.woff2', './fonts/bricolage-400.woff2', './fonts/bricolage-600.woff2', './fonts/bricolage-700.woff2', './fonts/bricolage-800.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

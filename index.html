@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HkDOL5zrMO7UX+94VnBmqcFsOCgsG+fIk7NJd0tUuJU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-GSZiteaajooEs7+2ttQ6geJ175iH9gAx81URN2AvxOQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -2353,7 +2353,7 @@ html.k3popup #r3box .r3body iframe{position:absolute;inset:0;width:100%;height:1
 #k3cor label{display:block;font-weight:600;font-size:13px;margin:8px 0}
 #k3cor input,#k3cor textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 10px;border:1px solid #c9d3de;border-radius:8px;font:inherit;font-weight:400}
 .k3corn{font-size:12.5px;color:#5b6b7c}
-.f-biblio{--fam:#0f766e}
+.f-biblio{--fam:#0f766e;--ic:#2bb3a3}
 .k3bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0}
 .k3bcr{font-size:13px;margin:4px 0 8px}.k3bcr button{border:0;background:none;padding:0;color:#0f766e;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:underline}
 .k3bf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
@@ -2374,6 +2374,10 @@ html.k3popup #r3box .r3body iframe{position:absolute;inset:0;width:100%;height:1
 #k3blib{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9500;visibility:hidden}#k3blib.on{visibility:visible;background:rgba(10,20,35,.55)}
 .k3bl li{display:flex;flex-direction:column;align-items:center}.k3bl li>button[data-a]{flex:1}
 .k3bf select{padding:5px 10px;border:1px solid #c9d3de;border-radius:999px;font:inherit}
+.k3vg.k3nrt{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.k3nrf{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:100%;align-content:flex-start;flex:1}.k3nrf figure{width:31%}
+.k3nrf figure{margin:0;text-align:center}.k3vg .k3nrf svg{width:100%;height:auto;max-height:96px}.k3nrf figcaption{font-size:10.5px;line-height:1.2;color:#425466}
+.k3nrfd .k3nrf figure{width:120px}.k3nrfd .k3nrf svg{width:100%;max-height:120px}
 </style></head>
 <body>
 <div id="app"><main class="static-intro" style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2937">
@@ -11325,7 +11329,7 @@ function k3Preset(key){
   K.preset = key; K.title = key === 'libre' ? 'Ma routine' : R[1]; K.sel = R[3].slice();
 }
 // Liste d'exercices proposés pour une routine : ceux du modèle puis ceux des trois activités douces
-const k3Pool = () => ui.k3.mode === 'act' ? K3_EX[ui.k3.sport].map(x => x[1] ? x[0] + ' · ' + x[1] : x[0])
+let k3Pool = () => ui.k3.mode === 'act' ? K3_EX[ui.k3.sport].map(x => x[1] ? x[0] + ' · ' + x[1] : x[0])
   : [...new Set(K3_ROUTINES.find(r => r[0] === ui.k3.preset)[3].concat(K3_ACT.flatMap(k => K3_EX[k].map(x => x[1] ? x[0] + ' · ' + x[1] : x[0]))))];
 const k3Chip = (on, act, v, label, extra) => `<button type="button" class="k3c ${on ? 'on' : ''}" data-a="${act}" data-v="${esc(v)}" aria-pressed="${!!on}">${label}${extra || ''}</button>`;
 function k3Paint(){
@@ -16233,11 +16237,12 @@ function k3bItems(act, tile){
   (K3BL || []).forEach(f => { const m = K3BT[f.type]; if (m && m[0] === act && m[1] === tile) out.push({k: m[2], t: f.t, s: f.r, key: 'fiche-ecole|' + f.id, open: f.id}); });
   if (act === 'sed'){
     if (tile === 'routines'){
-      K3R.forEach(([cat, l]) => k3L(l).forEach(([n, desc, min]) => add('seance', n, `${cat} · ${min} min`, () => { const f = K3RF[n]; return k3bP(desc, f && f.cons) + (f ? k3bUl('Déroulement', f.steps) : '') + `<p class="k3f3">${k3Fbtns('k3rf', n, 'Fiche')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}">▶ Diaporama</button></p>`; }, 'fiche-routine|' + k3ValNorm(n))));
-      K3_ROUTINES.filter(r => r[0] !== 'libre').forEach(r => add('seance', r[1], 'Routine de l’agenda', () => k3bP(r[2]) + k3bUl('Étapes', r[3]), 'routine-agenda|' + r[0]));
+      K3R.forEach(([cat, l]) => k3L(l).forEach(([n, desc, min]) => add('seance', n, `${cat} · ${min} min`, () => { const f = K3RF[n]; return k3bP(desc, f && f.cons) + (f && f.ex ? `<div class="k3nrfd"><span class="k3nrf">${f.ex.map(x => `<figure>${k3NewFig(x)}<figcaption>${esc(x)}</figcaption></figure>`).join('')}</span></div>` : '') + (f ? k3bUl('Déroulement', f.steps) : '') + `<p class="k3f3">${k3Fbtns('k3rf', n, 'Fiche')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}">▶ Diaporama</button></p>`; }, 'fiche-routine|' + k3ValNorm(n))));
+      K3_ROUTINES.filter(r => r[0] !== 'libre' && !K3RF[r[1]]).forEach(r => add('seance', r[1], 'Routine de l’agenda', () => k3bP(r[2]) + k3bUl('Étapes', r[3]), 'routine-agenda|' + r[0]));
     }
+    if (tile === 'routines') Object.keys(K3NEW).forEach(n => add('exercice', n, 'Exercice de routine', () => k3bP(K3NEW[n])));
     if (tile === 'videos') K3_VIDEOS.forEach(v => add('video', v.t, Math.round(v.d / 60) + ' min', () => '<p>Vidéo à lancer depuis l’écran « Vidéos pauses actives ».</p><p><button class="btn primary" data-a="k3b-go" data-v="videos">Ouvrir les vidéos</button></p>', 'video|' + v.id));
-    if (tile === 'mvt') Object.keys(K3PEP).filter(n => !['Étirement des mollets', 'Chat et dos rond', 'Tourner la tête en marchant'].includes(n)).forEach(n => add('exercice', n, 'Mouvement', () => k3bP(k3Cons(n)) || '<p>Mouvement montré dans les vidéos.</p>', 'mouvement|' + k3ValNorm(n)));
+    if (tile === 'mvt') Object.keys(K3PEP).filter(n => !['Étirement des mollets', 'Chat et dos rond', 'Tourner la tête en marchant'].includes(n) && !(K3NEW[n] && K3PEP[n].startsWith('r3_'))).forEach(n => add('exercice', n, 'Mouvement', () => k3bP(k3Cons(n)) || '<p>Mouvement montré dans les vidéos.</p>', 'mouvement|' + k3ValNorm(n)));
   } else if (act === 'ap'){
     const plan = (t, s, d, key) => add('plan', t, s, d, key || 'plan-type|' + tile + '|' + k3ValNorm(t));
     if (tile === 'strength') EXERCISES.filter(e => e.sport === 'strength').forEach(e => add('exercice', e.title, e.cat, () => (e.svg ? `<div class="k3bsvg">${typeof e.svg === 'function' ? e.svg() : e.svg}</div>` : '') + k3bP(e.desc) + k3bUl('Réalisation', e.steps) + k3bUl('À éviter', e.errors)));
@@ -16401,6 +16406,165 @@ const K3MIN = (() => {
   if (state && state.library){ deep(state.library.sessions.filter(t => t.builtin)); deep(state.library.plans.filter(p => p.builtin)); }
   return {kept, gone, all};
 })();
+
+/* ===================== Kit 3S 1.37 : nouvelles routines (demande du 01/01/2027) et vignette Bibliothèque sur l’accueil ===================== */
+const K3NEW = (() => {
+  const L = {torso: 64, neck: 10, head: 22, ua: 30, fa: 28, th: 38, sh: 38};
+  const F = {t: 0, sx: 15, hx: 9, aL1: -10, aL2: -6, aR1: 10, aR2: 6, lL1: -3, lL2: -3, lR1: 3, lR2: 3, jy: 0, fx: 0, dx: 0};
+  const S = {t: 0, sx: 0, hx: 0, aL1: -6, aL2: 6, aR1: 6, aR2: 12, lL1: -4, lL2: -4, lR1: 4, lR2: 4, jy: 0, fx: 1, dx: 0};
+  const f = o => Object.assign({}, F, o), s = o => Object.assign({}, S, o);
+  const A = o => f(Object.assign({lL1: -62, lL2: 0, lR1: 62, lR2: 0}, o));           // assis, de face
+  const C = o => s(Object.assign({lL1: 88, lL2: 0, lR1: 90, lR2: 2, aL1: 20, aL2: 70, aR1: 24, aR2: 74}, o));   // assis, de profil
+  const two = (a, b, dur) => ({dur, k: [[0, a], [.5, b], [1, a]]});
+  const rad = d => d * Math.PI / 180, dir = a => [Math.sin(rad(a)), Math.cos(rad(a))];
+  function joints(key, time){
+    const p = PEP.pose(key, time), tor = [Math.sin(rad(p.t)), -Math.cos(rad(p.t))], perp = [-tor[1], tor[0]];
+    const build = hip => {
+      const neck = [hip[0] + tor[0] * L.torso, hip[1] + tor[1] * L.torso], head = [neck[0] + tor[0] * (L.neck + L.head), neck[1] + tor[1] * (L.neck + L.head)];
+      const sh = k => [neck[0] + perp[0] * k * p.sx - tor[0] * 6, neck[1] + perp[1] * k * p.sx - tor[1] * 6], hp = k => [hip[0] + perp[0] * k * p.hx, hip[1] + perp[1] * k * p.hx];
+      const limb = (o, a1, l1, a2, l2) => { const d1 = dir(a1), m = [o[0] + d1[0] * l1, o[1] + d1[1] * l1], d2 = dir(a2); return [o, m, [m[0] + d2[0] * l2, m[1] + d2[1] * l2]]; };
+      return {hip, neck, head, aL: limb(sh(-1), p.aL1, L.ua, p.aL2, L.fa), aR: limb(sh(1), p.aR1, L.ua, p.aR2, L.fa), lL: limb(hp(-1), p.lL1, L.th, p.lL2, L.sh), lR: limb(hp(1), p.lR1, L.th, p.lR2, L.sh)};
+    };
+    let B = build([150, 0]);
+    const low = Math.max(...[...B.lL, ...B.lR, ...B.aL, ...B.aR, [0, B.head[1] + L.head], [0, 12]].map(q => q[1]));
+    return build([150 - (p.fx ? 8 : 0) + (p.dx || 0), 278 - low - 5 + (p.jy || 0)]);
+  }
+  const OR = '#E4572E', n1 = v => v.toFixed(1);
+  const head = (x, y, a) => `<path d="M${n1(x)} ${n1(y)} l${n1(-11 * Math.cos(a - .5))} ${n1(-11 * Math.sin(a - .5))} M${n1(x)} ${n1(y)} l${n1(-11 * Math.cos(a + .5))} ${n1(-11 * Math.sin(a + .5))}" stroke="${OR}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const rond = (q, rx, ry) => { const a = rad(-60), b = rad(230), x = q[0] + rx * Math.cos(b), y = q[1] + ry * Math.sin(b);
+    return `<path d="M${n1(q[0] + rx * Math.cos(a))} ${n1(q[1] + ry * Math.sin(a))} A${rx} ${ry} 0 1 1 ${n1(x)} ${n1(y)}" stroke="${OR}" stroke-width="4" fill="none" stroke-linecap="round"/>` + head(x, y, Math.atan2(ry * Math.cos(b), -rx * Math.sin(b))); };
+  const fleche = (x, y, x2, y2) => `<path d="M${n1(x)} ${n1(y)} L${n1(x2)} ${n1(y2)}" stroke="${OR}" stroke-width="4" stroke-linecap="round"/>` + head(x2, y2, Math.atan2(y2 - y, x2 - x));
+  const chaise = face => J => { const [x, y] = J.hip, m = '#8FA3B8', b = (a, c, w, h) => `<rect x="${n1(a)}" y="${n1(c)}" width="${w}" height="${h}" rx="4" fill="${m}"/>`;
+    return face ? b(x - 40, y - 52, 80, 40) + b(x - 40, y - 52, 8, 70) + b(x + 32, y - 52, 8, 70) + b(x - 46, y + 10, 92, 10) + b(x - 42, y + 18, 7, 278 - y - 18) + b(x + 35, y + 18, 7, 278 - y - 18)
+      : b(x - 28, y - 62, 9, 74) + b(x - 28, y + 10, 66, 10) + b(x - 26, y + 18, 7, 278 - y - 18) + b(x + 28, y + 18, 7, 278 - y - 18); };
+  /* clé : [nom, consigne, animation, flèches, chaise] */
+  const D = {
+    chevilles: ['Petits cercles de chevilles', 'Pointe du pied au sol, fais de petits cercles avec la cheville, puis change de pied.', two(f({lR1: 14, lR2: 4, aL1: -40, aL2: 40, aR1: 40, aR2: -40}), f({lR1: 22, lR2: 8, aL1: -40, aL2: 40, aR1: 40, aR2: -40}), 2), J => rond([J.lR[2][0] + 2, J.lR[2][1]], 20, 11)],
+    genoux: ['Petits cercles de genoux', 'Genoux serrés et un peu pliés, mains sur les genoux, dessine de petits cercles.', two(s({t: 38, lL1: 30, lL2: -24, lR1: 34, lR2: -22, aL1: 12, aL2: 4, aR1: 16, aR2: 6}), s({t: 32, lL1: 22, lL2: -16, lR1: 26, lR2: -14, aL1: 12, aL2: 4, aR1: 16, aR2: 6}), 2), J => rond([J.lR[1][0] + 6, J.lR[1][1]], 24, 12)],
+    bassin: ['Petits cercles de bassin', 'Mains sur les hanches, pieds écartés, fais de petits cercles avec le bassin.', two(f({dx: -9, t: 6, lL1: -8, lL2: -8, lR1: 16, lR2: 16, aL1: -45, aL2: 55, aR1: 45, aR2: -55}), f({dx: 9, t: -6, lL1: -16, lL2: -16, lR1: 8, lR2: 8, aL1: -45, aL2: 55, aR1: 45, aR2: -55}), 2.4), J => rond([J.hip[0], J.hip[1] + 4], 50, 15)],
+    buste: ['Rotations du buste', 'Pieds écartés, tourne doucement le buste d’un côté puis de l’autre.', two(f({t: -6, aL1: -80, aL2: 40, aR1: 60, aR2: -50}), f({t: 6, aL1: -60, aL2: 50, aR1: 80, aR2: -40}), 2.4), J => rond([J.neck[0], J.neck[1] + 30], 56, 14)],
+    epaules: ['Petits cercles d’épaules', 'Bras relâchés, fais de petits cercles avec les épaules, vers l’arrière puis vers l’avant.', two(f({aL1: -16, aR1: 16}), f({aL1: -24, aR1: 24}), 1.6), J => rond([J.aL[0][0] - 8, J.aL[0][1]], 13, 13) + rond([J.aR[0][0] + 8, J.aR[0][1]], 13, 13)],
+    tete: ['Cercles de tête', 'Fais des cercles lents et petits avec la tête, dans un sens puis dans l’autre.', two(f({t: -5}), f({t: 5}), 4), J => rond([J.head[0], J.head[1] - 22], 30, 11)],
+    haut: ['Tirer les bras vers le haut', 'Bras tendus, grandis-toi comme pour toucher le plafond, puis relâche.', two(f({aL1: -142, aL2: -166, aR1: 142, aR2: 166}), f({aL1: -146, aL2: -170, aR1: 146, aR2: 170, jy: -7}), 4), J => fleche(J.head[0] - 52, J.head[1] + 20, J.head[0] - 52, J.head[1] - 34) + fleche(J.head[0] + 52, J.head[1] + 20, J.head[0] + 52, J.head[1] - 34)],
+    marche: ['Marche sur place', 'Marche sur place en balançant bien les bras.', PEP.EX.marche, null],
+    tandem: ['Marche talon-pointe', 'Avance en posant le talon juste devant la pointe de l’autre pied.', two(s({lR1: 16, lR2: 16, lL1: -14, lL2: -14, aL1: -50, aL2: -50, aR1: 50, aR2: 50}), s({lL1: 16, lL2: 16, lR1: -14, lR2: -14, aL1: -50, aL2: -50, aR1: 50, aR2: 50}), 2), J => fleche(J.hip[0] + 30, 268, J.hip[0] + 92, 268)],
+    genou: ['Montées de genoux', 'Monte un genou puis l’autre à hauteur des hanches.', PEP.EX.genoux, null],
+    talons: ['Talons-fesses', 'Ramène un talon puis l’autre vers les fesses.', PEP.EX.talons, null],
+    pied1: ['Équilibre sur un pied', 'Tiens sur un pied, bras écartés, en fixant un point devant toi.', two(f({aL1: -88, aL2: -92, aR1: 88, aR2: 92, lR1: 62, lR2: -28, t: -2}), f({aL1: -88, aL2: -92, aR1: 88, aR2: 92, lR1: 62, lR2: -28, t: 3}), 3), null],
+    pied2: ['Équilibre sur l’autre pied', 'Change de pied : tiens sur l’autre, bras écartés.', two(f({aL1: -88, aL2: -92, aR1: 88, aR2: 92, lL1: -62, lL2: 28, t: 2}), f({aL1: -88, aL2: -92, aR1: 88, aR2: 92, lL1: -62, lL2: 28, t: -3}), 3), null],
+    surtalons: ['Équilibre sur les talons', 'Lève la pointe des pieds et tiens sur les talons, près d’un appui.', two(s({t: 7, aL1: 45, aL2: 60, aR1: 55, aR2: 70}), s({t: 10, aL1: 45, aL2: 60, aR1: 55, aR2: 70}), 3), J => fleche(J.lR[2][0] + 24, J.lR[2][1] + 2, J.lR[2][0] + 24, J.lR[2][1] - 30)],
+    pointe: ['Équilibre sur la pointe des pieds', 'Monte sur la pointe des pieds et tiens, près d’un appui.', two(s({jy: -9, tip: 1, aL1: 30, aL2: 40, aR1: 36, aR2: 46}), s({jy: -12, tip: 1, aL1: 30, aL2: 40, aR1: 36, aR2: 46}), 3), J => fleche(J.lR[2][0] - 44, J.lR[2][1] + 4, J.lR[2][0] - 44, J.lR[2][1] - 36)],
+    chevillesa: ['Cercles de chevilles assis', 'Assis, tends une jambe et fais de petits cercles avec la cheville, puis change.', two(C({lR1: 88, lR2: 62}), C({lR1: 88, lR2: 72}), 2), J => rond([J.lR[2][0] + 4, J.lR[2][1]], 17, 20), 'profil'],
+    epaulesa: ['Cercles d’épaules bras tendus', 'Assis, bras tendus sur les côtés, fais de petits cercles à partir des épaules.', two(A({aL1: -88, aL2: -90, aR1: 88, aR2: 90}), A({aL1: -96, aL2: -98, aR1: 96, aR2: 98}), 1.4), J => rond(J.aL[0], 17, 17) + rond(J.aR[0], 17, 17), 'face'],
+    tetea: ['Cercles de tête assis', 'Assis, dos droit, fais des cercles lents et petits avec la tête.', two(A({t: -5, aL1: -20, aL2: 30, aR1: 20, aR2: -30}), A({t: 5, aL1: -20, aL2: 30, aR1: 20, aR2: -30}), 4), J => rond([J.head[0], J.head[1] - 22], 30, 11), 'face'],
+    hauta: ['Tirer les bras vers le haut assis', 'Assis, bras tendus, grandis-toi vers le plafond, puis relâche.', two(A({aL1: -142, aL2: -166, aR1: 142, aR2: 166}), A({aL1: -146, aL2: -170, aR1: 146, aR2: 170}), 4), J => fleche(J.head[0] - 52, J.head[1] + 20, J.head[0] - 52, J.head[1] - 34) + fleche(J.head[0] + 52, J.head[1] + 20, J.head[0] + 52, J.head[1] - 34), 'face'],
+    boxea: ['Boxe devant assis', 'Assis au bord de la chaise, donne des coups de poing devant toi, un bras puis l’autre.', two(C({aR1: 90, aR2: 90, aL1: 20, aL2: 150}), C({aL1: 90, aL2: 90, aR1: 20, aR2: 150}), .9), J => fleche(J.head[0] + 44, J.neck[1] - 4, J.head[0] + 96, J.neck[1] - 4), 'profil'],
+    cotesa: ['Bras sur les côtés, petits cercles', 'Assis, bras tendus sur les côtés, dessine de petits cercles avec les mains.', two(A({aL1: -84, aL2: -84, aR1: 84, aR2: 84}), A({aL1: -98, aL2: -100, aR1: 98, aR2: 100}), .9), J => rond(J.aL[2], 15, 15) + rond(J.aR[2], 15, 15), 'face']
+  };
+  const DECO = {}, names = {};
+  Object.entries(D).forEach(([k, [nom, cons, anim, marks, sit]]) => { const key = 'r3_' + k;
+    PEP.EX[key] = {n: nom, c: cons, dur: anim.dur, lin: anim.lin, k: anim.k};
+    DECO[key] = {back: sit ? chaise(sit === 'face') : null, front: marks}; K3PEP[nom] = key; names[nom] = cons; });
+  const base = PEP.svg;
+  PEP.svg = function(key, time, o){ let v = base.call(PEP, key, time, o); const d = DECO[key]; if (!d) return v; const J = joints(key, time);
+    if (d.back){ const i = v.indexOf('>') + 1; v = v.slice(0, i) + d.back(J) + v.slice(i); }
+    return d.front ? v.replace(/<\/svg>$/, d.front(J) + '</svg>') : v; };
+  return names;
+})();
+const k3NewFig = (n, attrs) => k3PepSvg(K3PEP[n], k3PepPeak(K3PEP[n]), attrs || 'class="k3pep" aria-hidden="true"');
+
+/* ----- les 7 routines : remplacent les anciennes et leurs catégories ----- */
+(() => {
+  const A = 'Aucun', C = 'Une chaise stable', sd = 'Garder un appui à portée de main.', sc = 'Chaise sans roulettes, calée si possible. Aucune douleur.';
+  /* nom, clé agenda, description, minutes, matériel, consigne, exercices (nom, secondes), plus facile, plus difficile, sécurité */
+  const R = [
+    ['Réveil articulaire', 'reveil', 'Petits cercles : chevilles, genoux, bassin, buste, épaules, tête.', 3, A, 'Réveille tes articulations en douceur, de bas en haut.', [['Petits cercles de chevilles', 30], ['Petits cercles de genoux', 30], ['Petits cercles de bassin', 30], ['Rotations du buste', 30], ['Petits cercles d’épaules', 30], ['Cercles de tête', 30]], 'Faire de plus petits cercles, une main sur la table.', 'Fermer les yeux et ralentir encore.', 'Mouvements lents, jamais de geste brusque avec la nuque.'],
+    ['Se grandir', 'grandir', 'Tirer les bras vers le haut.', 1, A, 'Grandis-toi le plus possible en respirant calmement.', [['Tirer les bras vers le haut', 60]], 'Monter les bras seulement à hauteur des épaules.', 'Monter en même temps sur la pointe des pieds.', 'Baisser les bras si la tête tourne.'],
+    ['Marche', 'marche', 'Sur place, talon-pointe, montées de genoux, talons-fesses.', 3, A, 'Marche de quatre façons différentes.', [['Marche sur place', 45], ['Marche talon-pointe', 45], ['Montées de genoux', 40], ['Talons-fesses', 40]], 'Ralentir et monter moins haut.', 'Accélérer et ajouter les bras.', 'Sol dégagé, un espace d’un bras autour de chacun.'],
+    ['Équilibre', 'equilibre', 'Un pied, l’autre pied, les talons, la pointe des pieds.', 3, A, 'Tiens chaque position en fixant un point devant toi.', [['Équilibre sur un pied', 30], ['Équilibre sur l’autre pied', 30], ['Équilibre sur les talons', 30], ['Équilibre sur la pointe des pieds', 30]], 'Se tenir à la table.', 'Fermer les yeux, avec un appui tout proche.', sd],
+    ['Réveil articulaire assis', 'reveila', 'Assis : chevilles, épaules bras tendus, tête.', 2, C, 'Réveille tes articulations en restant assis.', [['Cercles de chevilles assis', 40], ['Cercles d’épaules bras tendus', 40], ['Cercles de tête assis', 40]], 'Laisser les bras plus bas.', 'Tenir le dos sans toucher le dossier.', sc],
+    ['Se grandir assis', 'grandira', 'Assis : tirer les bras vers le haut.', 1, C, 'Assis, grandis-toi le plus possible.', [['Tirer les bras vers le haut assis', 60]], 'Monter un bras après l’autre.', 'Tenir dix secondes en haut.', sc],
+    ['Boxe et petits cercles assis', 'assis', 'Assis : boxe devant, bras sur les côtés et petits cercles.', 2, C, 'Assis, fais travailler tes bras.', [['Boxe devant assis', 45], ['Bras sur les côtés, petits cercles', 45]], 'Faire des pauses, bras baissés.', 'Accélérer la boxe, agrandir les cercles.', sc]
+  ];
+  K3R.length = 0; K3R.push(['Routines', R.map(r => `${r[0]}|${r[2]}|${r[3]}`).join('\n')]);
+  Object.keys(K3RF).forEach(k => delete K3RF[k]); Object.keys(K3RGO).forEach(k => delete K3RGO[k]);
+  R.forEach(([n, id, desc, min, mat, cons, ex, fa, di, secu]) => {
+    K3RF[n] = {n, fig: ex[0][0], mat, cons, ex: ex.map(x => x[0]), steps: ex.map(([e, s]) => `${e} (${s} s) : ${K3NEW[e]}`), f: fa, d: di, secu};
+    K3RGO[n] = ex.map(([e, s]) => `${e}~${K3NEW[e]}~${s}`).join('\n');
+  });
+  const libre = K3_ROUTINES.filter(r => r[0] === 'libre');
+  K3_ROUTINES.length = 0; K3_ROUTINES.push(...R.map(r => [r[1], r[0], r[2], r[6].map(([e, s]) => `${e} (${s} s)`)]), ...libre);
+})();
+
+/* écran « Fiches routines » sans catégories */
+k3pRoutines = function(){
+  const c = K3N.cls || '', L = k3L(K3R[0][1]).filter(([n]) => k3RfOk(n, c));
+  k3Screen('sed', 'Fiches routines', 'routine', `<div class="k3chips k3cls" role="group" aria-label="Classe">${['', ...K3RFCL].map(v => `<button type="button" class="${v === c ? 'on' : ''}" aria-pressed="${v === c}" data-a="k3rfc" data-v="${v}">${v || 'Toutes les classes'}</button>`).join('')}</div><ul class="k3vg k3nrt">${L.map(([n, d, m]) => `<li><span class="k3nrf">${K3RF[n].ex.map(e => `<figure>${k3NewFig(e)}<figcaption>${esc(e)}</figcaption></figure>`).join('')}</span><b>${esc(n)}</b>${k3NivHtml(n)}<small>${m} min</small><div class="k3f3">${k3Fbtns('k3rf', n, '')}<button class="btn sm primary" data-a="k3dia" data-v="${esc(n)}" aria-label="Diaporama ${esc(n)}">▶ Diaporama</button></div></li>`).join('') || '<li class="ztxt">Aucune routine pour cette classe.</li>'}</ul>`);
+};
+/* fiche imprimable : un schéma par exercice */
+k3RfPage = function(d){
+  let s = k3Head(`Sédentarité · Fiche routine`, d.n, d.cons, [`${d.min} min`, d.mat]);
+  const box = (x, y, w, h, t, body, c) => k3Box(x, y, w, h) + k3Pill(x + 14, y - 12, t, c) + body;
+  const n = d.ex.length, w = Math.min(260, 1051 / n), x0 = 36 + (1051 - w * n) / 2;
+  s += box(36, 176, 1051, 262, 'SCHÉMAS', d.ex.map((e, i) => { const x = x0 + i * w, sz = Math.min(w - 8, 200); return k3NewFig(e, `x="${x + (w - sz) / 2}" y="190" width="${sz}" height="${sz}"`) + k3Para(x + 6, 408, `${i + 1}. ${e}`, 11, w - 10, {b: 1, max: 2}).svg; }).join(''), '#e4572e');
+  let y = 496; const st = d.steps.map((t, i) => { const p = k3Para(52, y, `${i + 1}. ${t}`, 12.5, 600, {max: 2}); y += p.h + 5; return p.svg; }).join('');
+  s += box(36, 466, 635, 278, 'DÉROULEMENT', st, '#14a098');
+  s += box(695, 466, 392, 82, 'PLUS FACILE', k3Para(709, 506, d.f, 14, 364, {max: 2}).svg, '#2e9e5b');
+  s += box(695, 564, 392, 82, 'PLUS DIFFICILE', k3Para(709, 604, d.d, 14, 364, {max: 2}).svg, '#1e4fd8');
+  s += box(695, 662, 392, 82, 'SÉCURITÉ', k3Para(709, 702, d.secu, 14, 364, {max: 2}).svg, '#e4572e');
+  return k3Svg2(s);
+};
+k3RfOdt = async function(d){
+  const P = (t, st = 'p') => `<text:p text:style-name="${st}">${k3X(t)}</text:p>`, H = t => `<text:h text:style-name="h2" text:outline-level="2">${k3X(t)}</text:h>`;
+  const pics = new Map(); let ex = '';
+  for (let i = 0; i < d.ex.length; i++){
+    const fig = k3NewFig(d.ex[i], 'x="0" y="0" width="480" height="480"').replace(/(<svg[^>]*>)/, '$1<rect width="300" height="300" fill="#fff"/>');
+    pics.set(`Pictures/fig${i}.png`, await k3Raster(fig, 480, 480, 'image/png'));
+    ex += H(`${i + 1}. ${d.ex[i]}`) + `<text:p text:style-name="p"><draw:frame draw:name="fig${i}" text:anchor-type="as-char" svg:width="4cm" svg:height="4cm"><draw:image xlink:href="Pictures/fig${i}.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>` + P(K3NEW[d.ex[i]]);
+  }
+  return k3OdtWrap(`<text:h text:style-name="h" text:outline-level="1">${k3X(d.n)}</text:h>` + P(`Fiche routine · ${d.min} min · Matériel : ${d.mat}`, 'n') + H('Consigne') + P(d.cons, 'b') + ex + H('Variantes') + P('Plus facile : ' + d.f) + P('Plus difficile : ' + d.d) + H('Sécurité') + P(d.secu), pics);
+};
+/* agenda : schéma de chaque exercice */
+const k3sExoAvant = k3sExo;
+k3sExo = function(name, sport){ const n = String(name).replace(/\s*\(\d+ s\)\s*$/, ''); return K3NEW[n] ? {desc: K3NEW[n], svg: () => k3NewFig(n)} : k3sExoAvant(name, sport); };
+
+/* accueil : vignette Bibliothèque à côté des familles */
+const k3ArtAvant = ART.svg;
+ART.svg = k => k !== 'biblio' ? k3ArtAvant(k) : `<svg class="k3scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="240" fill="#d7f0ec"/><rect y="190" width="400" height="50" fill="#a9ddd4"/>${[['#0f766e', 70, 100], ['#E4572E', 106, 120], ['#1E4FD8', 142, 88], ['#F5B700', 178, 112], ['#7A2E8E', 214, 96]].map(([c, x, h]) => `<rect x="${x}" y="${190 - h}" width="32" height="${h}" rx="5" fill="${c}"/><rect x="${x + 7}" y="${204 - h}" width="18" height="7" rx="3" fill="#fff"/>`).join('')}<path d="M256 190 286 92l30 9-30 98z" fill="#14a098"/></svg>`;
+const k3HomeAvant = k3HomeBar;
+k3HomeBar = function(){
+  k3HomeAvant();
+  const z = document.querySelector('#k3homebar .k3fams'); if (!z || !k3bActs().length || z.querySelector('[data-a="k3biblio"]')) return;
+  z.insertAdjacentHTML('beforeend', `<button type="button" class="k3fam f-biblio" data-a="k3biblio">${ART.svg('biblio')}<span class="k3famtx"><b>Bibliothèque</b><small>Fiches, exercices, plans, vidéos</small></span></button>`);
+};
+
+/* agenda : on ne propose que les exercices des nouvelles routines, avec la durée de la routine */
+const k3PoolAvant = k3Pool, k3PresetAvant = k3Preset;
+k3Pool = () => ui.k3.mode === 'act' ? k3PoolAvant()
+  : [...new Set((K3_ROUTINES.find(r => r[0] === ui.k3.preset) || ['', '', '', []])[3].concat(K3_ROUTINES.flatMap(r => r[3])))];
+k3Preset = function(key){
+  k3PresetAvant(key);
+  const r = K3_ROUTINES.find(x => x[0] === key), m = r && k3L(K3R[0][1]).find(x => x[0] === r[1]);
+  ui.k3.min = m ? +m[2] : 5;
+};
+
+/* ===================== Kit 3S 1.37 : routines de Musique supprimées (demande du 01/01/2027) ; fiches et leçons conservées ===================== */
+if (typeof K3RN !== 'undefined') K3RN.mus = [];
+K3INTER.find(x => x[0] === 'mus')[3].routines = [];
+
+/* ===================== Kit 3S 1.37 : éléments passés en « Supprimé » par CC2Sdev (lecture de la base du 01/01/2027, 16 h 15) ===================== */
+const K3DEL137 = (() => {
+  const seq = (a, b) => Array.from({length: b - a + 1}, (_, i) => 'n' + (a + i));
+  /* routines interdisciplinaires : on les exclut sans toucher aux tableaux sources (les réglages sont repérés par position) */
+  const R = {fr: ['b2', 'b6'], emc: [3, 4, 5, 10, 12, 15, 16, 19, 21, 22, 23, 24, 25, 28, 29, 30, 31, 33, 35, 38, 39, 40, 43, 45, 49].map(i => 'n' + i),
+    geo: [...seq(0, 21), ...seq(23, 27)], hist: seq(0, 17)};
+  const S = ['Marcher et rouler', 'Parcours aventure', 'S’orienter dans la cour'];
+  Object.keys(K3W_SEA).forEach(k => { const L = K3W_SEA[k]; for (let i = L.length; i--;) if (S.includes(L[i][1])) L.splice(i, 1); });
+  return {R, S};
+})();
+const k3RtBaseAvant = k3RtBase, k3ItemsAvant = k3Items;
+k3RtBase = function(d){ const x = K3DEL137.R[d] || []; return k3RtBaseAvant(d).filter(r => !x.includes(r.k)); };
+k3Items = function(id){ const d = Object.keys(K3DMAP).find(k => K3DMAP[k] === id), x = K3DEL137.R[d] || []; return k3ItemsAvant(id).filter(r => !x.includes(r.k)); };
 
 (async () => {
   if (!sb){ $app.innerHTML = '<div class="loading">Configuration manquante : renseignez le fichier config.js.</div>'; return; }

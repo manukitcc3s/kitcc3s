@@ -8794,7 +8794,7 @@ document.addEventListener('change', e => { if (e.target && e.target.dataset && '
 const K3REF = ['Burpee', 'Pompes', 'Gainage', 'Le pont', 'Le vélo', 'Superman', 'La chaise', 'Tir au but', 'Le grimpeur', 'Le guerrier', 'Le grand soleil', 'Ciseaux de jambes', 'Relevés de buste', 'Étirement des bras', 'Pompes contre le mur', 'Le chien tête en bas', 'Coups de pied arrière', 'Étirement des mollets'];
 for (let i = CAT_CP.length; i--;) if (K3REF.includes(FIG.EX[CAT_CP[i]].n)) CAT_CP.splice(i, 1);
 for (let i = CAT_MAT.length; i--;) if (K3REF.includes(CAT_MAT[i][1])) CAT_MAT.splice(i, 1);
-for (let i = LIB.length; i--;) if (['rc-mur'].includes(LIB[i].id)) LIB.splice(i, 1);   // passé en « Supprimé » le 01/01/2027
+for (let i = LIB.length; i--;) if (LIB[i].type === 'routine' || ['rc-mur', 'js-chaine', 'js-devine', 'js-jacques', 'js-mime'].includes(LIB[i].id)) LIB.splice(i, 1);   // passé en « Supprimé » le 01/01/2027
 /* ===== résultats des quiz : tableau nom, prénom, résultat et fiches corrigées (PDF, ODT) ===== */
 function corrName(r){
   const full = String(pName(r.pid) || '').trim();
