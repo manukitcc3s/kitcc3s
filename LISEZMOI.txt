@@ -1,10 +1,17 @@
-Kit 3S — mise à jour 1.37 (01/01/2027)
+Kit 3S - mise à jour 1.38 (01/01/2027)
 
-Sur GitHub (dépôt manukitcc3s/kitcc3s, branche main) :
-1. « Add file » > « Upload files ».
-2. Glisser index.html, sw.js ET le dossier ecole (le dossier entier, pas seulement app.js).
-3. Vérifier dans la liste que le fichier s'affiche bien « ecole/app.js ».
-4. « Commit changes ».
-5. Attendre 2 minutes, puis recharger le site deux fois.
+À envoyer sur GitHub (dépôt manukitcc3s/kitcc3s, branche main) :
+1. Décompressez ce fichier zip sur votre ordinateur.
+2. Sur GitHub : « Add file » puis « Upload files ».
+3. Faites glisser ensemble : index.html, sw.js et le dossier « ecole » entier
+   (le dossier, et non les fichiers qu'il contient).
+4. Cliquez sur « Commit changes », attendez 2 à 3 minutes, puis rechargez le site deux fois.
 
-Ne pas toucher à config.js. Rien à faire sur Supabase.
+Rien à faire dans Supabase. Ne touchez pas à config.js.
+
+Contenu :
+- Récrés actives : Adresse contre le mur et La chenille (nouvelles versions),
+  Le défi corde à sauter, Le défi équilibre, Le loup glacé, La passe à 5.
+- AP & Sport : les fiches ci-dessus, La course relais, Le relais par bases,
+  le type « Jeux traditionnels », La passe à 5 puis tir (basket, handball, football).
+- Statut « Définitif ».

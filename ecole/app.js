@@ -8887,6 +8887,235 @@ document.addEventListener('click', async e => {
   const kind = t.dataset.act === 'corr-pdf' ? 'pdf' : 'odt', Qz = libItem(ui.hq.quiz); if (!Qz) return;
   await downloadBlob('fiches-corrigees-' + fileSlug(Qz.t) + '.' + kind, kind === 'pdf' ? corrPdf() : corrOdt());
 });
+/* fiche « Adresse contre le mur » : texte et schéma fournis par l'utilisateur (rc-adresse.odp, 01/01/2027) */
+const ADR = {
+  mise: 'Par classe : 1 cible, 1 zone de lancer, 1 ballon dans la zone de lancer.',
+  cons: ['1 – Le joueur derrière toi est l’arbitre. Depuis ta zone, lance la balle.', '2 – Récupère la balle et repose-la à côté de la zone.', '3 – Si l’arbitre valide le point, va inscrire ton point sur le tableau de score.'],
+  rot: 'Le lanceur se replace dans la zone d’attente.',
+  vars: ['Ligne de lancer : 2 m, 3 m, 4 m', 'Lancer : à deux mains, main droite / main gauche, à rebond', 'Cibles : taille des cibles'],
+  secu: 'Garder de l’espace entre les groupes. Si peu de place disponible, on ramasse sa balle seulement quand tout le groupe a lancé.',
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'], xs = [90, 206, 322, 438];
+    const t = (x, y, s, z = 12, c = '#16233b', a = 'middle') => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="${c}" text-anchor="${a}">${s}</text>`;
+    const pl = (x, y, c, l) => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#16233b"/><rect x="${x - 12}" y="${y + 8}" width="24" height="18" rx="7" fill="${c}" stroke="#16233b"/>${l ? t(x, y + 22, l, 12, c === '#f2b705' ? '#16233b' : '#fff') : ''}`;
+    let s = '<rect x="30" y="8" width="460" height="64" rx="5" fill="#e2d9c8" stroke="#a8987c"/>' + t(30, 88, 'MUR', 12, '#16233b', 'start');
+    xs.forEach((x, i) => { const c = C[i];
+      s += [28, 18, 8].map((r, j) => `<circle cx="${x}" cy="40" r="${r}" fill="${j === 1 ? '#fff' : c}"/>`).join('')
+        + `<path d="M${x} 150V84" stroke="${c}" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x - 5} 85l5-10 5 10z" fill="${c}"/>`
+        + `<rect x="${x - 34}" y="150" width="68" height="46" rx="3" fill="#fff" stroke="${c}" stroke-width="2.5"/>` + pl(x, 160, c) + `<circle cx="${x + 44}" cy="185" r="8" fill="${c}" stroke="#16233b"/>`
+        + pl(x, 212, c, 'A')
+        + `<rect x="${x - 34}" y="250" width="68" height="76" rx="7" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 4"/>` + pl(x - 14, 262, c) + pl(x + 15, 276, c) + pl(x - 14, 298, c); });
+    return s + t(260, 340, 'A = arbitre · ● ballon · pointillés = zone d’attente', 12);
+  }
+};
+
+Object.assign(ADR, {id: 'rc-adresse', n: 'Adresse contre le mur', titre: 'Adresse contre le mur', resume: 'Cibles tracées sur le mur et lignes de lancer au sol : chacun vise une cible et marque des points.', mat: 'Balles, ballons, craie', y: 270});
+/* fiche « La chenille » : texte et schéma fournis par l'utilisateur (rc-chenille.odp, 01/01/2027) ; coquilles corrigées */
+const CHN = {id: 'rc-chenille', n: 'La chenille', titre: 'La chenille', y: 270, mat: '1 ballon par équipe, plots, craie',
+  resume: 'Course relais en file : le ballon passe de main en main et l’équipe avance jusqu’à la ligne d’arrivée.',
+  mise: 'Ligne de départ et ligne d’arrivée à 10-15 m. Par équipe : 1 plot de couleur de départ et 1 plot de couleur d’arrivée. En file derrière le départ, le dernier a le ballon.',
+  cons: ['1 – Au top, le dernier court se placer devant son équipe avec le ballon.', '2 – Il le donne au 2e, qui le donne au 3e… jusqu’au dernier.', '3 – Le dernier court devant à son tour, et ainsi de suite.', 'Passes de main à main : interdit de lancer le ballon.', '1re équipe entièrement arrivée = gagnante.'],
+  rot: 'Chacun devient porteur à son tour. À chaque manche, un autre joueur démarre.',
+  vars: ['Passes : par-dessus la tête, entre les jambes, alterner haut / bas, de côté, en tournant le buste', 'Remonter en slalomant, en dribblant, à cloche-pied', 'Avancer ou reculer le plot de départ pour ceux qui ont déjà marqué des points'],
+  secu: 'Garder de l’espace entre les couloirs. Doubler toujours du même côté, sans pousser.',
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
+    const t = (x, y, s, z = 12) => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="#16233b" text-anchor="middle">${s}</text>`;
+    const pl = (x, y, fill, st, dash) => `<g fill="${fill}" stroke="${st}" ${dash ? 'stroke-dasharray="3 2" stroke-width="1.6"' : ''}><circle cx="${x}" cy="${y}" r="6"/><rect x="${x - 11}" y="${y + 7}" width="22" height="15" rx="6"/></g>`;
+    let s = t(260, 14, 'ARRIVÉE', 13) + '<path d="M40 22H480M40 188H480" stroke="#16233b" stroke-width="3.5"/>';
+    [95, 205, 315, 425].forEach((x, i) => { const c = C[i];
+      s += `<path d="M${x} 148V40" stroke="${c}" stroke-width="3" stroke-dasharray="4 3"/><path d="M${x - 5} 41l5-11 5 11z" fill="${c}"/>` + pl(x, 156, '#fff', c, true)
+        + `<path d="M${x + 14} 312H${x + 38}V168H${x + 22}" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="5 3"/><path d="M${x + 24} 163l-11 5 11 5z" fill="${c}"/>`;
+      [198, 224, 250, 276, 302].forEach((y, j) => { s += pl(x, y, c, '#16233b'); if (j < 4) s += `<path d="M${x - 21} ${y + 10}v15" stroke="#16233b" stroke-width="1.6"/><path d="M${x - 25} ${y + 22}l4 8 4-8z" fill="#16233b"/>`; });
+      s += `<circle cx="${x + 18}" cy="315" r="8" fill="${c}" stroke="#16233b" stroke-width="1.5"/>`; });
+    return s + t(260, 181, 'DÉPART', 12) + t(260, 341, '● ballon · flèches noires = passes · pointillés = course du porteur', 11);
+  }
+};
+/* fiche « La course relais » : texte et schéma fournis par l'utilisateur (rc-relais.odp, 01/01/2027) ; AP & Sports seulement */
+const REL = {n: 'La course relais', titre: 'La course relais', y: 270, mat: '1 témoin par équipe, plots, craie',
+  resume: 'Chaque équipe se relaie : on court jusqu’à l’arrivée puis on passe le témoin au suivant.',
+  mise: 'Ligne de départ et plot de demi-tour à 15-20 m. Par équipe : 1 couloir, 1 couleur, 1 témoin (bâton de relais). Les équipes sont en file derrière le départ.',
+  cons: ['1 – Au top, le 1er de chaque équipe court jusqu’à l’arrivée.', '2 – Il fait demi-tour au plot de demi-tour.', '3 – Il donne le témoin de main à main à celui en attente.', '4 – Le suivant part seulement quand il a le témoin.', 'Gagne la 1re équipe dont tous les joueurs ont couru.'],
+  rot: 'Le coureur est celui qui a le témoin.',
+  vars: ['Témoin : témoin de relais, ballon', 'Déplacement : en courant, en dribblant, ballon au pied…', 'Parcours : ajouter des haies, des plots…', 'Distance : avancer ou reculer le plot de départ selon le niveau de l’équipe', 'Ajouter 2 ou 3 témoins par équipe'],
+  secu: 'Couloirs espacés, retour toujours du même côté. Zone libre après l’arrivée pour freiner (pas de mur). Passage de témoin sur le côté, pas en face à face.',
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
+    const t = (x, y, s, z = 12) => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="#16233b" text-anchor="middle">${s}</text>`;
+    const pl = (x, y, c) => `<g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y}" r="6"/><rect x="${x - 11}" y="${y + 7}" width="22" height="14" rx="6"/></g>`;
+    let s = t(260, 14, 'Plots de demi-tour', 13) + '<path d="M40 190H480" stroke="#16233b" stroke-width="3.5"/>';
+    [95, 205, 315, 425].forEach((x, i) => { const c = C[i];
+      s += `<circle cx="${x + 16}" cy="29" r="6" fill="${c}" stroke="#16233b"/><path d="M${x} 126V42M${x} 184V166" stroke="${c}" stroke-width="3.5"/><path d="M${x - 5} 43l5-11 5 11zM${x - 5} 167l5-11 5 11z" fill="${c}"/>`
+        + `<path d="M${x + 9} 35H${x + 36}V207H${x + 22}" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="5 3"/><path d="M${x + 24} 202l-11 5 11 5z" fill="${c}"/>`
+        + pl(x, 134, c) + `<rect x="${x + 15}" y="138" width="6" height="19" rx="3" fill="${c}" stroke="#16233b"/>`;
+      [200, 223, 246, 269, 292].forEach(y => { s += pl(x, y, c); }); });
+    return s + t(260, 184, 'DÉPART', 12) + t(260, 335, 'Flèche pleine = course · pointillés = retour avec le témoin', 11);
+  }
+};
+/* fiche « Le relais par bases » : texte et schéma fournis par l'utilisateur (rc-relais-bases.odp, 01/01/2027) ; AP & Sports seulement */
+const BAS = {n: 'Le relais par bases', titre: 'Le relais par bases', y: 270, mat: '1 témoin par équipe, plots',
+  resume: 'Le témoin voyage de base en base : chaque coureur fait une portion du parcours.',
+  mise: 'Par équipe : 1 couloir, 1 témoin, 4 plots (départ et bases 2, 3, 4) tous les 10 m, puis la ligne d’arrivée. 1 coureur par base ; le coureur 1 a le témoin.',
+  cons: ['1 – Au top, le coureur 1 part du plot de départ et amène le témoin au coureur 2.', '2 – Le 2 l’amène à la base 3, le 3 à la base 4.', '3 – Le 4 franchit la ligne d’arrivée.', 'Gagne la 1re équipe qui franchit la ligne.'],
+  rot: 'Chaque coureur reste sur sa base d’arrivée. Le dernier se replace à la zone de départ.',
+  vars: ['Témoin : témoin de relais, ballon', 'Déplacement : en courant, en dribblant, ballon au pied…', 'Parcours : ajouter des haies, des plots…', 'Distance : avancer ou reculer le plot de départ selon le niveau de l’équipe'],
+  secu: 'Couloirs espacés, témoin donné en main. Retour du dernier sur le côté, quand la course est finie.',
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
+    const t = (x, y, s, z = 11, f = '#16233b', a = 'middle') => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="${f}" text-anchor="${a}">${s}</text>`;
+    let s = t(260, 16, 'ARRIVÉE', 13) + '<path d="M34 30H500" stroke="#16233b" stroke-width="3.5"/>';
+    [['BASE 4', 112], ['BASE 3', 181], ['BASE 2', 250], ['DÉPART', 319]].forEach(b => { s += `<path d="M34 ${b[1]}H500" stroke="#a3977c" stroke-dasharray="6 4"/>` + t(34, b[1] - 6, b[0], 10, '#16233b', 'start'); });
+    [125, 231, 337, 443].forEach((x, i) => { const c = C[i];
+      [319, 250, 181, 112].forEach((y, j) => {
+        s += `<path d="M${x - 35} ${y}l10-20 10 20z" fill="${c}" stroke="#16233b"/><g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y - 23}" r="6"/><rect x="${x - 11}" y="${y - 16}" width="22" height="15" rx="6"/></g>`
+          + `<path d="M${x} ${y - 33}V${y - 66}" stroke="${c}" stroke-width="3"/><path d="M${x - 5} ${y - 59}l5-11 5 11z" fill="${c}"/>` + t(x + 12, y - 46, j + 1, 11, i === 3 ? '#8a6a00' : c);
+      });
+      s += `<rect x="${x + 15}" y="302" width="6" height="17" rx="3" fill="${c}" stroke="#16233b"/>`
+        + `<path d="M${x + 6} 42H${x + 34}V332H${x + 20}" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="5 3"/><path d="M${x + 22} 327l-11 5 11 5z" fill="${c}"/>`;
+    });
+    return s + t(260, 344, '▲ plot · flèche pleine = course · pointillés = retour du dernier', 10);
+  }
+};
+/* fiche « Le défi corde à sauter » : texte et schéma fournis par l'utilisateur (rc-corde.odp, 01/01/2027) ; nouvelle récré active. La fiche ne prévoit pas de rotation. */
+const COR = {id: 'rc-corde', n: 'Le défi corde à sauter', titre: 'Le défi corde à sauter', y: 270, mat: 'Cordes, craie, chrono, tableau de score',
+  resume: 'Un sauteur par équipe fait un maximum de tours ; son arbitre les compte.',
+  mise: 'Une zone de sauts par équipe, à 5 m au moins de la file d’attente. Par équipe : 1 corde, 1 couleur, 1 arbitre.',
+  cons: ['1 – Le 1er de chaque file va dans sa zone de sauts.', '2 – Au top, il saute jusqu’à ce que la corde s’arrête.', '3 – L’arbitre de l’équipe compte les tours de corde réussis.', 'Gagne l’équipe qui totalise le plus de tours.'],
+  rot: '',
+  vars: ['Parcours : ajouter des haies, des plots, pour aller jusqu’à la zone…', 'Distance : avancer ou reculer le plot de départ selon le niveau de l’équipe', 'Type de sauts : sur 1 pied, croisés…'],
+  secu: '2 m entre les zones, sol plat et sec.',
+  tags: ['C2 · C3 · (Mat. adapté)', 'Équipes de 4 à 6', '10 à 15 min', 'Cour', 'Cordes, craie, chrono, tableau de score'],
+  fiche: {type: 'recre', cyc: ['mat', 'c2', 'c3'], mats: ['cordes', 'craie', 'chrono'], lieux: ['cour'], min: 15, n: 'Équipes de 4 à 6', dur: '10 à 15 min', but: 'Réussir le plus de tours de corde pour son équipe.', vjeu: [['Type de sauts', ['sur 1 pied', 'croisés']], ['Plot de départ', ['avancé', 'reculé']]]},
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
+    const t = (x, y, s, z = 12) => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="#16233b" text-anchor="middle">${s}</text>`;
+    const pl = (x, y, c) => `<g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y}" r="6"/><rect x="${x - 11}" y="${y + 7}" width="22" height="14" rx="6"/></g>`;
+    let s = t(260, 14, 'ZONES DE SAUTS', 13);
+    [95, 205, 315, 425].forEach((x, i) => { const c = C[i];
+      s += `<rect x="${x - 46}" y="22" width="92" height="134" rx="7" fill="#fff" stroke="${c}" stroke-width="3"/><ellipse cx="${x}" cy="80" rx="26" ry="40" fill="none" stroke="${c}" stroke-width="3"/>` + pl(x, 72, c)
+        + `<path d="M${x} 214V172" stroke="${c}" stroke-width="3"/><path d="M${x - 5} 175l5-11 5 11z" fill="${c}"/>`;
+      [240, 262, 284, 306].forEach(y => { s += pl(x, y, c); }); });
+    s += '<path d="M40 232H480" stroke="#16233b" stroke-width="3.5"/><path d="M28 168V222" stroke="#16233b" stroke-width="2"/><path d="M23 170l5-11 5 11zM23 220l5 11 5-11z" fill="#16233b"/>' + t(52, 198, '5 m', 12);
+    return s + t(260, 224, 'ATTENTE', 13) + t(260, 340, 'ovale = corde · 5 m minimum entre zones et attente', 11);
+  }
+};
+/* fiche « Le défi équilibre » : texte et schéma fournis par l'utilisateur (rc-equilibre.odp, 01/01/2027) ; nouvelle récré active. La fiche ne prévoit pas de rotation. */
+const EQU = {id: 'rc-equilibre', n: 'Le défi équilibre', titre: 'Le défi équilibre', y: 270, mat: 'Blocs de proprioception, craie, chrono, tableau de score',
+  resume: 'Un joueur par équipe tient en équilibre sur un bloc ; son arbitre compte les secondes.',
+  mise: 'Une zone d’équilibre par équipe, à 5 m au moins de la file d’attente. Par équipe : 1 bloc, 1 couleur, 1 arbitre.',
+  cons: ['1 – Le 1er de chaque file va sur son bloc.', '2 – Au top, il tient sur le bloc, 30 secondes au maximum.', '3 – S’il réussit, 1 point pour son équipe.', '4 – Le joueur de l’équipe arbitre compte les points de son équipe.'],
+  rot: '',
+  vars: ['Parcours : ajouter des haies, des plots, pour aller jusqu’à la zone…', 'Distance : avancer ou reculer le plot de départ selon le niveau de l’équipe', 'Type de sauts : sur 1 pied, croisés…', 'Type d’équilibre : deux pieds, un pied, bras croisés, les yeux fermés, lancer et rattraper une balle'],
+  secu: 'Bloc stable sur sol plat et sec, 2 m entre les zones. Rien de dur autour ; on descend si on perd l’équilibre. On peut mettre une parade.',
+  tags: ['Mat. · C2 · C3 · C4', 'Équipes de 4 à 6', '10 à 15 min', 'Cour', 'Blocs de proprioception, craie, chrono, tableau de score'],
+  fiche: {type: 'recre', cyc: ['mat', 'c2', 'c3', 'c4'], mats: ['craie', 'chrono'], lieux: ['cour'], min: 15, n: 'Équipes de 4 à 6', dur: '10 à 15 min', but: 'Tenir en équilibre pour marquer des points pour son équipe.', vjeu: [['Type d’équilibre', ['un pied', 'yeux fermés', 'avec une balle']], ['Plot de départ', ['avancé', 'reculé']]]},
+  sch(){
+    const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
+    const t = (x, y, s, z = 12) => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="#16233b" text-anchor="middle">${s}</text>`;
+    const pl = (x, y, c) => `<g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y}" r="6"/><rect x="${x - 11}" y="${y + 7}" width="22" height="14" rx="6"/></g>`;
+    let s = t(260, 14, 'ZONES D’ÉQUILIBRE', 13);
+    [95, 205, 315, 425].forEach((x, i) => { const c = C[i];
+      s += `<rect x="${x - 46}" y="22" width="92" height="134" rx="7" fill="#fff" stroke="${c}" stroke-width="3"/>` + pl(x, 72, c) + `<rect x="${x - 23}" y="94" width="46" height="18" rx="4" fill="${c}" stroke="#16233b" stroke-width="1.5"/>`
+        + `<path d="M${x} 214V172" stroke="${c}" stroke-width="3"/><path d="M${x - 5} 175l5-11 5 11z" fill="${c}"/>`;
+      [240, 262, 284, 306].forEach(y => { s += pl(x, y, c); }); });
+    s += '<path d="M40 232H480" stroke="#16233b" stroke-width="3.5"/><path d="M28 168V222" stroke="#16233b" stroke-width="2"/><path d="M23 170l5-11 5 11zM23 220l5 11 5-11z" fill="#16233b"/>' + t(52, 198, '5 m', 12);
+    return s + t(260, 224, 'ATTENTE', 13) + t(260, 340, 'rectangle = bloc · 5 m minimum entre zones et attente', 11);
+  }
+};
+/* fiche « Le loup glacé » : texte et schéma fournis par l'utilisateur (rc-loup-glace.odp, 01/01/2027) ; nouvelle récré active */
+const LOU = {id: 'rc-loup-glace', n: 'Le loup glacé', titre: 'Le loup glacé', y: 270, mat: 'Craie ou cerceaux, tableau de score',
+  resume: 'Au décompte du loup, tout le monde change de base : il faut retrouver une place avant qu’il prenne la sienne.',
+  mise: 'Des bases tracées au sol, avec autant d’enfants dans chacune. 1 loup. Chaque joueur a 10 points.',
+  cons: ['1 – Le loup compte : « 3, 2, 1 ! ».', '2 – Tous les enfants changent de base.', '3 – Le 1er qui pose un pied dans la base est prioritaire.', '4 – Le loup essaie lui aussi de prendre une place.', '5 – Celui qui n’a pas de base perd 1 point.'],
+  rot: 'Le joueur sans base devient le loup. On repart pour un nouveau décompte.',
+  vars: ['2 loups en même temps, une base en moins', 'Bases plus ou moins éloignées', 'À cloche-pied ou pieds joints', 'En dribblant avec un ballon'],
+  secu: 'Bases espacées, loin des murs. Pas de bousculade : le 1er pied dans la base garde la place.',
+  tags: ['Mat. · C2 · C3', '10 à 15 min', 'Cour', 'Craie ou cerceaux, tableau de score'],
+  fiche: {type: 'recre', cyc: ['mat', 'c2', 'c3'], mats: ['craie', 'cerceaux'], lieux: ['cour'], min: 15, n: 'Classe entière', dur: '10 à 15 min', but: 'Retrouver une base avant que le loup prenne sa place.', vjeu: [['Loups', ['1 loup', '2 loups']], ['Déplacement', ['à cloche-pied', 'pieds joints', 'en dribblant']]]},
+  sch(){
+    const t = (x, y, s, z = 12, f = '#16233b') => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="${f}" text-anchor="middle">${s}</text>`;
+    const pl = (x, y, c) => `<g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y}" r="7"/><rect x="${x - 13}" y="${y + 9}" width="26" height="17" rx="7"/></g>`;
+    const P = [[260, 50, '#d7262b'], [386, 140, '#1f6fc2'], [338, 272, '#2e9e48'], [182, 272, '#f2b705'], [134, 140, '#7b3fa0']];
+    let s = '';
+    P.forEach((a, i) => { const b = P[(i + 1) % 5], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy), ux = dx / n, uy = dy / n;
+      const x1 = a[0] + ux * 52, y1 = a[1] + uy * 52, x2 = b[0] - ux * 52, y2 = b[1] - uy * 52;
+      s += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#a3977c" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M${x2 + ux * 6} ${y2 + uy * 6}L${x2 - ux * 6 - uy * 5} ${y2 - uy * 6 + ux * 5}L${x2 - ux * 6 + uy * 5} ${y2 - uy * 6 - ux * 5}z" fill="#a3977c"/>`; });
+    P.forEach(a => { s += `<circle cx="${a[0]}" cy="${a[1]}" r="44" fill="#fff" stroke="${a[2]}" stroke-width="4"/>` + pl(a[0], a[1] - 12, a[2]); });
+    s += pl(260, 156, '#16233b') + t(260, 177, 'L', 11, '#fff') + t(260, 204, '3, 2, 1…', 14);
+    return s + t(260, 332, 'L = loup · cercle = base · flèches = changer de base (au choix)', 10.5) + t(260, 346, 'Départ : 10 points par joueur · sans base : −1 point', 11.5);
+  }
+};
+/* fiche « La passe à 5 » : texte et schéma fournis par l'utilisateur (rc-passe-a-5.odp, 01/01/2027) ; récré active,
+   et trois versions « 5 passes puis tir » demandées pour le basket, le handball et le football */
+const p5Sch = but => {
+  const t = (x, y, s, z = 12, f = '#16233b') => `<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${z}" font-weight="700" fill="${f}" text-anchor="middle">${s}</text>`;
+  const pl = (x, y, c) => `<g fill="${c}" stroke="#16233b"><circle cx="${x}" cy="${y}" r="7"/><rect x="${x - 12}" y="${y + 9}" width="24" height="16" rx="6"/></g>`;
+  const pass = (x1, y1, x2, y2, n, lx, ly, f = '#d7262b') => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+    return `<path d="M${x1} ${y1}L${x2 - ux * 7} ${y2 - uy * 7}" stroke="${f}" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/><path d="M${x2} ${y2}L${x2 - ux * 11 - uy * 5} ${y2 - uy * 11 + ux * 5}L${x2 - ux * 11 + uy * 5} ${y2 - uy * 11 - ux * 5}z" fill="${f}"/>` + t(lx, ly, n, 13, f); };
+  let s = '<rect x="25" y="20" width="470" height="294" fill="#fff" stroke="#a3977c" stroke-width="4"/>';
+  [[25, 20], [495, 20], [25, 314], [495, 314]].forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#f2b705" stroke="#16233b"/>`; });
+  s += pass(86, 244, 114, 128, '1', 85, 188) + pass(146, 100, 282, 63, '2', 210, 70) + pass(326, 70, 402, 141, '3', 380, 98) + pass(394, 170, 281, 219, '4', 350, 210);
+  [[82, 262], [115, 108], [305, 56], [411, 159], [252, 229]].forEach(p => { s += pl(p[0], p[1], '#d7262b'); });
+  [[202, 104], [328, 116], [153, 200], [373, 242], [142, 276]].forEach(p => { s += pl(p[0], p[1], '#1f6fc2'); });
+  s += '<circle cx="104" cy="272" r="9" fill="#f58a1f" stroke="#16233b"/>';
+  if (but){
+    s += pass(268, 256, 300, 300, '', 0, 0, '#16233b') + t(258, 290, 'TIR', 12);
+    s += but === 'panier' ? '<path d="M292 311h44" stroke="#16233b" stroke-width="4"/><ellipse cx="314" cy="303" rx="13" ry="5" fill="none" stroke="#f58a1f" stroke-width="3"/>'
+      : '<path d="M278 314v-18h72v18" fill="none" stroke="#16233b" stroke-width="3.5"/>';
+    return s + t(260, 332, 'rouge = attaque · bleu = défense · ● jaune = plot', 10.5) + t(260, 346, `1 → 4 puis la 5e passe, et tir ${but === 'panier' ? 'au panier' : 'au but'}`, 11.5);
+  }
+  return s + t(260, 332, 'rouge = attaque · bleu = défense · ● jaune = plot', 10.5) + t(260, 346, '1 → 4 : les passes (la 5e donne le point)', 11.5);
+};
+const P5 = {id: 'rc-passe-a-5', k: 'p5', n: 'La passe à 5', titre: 'La passe à 5', y: 270, mat: '1 ballon, plots, chasubles, tableau de score',
+  resume: 'Deux équipes, un ballon : réussir 5 passes de suite sans que l’adversaire l’intercepte.',
+  mise: '2 équipes avec chasubles, 1 ballon, 1 joueur arbitre dans chaque équipe.',
+  cons: ['1 – L’équipe qui a le ballon se fait des passes en comptant à voix haute.', '2 – 5 passes de suite = 1 point.', '3 – Interdit de marcher avec le ballon et de l’arracher des mains.', '4 – Ballon intercepté, tombé ou sorti : il passe à l’autre équipe, qui repart de zéro.'],
+  rot: 'Après chaque point, le ballon passe à l’autre équipe.',
+  vars: ['Passe à 3 ou à 10', 'Contraintes sur passe : pas de passes par-dessus, ne pas redonner au passeur', 'Joker qui joue avec l’attaque', 'Terrain plus grand ou plus petit', 'Type de balle'],
+  secu: 'Aucun contact : défendre à un pas du porteur. Terrain loin des murs, ballon souple.',
+  tags: ['C2 · C3', '2 équipes de 4 à 6', '10 à 15 min', 'Cour', '1 ballon, plots, chasubles, tableau de score'],
+  fiche: {type: 'recre', cyc: ['c2', 'c3'], mats: ['balles', 'plots'], lieux: ['cour'], min: 15, n: '2 équipes de 4 à 6', dur: '10 à 15 min', but: 'Réussir 5 passes de suite en équipe.', vjeu: [['Nombre de passes', ['3', '10']], ['Terrain', ['plus grand', 'plus petit']]]},
+  sch(){ return p5Sch(''); }
+};
+const P5S = [
+  ['p5bk', 'La passe à 5 et tir au basket', 'Basket-ball', 'panier', '1 panier', '3 – Pas de dribble. Interdit de marcher avec le ballon et de l’arracher des mains.'],
+  ['p5hb', 'La passe à 5 et tir au handball', 'Handball', 'but', '1 but', '3 – Pas de dribble. Interdit de marcher avec le ballon et de l’arracher des mains.'],
+  ['p5fb', 'La passe à 5 et tir au football', 'Football', 'but', '1 but', '3 – Passes au pied. Aucun contact avec le porteur du ballon.']
+].map(([k, n, sport, but, cible, regle]) => ({k, n, titre: n, sport, y: 270, mat: `1 ballon, ${cible}, plots, chasubles`,
+  resume: `Deux équipes, un ballon : 5 passes de suite, puis on va tirer ${but === 'panier' ? 'au panier' : 'au but'}.`,
+  mise: `2 équipes avec chasubles, 1 ballon, ${cible}, 1 joueur arbitre dans chaque équipe.`,
+  cons: ['1 – L’équipe qui a le ballon se fait des passes en comptant à voix haute.', `2 – Après 5 passes de suite, elle va tirer ${but === 'panier' ? 'au panier' : 'au but'}. Tir réussi = 1 point.`, regle, '4 – Ballon intercepté, tombé ou sorti : il passe à l’autre équipe, qui repart de zéro.'],
+  rot: 'Après chaque tir, le ballon passe à l’autre équipe.',
+  vars: ['3 ou 10 passes avant de tirer', 'Ne pas redonner au passeur', 'Joker qui joue avec l’attaque', 'Terrain plus grand ou plus petit', 'Type de balle'],
+  secu: 'Aucun contact : défendre à un pas du porteur. Terrain loin des murs, ballon souple.',
+  sch(){ return p5Sch(but); }}));
+const FUSER = [ADR, CHN, REL, BAS, COR, EQU, LOU, P5];
+/* fiches récré actives remplacées par celles de l'utilisateur */
+(() => {
+  const svg = F => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 348">${F.sch()}</svg>`;
+  FUSER.forEach(F => {
+    let f = LIB.find(x => x.id === F.id);
+    if (!f && F.fiche) { f = FI2(Object.assign({id: F.id}, F.fiche)); LIB.push(f); }
+    if (!f) return;
+    ['v1', 'v2', 'defi'].forEach(k => delete f[k]);
+    Object.assign(f, {seul: F, t: F.titre, resume: F.resume, schema: () => svg(F), consigne: F.cons.join(' '), rot: F.rot, secu: F.secu, dispo: [F.mise], vreg: []});
+  });
+  const a = LIB.find(x => x.id === 'rc-adresse'), c = LIB.find(x => x.id === 'rc-chenille');
+  if (a) a.vjeu = [['Ligne de lancer', ['2 m', '3 m', '4 m']], ['Lancer', ['à deux mains', 'main droite / main gauche', 'à rebond']], ['Cibles', ['taille des cibles']]];
+  if (c) Object.assign(c, {cyc: ['mat', 'c2', 'c3'], n: 'Équipes de 4 à 6', dur: '10 à 15 min', vjeu: [['Passes', ['par-dessus la tête', 'entre les jambes', 'alterner haut / bas']], ['Remonter', ['en slalomant', 'en dribblant', 'à cloche-pied']], ['Plot de départ', ['avancé', 'reculé']]]});
+  const base = fiche2HTML;
+  fiche2HTML = it => {
+    if (!it.seul) return base(it);
+    const F = it.seul, x = f2(it), card = (k, cls, title, body) => f2card(k, cls, title, body);
+    return `<article class="fiche2 f2seul" id="f2-${x.id}"><header class="f2head"><div class="f2tit"><small>${esc(x.rub)}</small><h2>${esc(x.t)}</h2><p>${esc(x.sous)}</p><i></i></div><img class="f2logo" src="${LOGO}" width="150" alt="CC2S · Coach consultant · Santé &amp; sport pour tous"></header>
+    <p class="f2tags">${(F.tags || (it.id === 'rc-chenille' ? [...x.tags.slice(0, -1), F.mat] : x.tags)).map(t => `<span>${esc(t)}</span>`).join('')}</p>
+    <div class="f2grid"><section class="f2panel p1"><h3><span class="f2num">1.</span>Situation de base</h3><figure>${svg(F)}</figure></section>
+    <div class="f2cards">${card('vars', 'c-cons', 'Mise en place', `<p>${esc(F.mise)}</p>`)}${card('consigne', 'c-cons', 'Consigne', F.cons.map(c => `<p>${esc(c)}</p>`).join(''))}${F.rot ? card('rot', 'c-rot', 'Rotation', `<p>${esc(F.rot)}</p>`) : ''}${card('vars', 'c-vars', 'Variables', `<ul>${F.vars.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`)}${card('secu', 'c-secu c-cons', 'Sécurité', `<p>${esc(F.secu)}</p>`)}</div></div>
+    <footer class="f2foot"><span>${esc(footer())}</span><span>CC2S · Coach consultant · Santé &amp; sport pour tous</span></footer></article>`;
+  };
+  document.head.insertAdjacentHTML('beforeend', `<style>.f2seul .c-cons{grid-column:1/-1}.f2seul .f2cards{grid-template-columns:1fr 1fr;margin-top:0}.f2seul figure svg{width:100%;height:auto}.f2seul .f2cards:not(:has(.c-rot)) .c-vars{grid-column:1/-1}
+@media print{body.printing .fiche2.f2seul .f2grid{grid-template-columns:1fr 1fr;grid-template-areas:"p1 c"}}</style>`);
+})();
 (async function boot(){
   const h = (location.hash || '').replace('#','');
   if (ALL_PAGES.includes(h)) ui.tab = h; else if (h === 'equipes') ui.tab = 'u-players';
