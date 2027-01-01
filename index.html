@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-OOlO3eS0DnEcgna9Z7UD9Q7fQ26YLlFt0sfF5z07bco='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-HkDOL5zrMO7UX+94VnBmqcFsOCgsG+fIk7NJd0tUuJU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -16237,7 +16237,7 @@ function k3bItems(act, tile){
       K3_ROUTINES.filter(r => r[0] !== 'libre').forEach(r => add('seance', r[1], 'Routine de l’agenda', () => k3bP(r[2]) + k3bUl('Étapes', r[3]), 'routine-agenda|' + r[0]));
     }
     if (tile === 'videos') K3_VIDEOS.forEach(v => add('video', v.t, Math.round(v.d / 60) + ' min', () => '<p>Vidéo à lancer depuis l’écran « Vidéos pauses actives ».</p><p><button class="btn primary" data-a="k3b-go" data-v="videos">Ouvrir les vidéos</button></p>', 'video|' + v.id));
-    if (tile === 'mvt') Object.keys(K3PEP).filter(n => n !== 'Étirement des mollets').forEach(n => add('exercice', n, 'Mouvement', () => k3bP(k3Cons(n)) || '<p>Mouvement montré dans les vidéos.</p>', 'mouvement|' + k3ValNorm(n)));
+    if (tile === 'mvt') Object.keys(K3PEP).filter(n => !['Étirement des mollets', 'Chat et dos rond', 'Tourner la tête en marchant'].includes(n)).forEach(n => add('exercice', n, 'Mouvement', () => k3bP(k3Cons(n)) || '<p>Mouvement montré dans les vidéos.</p>', 'mouvement|' + k3ValNorm(n)));
   } else if (act === 'ap'){
     const plan = (t, s, d, key) => add('plan', t, s, d, key || 'plan-type|' + tile + '|' + k3ValNorm(t));
     if (tile === 'strength') EXERCISES.filter(e => e.sport === 'strength').forEach(e => add('exercice', e.title, e.cat, () => (e.svg ? `<div class="k3bsvg">${typeof e.svg === 'function' ? e.svg() : e.svg}</div>` : '') + k3bP(e.desc) + k3bUl('Réalisation', e.steps) + k3bUl('À éviter', e.errors)));
@@ -16249,6 +16249,8 @@ function k3bItems(act, tile){
       K3CY.filter(c => c.kind === tile).forEach(c => { const nom = (K3W_AXES.find(a => a[0] === c.axis) || [])[1];
         plan(c.t, `${nom} · ${c.se.length} séances`, () => k3bP(c.goal) + c.se.map((s, i) => k3bUl(`Séance ${i + 1} : ${esc(s.t)}`, s.ex.map(x => Array.isArray(x) ? x[0] : x.t || x))).join('')); });
     }
+    if (tile === 'walk') EXERCISES.filter(e => e.sport === 'walk').forEach(e => add('exercice', e.title, e.cat, () => (e.svg ? `<div class="k3bsvg">${e.svg()}</div>` : '') + k3bP(e.desc)));
+    if (K3W_GYM[tile]) K3_EX[tile].forEach(([n, x]) => add('exercice', n, x, () => k3bP(k3Cons(n))));
     if (state.library && tile !== 'cycles') filterTpls({sport: 'all', cat: 'all', int: 'all', lvl: 'all', dur: 'all', q: ''}).filter(t => t.sport === tile).forEach(t => add('seance', t.title, fmtC(tplDur(t)), () => k3bP(t.desc) + tplPreview(t), 'seance|' + t.id));
     if (K3PLD[tile]) K3PLD[tile].forEach(o => plan(o[1], '3, 4 ou 13 mois · 3 niveaux', () => k3bP(o[2], `${o[4]} minutes par séance`) + k3bUl('Exercices privilégiés', o[3]) + '<p class="ztxt">Le plan se crée depuis l’agenda (Ajouter → Plan).</p>'));
     if (tile === 'strength') Object.values(PLAN_SPECS.renfo || {}).forEach(p => plan(p.label, 'Plan de renforcement', () => k3bP(p.d) + '<p class="ztxt">Le plan se crée depuis l’agenda (Ajouter → Plan).</p>'));
@@ -16347,6 +16349,58 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'k3bq'){ K3B.q = e.target.value; k3bList(); } });
 document.addEventListener('change', e => { if (e.target.id === 'k3bst'){ K3B.st = e.target.value; k3bList(); } });
+
+/* ===================== Kit 3S 1.35 : trois exercices par combinaison en AP & Sport (demande du 01/01/2027) =====================
+   Combinaison : groupe musculaire (gym forme), zone × qualité (équilibre, gym santé, chaise), type (marche), qualité × famille (AP, sports).
+   Les séances types, cycles et plans qui citaient un exercice retiré en reçoivent un conservé de la même combinaison. */
+/* passés en « Supprimé » par CC2Sdev (lecture de la base du 01/01/2027) */
+const K3DELX = ["Accélérations progressives", "Acrosport : porter en quadrupédie", "Acrosport : pyramide à quatre", "Aller-retour vers une balise", "Allure spécifique par séries", "Amorti et dégagement au badminton", "Appui tendu renversé avec aide", "Assurage à trois", "Attaque en trois touches au volley", "Balle assise coopérative", "Balle au capitaine", "Balle aux chasseurs", "Ballon de gymnastique rythmique", "Battements avec planche", "Battements sur le dos", "Boule d’équilibre", "Cabane des équipes", "Chaîne de gestes dansés", "Chasse aux balises dans la cour", "Chat et dos rond", "Choisir son itinéraire", "Combat des cerceaux", "Composer à quatre", "Tirage d’élastique", "Tirage horizontal à l'élastique", "Touches et parades en boxe éducative", "Tourner la tête en marchant", "Tractions", "Transfert de poids d’un pied à l’autre", "Vélo : regarder et tourner", "Virage simple au mur"];
+const K3MIN = (() => {
+  const del = new Set(K3DELX.map(k3ValNorm)), isDel = n => del.has(k3ValNorm(n));
+  K3_DSPORT.renfo[1].splice(0, K3_DSPORT.renfo[1].length, ...K3_DSPORT.renfo[1].filter(x => x[0] !== 'Chaise contre le mur'));
+  const N = 3, rep = new Map(), kept = new Set(), all = new Set();
+  const usage = (() => { const s = JSON.stringify([defaultLibrary(), K3W_SEA, K3CY]); return n => s.split(n).length - 1; })();
+  const drawn = n => !!(K3FIG[n] || K3FX[n] || (EXERCISES.find(e => e.title === n) || {}).svg);
+  /* garde 3 éléments par groupe : ceux qui ont un dessin, puis les plus utilisés dans les séances */
+  function trim(list, group, name){
+    const dead = list.filter(x => isDel(name(x))), G = new Map(); list.filter(x => !isDel(name(x))).forEach((x, i) => { const g = group(x); if (!G.has(g)) G.set(g, []); G.get(g).push([x, i]); });
+    const out = new Set();
+    G.forEach(L => { const best = L.slice().sort((a, b) => (drawn(name(b[0])) - drawn(name(a[0]))) || (usage(name(b[0])) - usage(name(a[0]))) || a[1] - b[1]).slice(0, N);
+      best.forEach(([x]) => { out.add(x); kept.add(name(x)); });
+      const names = best.map(([x]) => name(x));
+      L.forEach(([x]) => { all.add(name(x)); if (!out.has(x)) rep.set(name(x), names); }); });
+    const keep = list.filter(x => out.has(x));
+    dead.forEach(x => { const same = keep.filter(y => group(y) === group(x)); all.add(name(x)); rep.set(name(x), (same.length ? same : keep).map(name)); });
+    list.length = 0; list.push(...keep);
+  }
+  Object.keys(K3W_GYM).forEach(sp => trim(K3W_GYM[sp], e => e[1] + '|' + e[2], e => e[0]));
+  [K3W_AP, K3W_SPORT].forEach(M => Object.keys(M).forEach(ax => trim(M[ax], e => e[1], e => e[0])));
+  Object.keys(K3_EX).forEach(sp => trim(K3_EX[sp], () => sp, e => e[0]));
+  /* fiches d'exercices de l'agenda */
+  const gym = {}; Object.keys(K3W_GYM).forEach(sp => gym[sp] = new Set(K3W_GYM[sp].map(e => e[0])));
+  const ex = EXERCISES.filter(e => gym[e.sport] ? false : ['strength', 'walk'].includes(e.sport));
+  trim(ex, e => e.sport + '|' + e.cat, e => e.title);
+  const ok = new Set(ex);
+  for (let i = EXERCISES.length; i--;){ const e = EXERCISES[i]; if (gym[e.sport] ? !gym[e.sport].has(e.title) : ['strength', 'walk'].includes(e.sport) && !ok.has(e)) EXERCISES.splice(i, 1); }
+  const gone = [...rep.keys()].filter(n => isDel(n) || !kept.has(n)).sort((a, b) => b.length - a.length);
+  const other = (n, used) => (rep.get(n) || []).find(x => !used.has(x)) || (rep.get(n) || [])[0] || n;
+  /* liste de noms (séances AP et sport, cycles) */
+  const list = L => { const used = new Set(L.filter(n => !gone.includes(n))); return L.map(n => { if (!gone.includes(n)) return n; const r = other(n, used); if (used.has(r)) return null; used.add(r); return r; }).filter(Boolean); };
+  Object.keys(K3W_SEA).forEach(k => K3W_SEA[k].forEach(s => { s[2] = list(s[2].split(';')).join(';'); }));
+  K3CY.forEach(c => c.se.forEach(s => { s.ex = list(s.ex); }));
+  /* séances types et plans : chaque nom retiré est remplacé partout dans la séance */
+  function session(t){
+    let txt = JSON.stringify(t.blocks || []); const used = new Set([...kept].filter(n => txt.includes('"' + n)));
+    gone.forEach(n => { const a = JSON.stringify(n).slice(1, -1), re = new RegExp('"' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?="| · )', 'g');
+      if (!re.test(txt)) return; const r = other(n, used); used.add(r); txt = txt.replace(re, '"' + JSON.stringify(r).slice(1, -1)); });
+    if (t.blocks) t.blocks = JSON.parse(txt);
+  }
+  const deep = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o.blocks)) session(o); Object.values(o).forEach(deep); };
+  const base = defaultLibrary;
+  defaultLibrary = function(){ const L = base.apply(this, arguments); deep(L.sessions.filter(t => !t.custom)); deep(L.plans); return L; };
+  if (state && state.library){ deep(state.library.sessions.filter(t => t.builtin)); deep(state.library.plans.filter(p => p.builtin)); }
+  return {kept, gone, all};
+})();
 
 (async () => {
   if (!sb){ $app.innerHTML = '<div class="loading">Configuration manquante : renseignez le fichier config.js.</div>'; return; }
