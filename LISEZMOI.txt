@@ -1,24 +1,7 @@
-Kit 3S - mise à jour 1.44 (contient les 1.42 et 1.43, remplace le paquet 1.43)
+Kit 3S - correctif 1.45 (le site ne s'affichait plus)
 
 1. Décompresser ce fichier.
 2. Sur GitHub (dépôt manukitcc3s/kitcc3s) : Add file > Upload files.
-3. Glisser ensemble le dossier ecole, index.html et sw.js (sans LISEZMOI.txt), puis Commit changes.
+3. Glisser ensemble index.html et sw.js (sans LISEZMOI.txt), puis Commit changes.
 4. Attendre 1 à 2 minutes, puis recharger le site deux fois.
 Ne pas toucher à config.js. Rien à faire dans Supabase.
-
-AP & Sport (1.42)
-- Classe, puis Exercices / Séances / Créer ma séance.
-- Correction du téléchargement ODT d'une séance.
-
-Nouveautés 1.43
-- Votre personnage dans les exercices, fiches et diaporamas quand la posture correspond
-  (squat, marche, montées de genoux, équilibre, bras, sauts écarts, cercles, boxe...).
-- Fiches routines : un dessin par exercice.
-- Diaporamas de routine : les dessins manquants sont rétablis.
-- « C4 » retiré des fiches (écran, PDF, Impress).
-- Bibliothèque : recherche, 3 catégories (Activités, Santé, Interdisciplinaires), défis retirés.
-- AP & Sport : nouvelles familles (tuiles).
-
-Nouveau en 1.44
-- Supprimés : Burpee, Pompes, Pompes contre le mur, Superman, Étirement des mollets,
-  Inclinaison sur le côté, Relâchement nuque et épaules. Les séances types qui les contenaient sont modifiées.
