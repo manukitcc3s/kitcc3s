@@ -1,4 +1,4 @@
-Kit 3S - mise à jour 1.46
+Kit 3S - mise à jour 1.47
 
 1. Décompresser ce fichier.
 2. Sur GitHub (dépôt manukitcc3s/kitcc3s) : Add file > Upload files.
@@ -6,4 +6,5 @@ Kit 3S - mise à jour 1.46
 4. Attendre 1 à 2 minutes, puis recharger le site deux fois.
 Ne pas toucher à config.js. Rien à faire dans Supabase.
 
-Bibliothèque > Activités : onglets par famille d’activités et une seule liste.
+Nouvelles images du personnage : talons-fesses, marche, talons, assis sur une chaise.
+Bibliothèque > Activités : onglets par famille (si la 1.46 n’était pas encore en ligne).
