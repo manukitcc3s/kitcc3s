@@ -1,14 +1,24 @@
-Kit 3S - mise à jour 1.41 (contient aussi la 1.40)
+Kit 3S - mise à jour 1.44 (contient les 1.42 et 1.43, remplace le paquet 1.43)
 
-1. Sur GitHub (dépôt manukitcc3s/kitcc3s) : Add file > Upload files.
-2. Glisser ensemble index.html, sw.js et le dossier ecole (sans LISEZMOI.txt), puis Commit changes.
-3. Attendre 1 à 2 minutes, puis recharger le site deux fois.
+1. Décompresser ce fichier.
+2. Sur GitHub (dépôt manukitcc3s/kitcc3s) : Add file > Upload files.
+3. Glisser ensemble le dossier ecole, index.html et sw.js (sans LISEZMOI.txt), puis Commit changes.
+4. Attendre 1 à 2 minutes, puis recharger le site deux fois.
 Ne pas toucher à config.js. Rien à faire dans Supabase.
 
-Contenu
-- Fiches au format « La passe à 5 / La course relais » : exercices (forme, équilibre, santé, chaise),
-  routines, jeux, fiches et leçons interdisciplinaires, tests physiques.
-- Tests physiques : la fiche, puis la feuille de résultats en page 2.
-- Apport de la 1.40 : schéma, muscles en rouge, position, consigne, sécurité ; contenus « Supprimé » retirés.
+AP & Sport (1.42)
+- Classe, puis Exercices / Séances / Créer ma séance.
+- Correction du téléchargement ODT d'une séance.
 
-Les rotations, variables, positions et règles de sécurité ajoutées sont à valider par un professionnel.
+Nouveautés 1.43
+- Votre personnage dans les exercices, fiches et diaporamas quand la posture correspond
+  (squat, marche, montées de genoux, équilibre, bras, sauts écarts, cercles, boxe...).
+- Fiches routines : un dessin par exercice.
+- Diaporamas de routine : les dessins manquants sont rétablis.
+- « C4 » retiré des fiches (écran, PDF, Impress).
+- Bibliothèque : recherche, 3 catégories (Activités, Santé, Interdisciplinaires), défis retirés.
+- AP & Sport : nouvelles familles (tuiles).
+
+Nouveau en 1.44
+- Supprimés : Burpee, Pompes, Pompes contre le mur, Superman, Étirement des mollets,
+  Inclinaison sur le côté, Relâchement nuque et épaules. Les séances types qui les contenaient sont modifiées.

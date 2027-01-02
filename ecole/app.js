@@ -6250,7 +6250,7 @@ const SENSIB = {
 ui.kf = {cyc: '', esp: '', sansmat: false, q: '', open: '', niv: '', kcyc: 'c3', seed: 1};
 function ficheFilters(list){
   const z = ui.kf, chip = (k, v, l) => `<button class="chip ${z[k] === v ? 'on' : ''}" data-act="kf" data-k="${k}" data-v="${v}">${l}</button>`;
-  return `<div class="kfilt"><span><b>Cycle</b>${chip('cyc', '', 'Tous')}${Object.keys(CYC).map(k => chip('cyc', k, CYC_S[k])).join('')}</span>
+  return `<div class="kfilt"><span><b>Cycle</b>${chip('cyc', '', 'Tous')}${Object.keys(CYC).filter(k => k !== 'c4').map(k => chip('cyc', k, CYC_S[k])).join('')}</span>
   <span><b>Lieu</b>${chip('esp', '', 'Tous')}${['cour', 'preau', 'classe'].map(k => chip('esp', k, ESP[k])).join('')}</span>
   <label class="chk2"><input type="checkbox" data-kfk="sansmat" ${z.sansmat ? 'checked' : ''}> Sans matériel ou presque</label>
   <input class="in" data-kfk="q" placeholder="Rechercher…" value="${esc(z.q)}" style="max-width:200px"></div>`;
@@ -6261,13 +6261,13 @@ function filtFiches(list){
 }
 function ficheCard(f, extra){
   const open = ui.kf.open === f.id;
-  return `<article class="kcard ${open ? 'open' : ''}"><button class="khead" data-act="kf-open" data-id="${f.id}" aria-expanded="${open}"><strong>${esc(f.t)}</strong><span class="ktags">${f.cyc.map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}<span class="tag">${ESP[f.esp] || ''}</span></span><small class="muted">${esc(f.but)}</small></button>
+  return `<article class="kcard ${open ? 'open' : ''}"><button class="khead" data-act="kf-open" data-id="${f.id}" aria-expanded="${open}"><strong>${esc(f.t)}</strong><span class="ktags">${f.cyc.filter(c => c !== 'c4').map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}<span class="tag">${ESP[f.esp] || ''}</span></span><small class="muted">${esc(f.but)}</small></button>
   ${open ? `<div class="kbody"><p><b>Participants :</b> ${esc(f.n || 'classe')} · <b>Durée :</b> ${esc(f.dur || '')} · <b>Matériel :</b> ${esc(f.mat)}</p><p><b>Déroulement</b></p><ol>${f.dep.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   ${f.va && f.va.length ? `<p><b>Variantes :</b> ${esc(f.va.join(' · '))}</p>` : ''}${f.adulte ? `<p><b>Rôle de l’adulte :</b> ${esc(f.adulte)}</p>` : ''}${f.secu ? `<p class="secu"><b>Sécurité :</b> ${esc(f.secu)}</p>` : ''}${extra || ''}
   <div class="row"><button class="btn sm" data-act="kf-word" data-id="${f.id}">Télécharger la fiche (Word)</button></div></div>` : ''}</article>`;
 }
 function ficheBlocks(f, B){
-  B.push({t: 'h1', text: f.t}, {t: 'p', runs: [{text: 'Pour : ', b: true}, {text: f.cyc.map(c => CYC[c]).join(', ') + (f.esp ? ' · ' + (ESP[f.esp] || '') : '')}]}, {t: 'p', runs: [{text: 'Objectif : ', b: true}, {text: f.but}]});
+  B.push({t: 'h1', text: f.t}, {t: 'p', runs: [{text: 'Pour : ', b: true}, {text: f.cyc.filter(c => c !== 'c4').map(c => CYC[c]).join(', ') + (f.esp ? ' · ' + (ESP[f.esp] || '') : '')}]}, {t: 'p', runs: [{text: 'Objectif : ', b: true}, {text: f.but}]});
   B.push({t: 'p', runs: [{text: 'Participants : ', b: true}, {text: f.n || 'la classe'}, {text: '   Durée : ', b: true}, {text: f.dur || ''}]}, {t: 'p', runs: [{text: 'Matériel : ', b: true}, {text: f.mat}]});
   B.push({t: 'h3', text: 'Déroulement'}, {t: 'list', items: f.dep});
   if (f.va && f.va.length) B.push({t: 'h3', text: 'Variantes'}, {t: 'list', items: f.va});
@@ -6292,7 +6292,7 @@ function viewKits(){
   const z = ui.kf, L = KITS.filter(k => !z.cyc || k.cyc.includes(z.cyc));
   return `<p class="muted" style="margin:0 0 12px;max-width:80ch">Des séances qui font apprendre <b>et</b> bouger : par exemple une course relais où chaque équipe doit rapporter la bonne réponse. Les cartes-questions sont générées selon le cycle choisi.</p>
   <div class="row" style="margin-bottom:12px"><button class="btn ghost sm" data-act="tab" data-tab="apq-maths">Défis APQ maths (à projeter)</button><button class="btn ghost sm" data-act="tab" data-tab="apq-ang">Défis APQ anglais</button></div>
-  <div class="kfilt"><span><b>Cycle</b>${['', 'mat', 'c2', 'c3', 'c4'].map(k => `<button class="chip ${z.cyc === k ? 'on' : ''}" data-act="kf" data-k="cyc" data-v="${k}">${k ? CYC_S[k] : 'Tous'}</button>`).join('')}</span></div>
+  <div class="kfilt"><span><b>Cycle</b>${['', 'mat', 'c2', 'c3'].map(k => `<button class="chip ${z.cyc === k ? 'on' : ''}" data-act="kf" data-k="cyc" data-v="${k}">${k ? CYC_S[k] : 'Tous'}</button>`).join('')}</span></div>
   <div class="klist">${L.map(k => { const cy = z.cyc && k.cyc.includes(z.cyc) ? z.cyc : k.cyc[Math.min(1, k.cyc.length - 1)], cards = ui.kf.open === k.id ? kitCards(k.gen, cy, 8, z.seed) : [];
     const f = Object.assign({}, k, {n: 'Classe en équipes', dur: '15 à 25 min', but: k.mat2 + ' · ' + k.but, va: k.va});
     return ficheCard(f, cards.length ? `<p><b>Exemples de cartes (${CYC_S[cy]})</b> <button class="link" data-act="kf-seed">autres cartes</button></p><div class="kcards">${cards.map(c => `<span class="kq">${esc(c.q)}<small>${esc(c.r)}</small></span>`).join('')}</div>` : ''); }).join('')}</div>`;
@@ -6994,7 +6994,7 @@ const FICHES1 = {
 };
 const F1_LIBS = {'k-apqf': 'apq', 'k-recre': 'recre', 'k-jeux': 'jeux', 'k-kits': 'kits', 'i-mat': 'mat'};
 function fiche1HTML(f){
-  const tags = [f.cyc.map(c => CYC_S[c]).join(' · '), f.n, f.dur].map(t => `<span class="f1tag">${esc(t)}</span>`).join('');
+  const tags = [f.cyc.filter(c => c !== 'c4').map(c => CYC_S[c]).join(' · '), f.n, f.dur].map(t => `<span class="f1tag">${esc(t)}</span>`).join('');
   return `<article class="fiche1" id="f1-${f.id}"><header class="f1head"><div><small>${esc(f.lib)}</small><h2>${esc(f.t)}</h2><p class="f1but">${esc(f.but)}</p></div><div class="f1tags">${tags}</div></header>
   <div class="f1grid"><figure class="f1schema">${f.schema()}</figure>
   <div class="f1right"><section class="f1dispo"><h3><span class="f1n">1</span>Disposition</h3><ul>${f.dispo.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="f1mat"><b>Lieu :</b> ${esc(f.lieu)} · <b>Matériel :</b> ${esc(f.mat)}</p></section>
@@ -7014,7 +7014,7 @@ function viewFiche1(lib){
 async function fiche1Docx(f){
   const png = await svgToPng(f.schema(), 560, 334), B = [];
   B.push({t: 'meta', text: f.lib}, {t: 'title', text: f.t});
-  B.push({t: 'p', runs: [{text: f.cyc.map(c => CYC[c]).join(', ') + ' · ' + f.n + ' · ' + f.dur, b: true}, {text: '   Objectif : ', b: true}, {text: f.but}]});
+  B.push({t: 'p', runs: [{text: f.cyc.filter(c => c !== 'c4').map(c => CYC[c]).join(', ') + ' · ' + f.n + ' · ' + f.dur, b: true}, {text: '   Objectif : ', b: true}, {text: f.but}]});
   B.push({t: 'h3', text: '1. Disposition'});
   if (png) B.push({t: 'img', png, w: 380, h: 226, alt: 'Schéma : ' + f.t});
   B.push({t: 'list', items: f.dispo}, {t: 'p', runs: [{text: 'Lieu : ', b: true}, {text: f.lieu + '   '}, {text: 'Matériel : ', b: true}, {text: f.mat}]});
@@ -7188,7 +7188,7 @@ function viewLibrary(key, o){
   <p class="muted lbcount">${L.length} fiche${L.length > 1 ? 's' : ''}${all.some(x => !isValid(x.id)) ? ' · version de démonstration : 3 fiches par bibliothèque, à valider' : ''}</p>
   <div class="lbwrap ${o.solo ? 'solo' : ''}"><section class="lbbox lbres"><h3 class="lbbh">Résultats <small>${L.length}</small></h3><ul class="lblist" role="listbox" aria-label="Fiches">${L.map(it => { const ok = isValid(it.id); return `<li><button class="lbrow ${z.sel === it.id ? 'on' : ''} ${ok ? '' : 'nv'}" data-act="lb-sel" data-key="${key}" data-id="${it.id}" role="option" aria-selected="${z.sel === it.id}">
       <span class="lbtop"><strong>${esc(it.t)}</strong>${ok ? '<span class="vok">Validée</span>' : '<span class="vno">Non validée</span>'}</span><span class="lbres">${esc(it.resume || '')}</span>
-      <span class="ktags"><span class="tag">${esc(LIB_TYPES[it.type])}</span>${(it.cyc || []).map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}${it.min ? `<span class="tag">${it.min} min</span>` : ''}${offList().includes(it.id) ? '<span class="tag off">hors ligne</span>' : ''}</span></button>${o.solo && F2_TYPES.includes(it.type) ? `<div class="row lbsolo">${it.type === 'jsed' || it.dia ? `<button class="btn gold sm" data-act="dia-open" data-id="${it.id}">▶ Lancer le diaporama</button>` : ''}<a class="btn ghost sm" href="${esc(f2path(it, 'pdf'))}" download target="_blank" rel="noopener">PDF</a><a class="btn ghost sm" href="${esc(f2path(it, 'odp'))}" download>Impress</a></div>` : ''}</li>`; }).join('') || '<li class="empty"><strong>Aucune fiche</strong>Changez la recherche ou les filtres.</li>'}</ul></section>
+      <span class="ktags"><span class="tag">${esc(LIB_TYPES[it.type])}</span>${(it.cyc || []).filter(c => c !== 'c4').map(c => `<span class="tag">${CYC_S[c]}</span>`).join('')}${it.min ? `<span class="tag">${it.min} min</span>` : ''}${offList().includes(it.id) ? '<span class="tag off">hors ligne</span>' : ''}</span></button>${o.solo && F2_TYPES.includes(it.type) ? `<div class="row lbsolo">${it.type === 'jsed' || it.dia ? `<button class="btn gold sm" data-act="dia-open" data-id="${it.id}">▶ Lancer le diaporama</button>` : ''}<a class="btn ghost sm" href="${esc(f2path(it, 'pdf'))}" download target="_blank" rel="noopener">PDF</a><a class="btn ghost sm" href="${esc(f2path(it, 'odp'))}" download>Impress</a></div>` : ''}</li>`; }).join('') || '<li class="empty"><strong>Aucune fiche</strong>Changez la recherche ou les filtres.</li>'}</ul></section>
   ${o.solo ? '' : `<section class="lbbox lbdetail"><h3 class="lbbh">Aperçu de la fiche</h3>${sel ? libDetail(sel) : '<p class="muted">Choisissez une fiche dans la liste.</p>'}</section>`}</div>${lbPopHTML()}`;
 }
 function libDetail(it){
@@ -7444,18 +7444,18 @@ for (const [th, src] of Object.entries(QZ_THEMES)){
    ===================================================================== */
 const ABCD = ['A', 'B', 'C', 'D'];
 function quizHTML(it){
-  return `<article class="fiche1"><header class="f1head"><div><small>Quiz · ${esc(it.cyc.map(c => CYC[c]).join(', '))}</small><h2>${esc(it.t)}</h2><p class="f1but">${esc(it.resume)}</p></div></header>
+  return `<article class="fiche1"><header class="f1head"><div><small>Quiz · ${esc(it.cyc.filter(c => c !== 'c4').map(c => CYC[c]).join(', '))}</small><h2>${esc(it.t)}</h2><p class="f1but">${esc(it.resume)}</p></div></header>
   <div class="qzlist"><ol>${it.qs.map(q => `<li><b>${esc(q.q)}</b><div>${q.c.map((c, j) => `<span class="qzc ${j === q.a ? 'ok' : ''}">${ABCD[j]}. ${esc(c)}</span>`).join('')}</div></li>`).join('')}</ol>
   <p class="muted" style="font-size:12.5px">En vert : la bonne réponse (corrigé enseignant). Imprimez le quiz pour les élèves et une fiche réponse par élève ; les fiches remplies se lisent ensuite par photo dans « Compilation des résultats ».</p></div><footer class="f1foot">${esc(footer())}</footer></article>`;
 }
 function quizDocx(it){
-  const B = [{t: 'meta', text: 'Quiz · ' + it.cyc.map(c => CYC[c]).join(', ')}, {t: 'title', text: it.t}, {t: 'p', runs: [{text: 'Nom ou n° de feuille : ____________   Groupe : ____________'}]}];
+  const B = [{t: 'meta', text: 'Quiz · ' + it.cyc.filter(c => c !== 'c4').map(c => CYC[c]).join(', ')}, {t: 'title', text: it.t}, {t: 'p', runs: [{text: 'Nom ou n° de feuille : ____________   Groupe : ____________'}]}];
   it.qs.forEach((q, i) => B.push({t: 'p', runs: [{text: (i + 1) + '. ' + q.q, b: true}]}, {t: 'p', runs: [{text: q.c.map((c, j) => ABCD[j] + '. ' + c).join('     ')}]}));
   B.push({t: 'break'}, {t: 'h2', text: 'Corrigé'}, {t: 'table', header: true, widths: [.1, .3, .6], rows: [['N°', 'Réponse', 'Explication'], ...it.qs.map((q, i) => [String(i + 1), ABCD[q.a] + '. ' + q.c[q.a], q.e || ''])]});
   return DOCX.build(B, {title: it.t, footer: footer()});
 }
 function quizPdf2(it){
-  const o = [PD.txt(50, 60, 9, false, 'Quiz · ' + it.cyc.map(c => CYC[c]).join(', '), '0.4 0.4 0.4'), PD.txt(50, 84, 17, true, it.t), PD.txt(50, 104, 10, false, 'Réponds sur ta fiche réponse : noircis la case de la lettre choisie.', '0.3 0.3 0.3')];
+  const o = [PD.txt(50, 60, 9, false, 'Quiz · ' + it.cyc.filter(c => c !== 'c4').map(c => CYC[c]).join(', '), '0.4 0.4 0.4'), PD.txt(50, 84, 17, true, it.t), PD.txt(50, 104, 10, false, 'Réponds sur ta fiche réponse : noircis la case de la lettre choisie.', '0.3 0.3 0.3')];
   let y = 136; it.qs.forEach((q, i) => { pdfWrap((i + 1) + '. ' + q.q, 11.5, PW - 100, true).forEach(l => { o.push(PD.txt(50, y, 11.5, true, l)); y += 15; });
     q.c.forEach((c, j) => { o.push(PD.txt(68, y, 11, false, ABCD[j] + '.  ' + c)); y += 14; }); y += 10; });
   o.push(PD.txt(50, PH - 24, 7.5, false, footer(), '0.5 0.5 0.5'));
@@ -7517,7 +7517,7 @@ function testDocx(it){
   return DOCX.build(B, {title: it.t, footer: footer()});
 }
 function cycleHTML(it){
-  return `<article class="fiche1"><header class="f1head"><div><small>Cycle complet · ${esc(it.dur)}</small><h2>${esc(it.t)}</h2><p class="f1but">${esc(it.but)}</p></div><div class="f1tags">${it.cyc.map(c => `<span class="f1tag">${CYC_S[c]}</span>`).join('')}</div></header>
+  return `<article class="fiche1"><header class="f1head"><div><small>Cycle complet · ${esc(it.dur)}</small><h2>${esc(it.t)}</h2><p class="f1but">${esc(it.but)}</p></div><div class="f1tags">${it.cyc.filter(c => c !== 'c4').map(c => `<span class="f1tag">${CYC_S[c]}</span>`).join('')}</div></header>
   <div class="f1grid"><figure class="f1schema">${it.schema()}<figcaption><b>Situation de référence :</b> ${esc(it.ref)}</figcaption></figure>
   <div class="f1right"><section class="f1vars"><h3>Les séances</h3><table><thead><tr><th>N°</th><th>Situation</th><th>Objectif</th></tr></thead><tbody>${it.seances.map((s2, i) => `<tr><th>${i + 1}</th><td>${esc(s2[0])}</td><td>${esc(s2[1])}</td></tr>`).join('')}</tbody></table></section>
   <section class="f1defi" style="margin-top:12px"><h3>Évaluation : je sais…</h3><ul class="f1reg">${it.evalu.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section></div></div><footer class="f1foot">${esc(footer())}</footer></article>`;
@@ -7775,7 +7775,7 @@ const LOGO = 'img/cc2s-logo.png';
 let FIDX = (() => { try { return JSON.parse(localStorage.getItem('kit-index-cache') || '{}') || {}; } catch(e){ return {}; } })();
 function setIndexLocal(m){ FIDX = m || {}; try { localStorage.setItem('kit-index-cache', JSON.stringify(FIDX)); } catch(e){} }
 const f2path = (it, ext) => { const x = FIDX[it.id]; return (x && x[ext]) || ('fiches/' + (F2_RUB[it.type] || ['autres'])[0] + '/' + it.id + '.' + ext); };
-function kwAuto(it){ const s = new Set([LIB_TYPES[it.type], ...(it.cyc || []).map(c => CYC_S[c]), ...(it.mats || []).map(m => MAT_TAGS[m]), ...(it.lieux || []).map(l => LIEUX[l]), ...(it.vjeu || []).map(v => v[0])]);
+function kwAuto(it){ const s = new Set([LIB_TYPES[it.type], ...(it.cyc || []).filter(c => c !== 'c4').map(c => CYC_S[c]), ...(it.mats || []).map(m => MAT_TAGS[m]), ...(it.lieux || []).map(l => LIEUX[l]), ...(it.vjeu || []).map(v => v[0])]);
   if (it.n) s.add(it.n); return [...s].filter(Boolean).map(x => String(x).toLowerCase()); }
 const idxOf = it => { const x = FIDX[it.id] || {}; return {titre: x.titre || it.t, resume: x.resume || it.resume || '', rubrique: x.rubrique || (F2_RUB[it.type] || [, ''])[1], sous: x.sous_rubrique || (F2_RUB[it.type] || [, , ''])[2], kw: (x.mots_cles && x.mots_cles.length) ? x.mots_cles : kwAuto(it)}; };
 /* ---- normalisation d'une fiche au modèle v2 ---- */
@@ -7794,7 +7794,7 @@ function f2(it){
   const I = idxOf(it);
   return {id: it.id, t: I.titre, sous: it.sous || I.resume, rub: I.rubrique + ' · ' + I.sous, base, baseTxt: it.cible || (it.dispo || [])[0] || '', consigne: it.consigne, rot: it.rot || rotAuto(it),
     vars: it.vars || V.slice(0, 4).map(([k, o]) => k + ' : ' + o.slice(0, 3).join(', ')), reg: (it.vreg || [])[0] || '', v1, v2, defi: it.defi || '', secu: it.secu || 'Espace dégagé, consignes de sécurité rappelées avant de commencer.',
-    tags: [(it.cyc || []).map(c => CYC_S[c]).join(' · '), it.n, it.dur || (it.min ? it.min + ' min' : ''), (it.lieux || []).map(l => LIEUX[l]).join(', '), (it.mats || []).map(m => MAT_TAGS[m]).join(', ')].filter(Boolean), kw: I.kw};
+    tags: [(it.cyc || []).filter(c => c !== 'c4').map(c => CYC_S[c]).join(' · '), it.n, it.dur || (it.min ? it.min + ' min' : ''), (it.lieux || []).map(l => LIEUX[l]).join(', '), (it.mats || []).map(m => MAT_TAGS[m]).join(', ')].filter(Boolean), kw: I.kw};
 }
 const F2IC = {consigne: '<path d="M3 12h4l3-6 4 12 3-6h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>', rot: '<path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   vars: '<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="9" cy="6" r="2.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="2.2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18" r="2.2" fill="#fff" stroke="currentColor" stroke-width="2"/>',
@@ -9007,7 +9007,7 @@ const EQU = {id: 'rc-equilibre', n: 'Le défi équilibre', titre: 'Le défi équ
   rot: '',
   vars: ['Parcours : ajouter des haies, des plots, pour aller jusqu’à la zone…', 'Distance : avancer ou reculer le plot de départ selon le niveau de l’équipe', 'Type de sauts : sur 1 pied, croisés…', 'Type d’équilibre : deux pieds, un pied, bras croisés, les yeux fermés, lancer et rattraper une balle'],
   secu: 'Bloc stable sur sol plat et sec, 2 m entre les zones. Rien de dur autour ; on descend si on perd l’équilibre. On peut mettre une parade.',
-  tags: ['Mat. · C2 · C3 · C4', 'Équipes de 4 à 6', '10 à 15 min', 'Cour', 'Blocs de proprioception, craie, chrono, tableau de score'],
+  tags: ['Mat. · C2 · C3', 'Équipes de 4 à 6', '10 à 15 min', 'Cour', 'Blocs de proprioception, craie, chrono, tableau de score'],
   fiche: {type: 'recre', cyc: ['mat', 'c2', 'c3', 'c4'], mats: ['craie', 'chrono'], lieux: ['cour'], min: 15, n: 'Équipes de 4 à 6', dur: '10 à 15 min', but: 'Tenir en équilibre pour marquer des points pour son équipe.', vjeu: [['Type d’équilibre', ['un pied', 'yeux fermés', 'avec une balle']], ['Plot de départ', ['avancé', 'reculé']]]},
   sch(){
     const C = ['#d7262b', '#1f6fc2', '#2e9e48', '#f2b705'];
