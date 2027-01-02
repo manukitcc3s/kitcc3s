@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="CC2S Kit 3S">
 <meta name="twitter:description" content="Kit 3S de CC2S : suivi d'entraînement sport santé, gym et lutte contre la sédentarité. Séances, bilans, plans d'entraînement, coach et club, sur téléphone et ordinateur.">
 <meta name="twitter:image" content="https://kit-3s.vercel.app/icons/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-n8lk51vGCflv/1flfFmlGak2QicGMiXMH5YER4n3dvQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Q9+uVpHC0YlnTbCV0SNiYsWnf+u2q6pT9khaSygEOL4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://routing.openstreetmap.de https://api.open-meteo.com https://nominatim.openstreetmap.org; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CC2S Kit 3S — suivi coach & athlètes</title>
@@ -16202,7 +16202,7 @@ function k3CorGen(){
 
 /* ===================== Kit 3S 1.34 : Bibliothèque — type d’activité → vignettes → liste filtrée ===================== */
 K3IC.biblio = '<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16 5l3.8-1 3 15.5-3.8 1z"/>';
-const K3B = {act: '', tile: '', kind: '', q: '', st: 'tous'};
+const K3B = {act: '', tile: '', kind: '', q: '', st: 'tous', fam: 'sed'};
 const K3BK = [['exercice', 'Exercices'], ['seance', 'Séances'], ['plan', 'Plans'], ['fiche', 'Fiches'], ['video', 'Vidéos']];
 const K3BA = [['act', 'Activités', 'Sédentarité, activité physique, sport'], ['prev', 'Santé', 'Tests, questionnaires, thèmes de santé'], ['inter', 'Interdisciplinaires', 'Les disciplines en mouvement']];
 /* 1.43 : « Activités » réunit Sédentarité et AP & Sport */
@@ -16220,6 +16220,26 @@ const k3bUl = (t, l) => l && l.length ? `<h4>${t}</h4><ol>${l.map(x => `<li>${es
 const k3bPlanW = n => n.map(w => w + ' semaines').join(', ');
 
 /* vignettes d'un type d'activité : [clé, nom, description, dessin, écran existant à ouvrir] */
+/* 1.46 : sous « Activités », des onglets par famille d'activités, sans distinction jeux / routines / exercices */
+const K3BFAM = [['sed', 'Sédentarité', []], ['sco', 'Sports collectifs', ['Handball', 'Football', 'Basket-ball', 'Jeux de ballons']], ['raq', 'Sports de raquette', ['Tennis', 'Badminton', 'Jeux de raquette']],
+  ['atn', 'Athlétisme & pleine nature', ['Course d’orientation', 'Vélo', 'Natation', 'Roller', 'Athlétisme']], ['gex', 'Gymniques & expression', ['Gym au sol', 'Gym aux agrès', 'Expression corporelle', 'Hip-hop', 'Acrosport']],
+  ['ren', 'Renforcement & santé', []], ['trad', 'Jeux traditionnels', ['Jeux traditionnels']]];
+function k3bActItems(){
+  const types = new Map();
+  [K3W_SPORT, K3W_AP].forEach(M => Object.values(M).forEach(l => l.forEach(([n, f]) => { const k = k3ValNorm(n); if (!types.has(k)) types.set(k, new Set()); types.get(k).add(f); })));
+  const out = new Map();
+  [...k3bTiles('sed'), ...k3bTiles('ap')].forEach(([tile, nom]) => { const act = k3bActOf('act', tile);
+    k3bItems(act, tile).forEach(i => {
+      let fam = ['sed'];
+      if (act === 'ap'){
+        const T = [...(types.get(k3ValNorm(i.t)) || [])];
+        fam = K3BFAM.filter(f => f[0] !== 'trad' && f[2].some(x => T.includes(x))).map(f => f[0]);
+        if (!fam.length) fam = [T.includes('Jeux traditionnels') ? 'trad' : 'ren'];
+      }
+      const x = out.get(i.key); if (x) fam.forEach(f => { if (!x.fam.includes(f)) x.fam.push(f); }); else out.set(i.key, Object.assign({}, i, {fam, s: nom + (i.s ? ' · ' + i.s : '')}));
+    }); });
+  return [...out.values()].sort((a, b) => a.t.localeCompare(b.t, 'fr'));
+}
 function k3bTiles(act){
   if (act === 'act') return [...k3bTiles('sed'), ...k3bTiles('ap')];
   if (act === 'sed') return [['routines', 'Routines', 'Fiches routines et routines de l’agenda', 'routine'], ['videos', 'Vidéos pauses actives', 'À projeter en classe', 'pause'], ['mvt', 'Exercices des vidéos', 'Les mouvements montrés par Pep', 'apq'],
@@ -16314,25 +16334,30 @@ function k3bDraw(){
   let body = '';
   const crumb = A ? `<nav class="k3bcr"><button type="button" data-a="k3b-act" data-v="">Bibliothèque</button> › ${all_ ? `<b>${A[1]}</b>` : `<button type="button" data-a="k3b-tile" data-v="">${A[1]}</button>${T ? ' › <b>' + esc(T[1]) + '</b>' : ''}`}</nav>` : '';
   if (!A) body = `<div class="k3bg">${acts.map(([k, n, d]) => k3TileBtn(`data-a="k3b-act" data-v="${k}"`, n, d, k)).join('')}${k3bDev() ? k3TileBtn('data-a="k3b-all"', 'Tous les exercices', 'Aperçu et validation', 'ap') : ''}</div>`;
+  else if (A[0] === 'act'){
+    const all = k3bActItems(), tabs = K3BFAM.map(([k, n]) => [k, n, all.filter(i => i.fam.includes(k)).length]).filter(t => t[2] || t[0] !== 'trad');
+    if (!tabs.some(t => t[0] === K3B.fam && t[2])) K3B.fam = 'sed';
+    body = `<input type="search" id="k3bq" class="k3bcherche" placeholder="🔎 Rechercher dans toutes les activités…" aria-label="Rechercher une fiche" value="${esc(K3B.q)}" autocomplete="off"><div class="k3bf">${tabs.map(([k, n, nb]) => `<button type="button" class="${K3B.fam === k ? 'on' : ''}" data-a="k3b-fam" data-v="${k}" ${nb ? '' : 'disabled'}>${n} <span>${nb}</span></button>`).join('')}${k3bDev() ? `<select id="k3bst" aria-label="Filtrer par statut">${[['tous', 'Tous les statuts'], ...Object.entries(K3VS)].map(([v, l]) => `<option value="${v}" ${K3B.st === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}</div><ul id="k3bl" class="k3rows"></ul>`;
+  }
   else if (!T) body = `<div class="k3bg">${tiles.map(([k, n, d, ic]) => k3TileBtn(`data-a="k3b-tile" data-v="${k}"`, n, d, ic)).join('')}</div>`;
   else {
     const all = all_ ? k3bAllEx() : k3bItems(k3bActOf(A[0], T[0]), T[0]), nb = k => all.filter(i => i.k === k).length;
     if (K3B.kind && !nb(K3B.kind)) K3B.kind = '';
     body = `<div class="k3bf">${(all_ ? [['', 'Exercices']] : [['', 'Tout'], ...K3BK.filter(([k], i) => i < 3 || nb(k))]).map(([k, n]) => `<button type="button" class="${K3B.kind === k ? 'on' : ''}" data-a="k3b-kind" data-v="${k}" ${k && !nb(k) ? 'disabled' : ''}>${n} <span>${k ? nb(k) : all.length}</span></button>`).join('')}${k3bDev() ? `<select id="k3bst" aria-label="Filtrer par statut">${[['tous', 'Tous les statuts'], ['', 'À valider'], ['v', 'Validé'], ['r', 'Supprimé']].map(([v, n]) => `<option value="${v}" ${K3B.st === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}<input type="search" id="k3bq" placeholder="Rechercher…" aria-label="Rechercher" value="${esc(K3B.q)}"></div><ul class="k3bl" id="k3bl"></ul>`;
   }
-  if (!T) body = `<input type="search" id="k3bq" class="k3bcherche" placeholder="🔎 Rechercher une fiche, un exercice, une routine…" aria-label="Rechercher une fiche" value="${esc(K3B.q)}" autocomplete="off">${body}<ul id="k3bl" class="k3rows"></ul>`;
+  if (!T && !(A && A[0] === 'act')) body = `<input type="search" id="k3bq" class="k3bcherche" placeholder="🔎 Rechercher une fiche, un exercice, une routine…" aria-label="Rechercher une fiche" value="${esc(K3B.q)}" autocomplete="off">${body}<ul id="k3bl" class="k3rows"></ul>`;
   k3Screen('biblio', 'Bibliothèque', 'biblio', crumb + body);
   const back = document.querySelector('#r3box .r3back');
   if (back){ if (!A) back.remove(); else { back.dataset.a = 'k3b-back'; back.dataset.v = ''; } }
-  if (T || K3B.q) k3bList();
+  if (T || K3B.q || K3B.act === 'act') k3bList();
 }
 function k3bList(){
   const ul = document.getElementById('k3bl'); if (!ul) return;
-  const box = document.getElementById('r3box'), grid = box && box.querySelector('.k3bg'), libre = !!grid;
+  const box = document.getElementById('r3box'), grid = box && box.querySelector('.k3bg'), libre = !!grid, act = K3B.act === 'act';
   if (grid) grid.style.display = K3B.q ? 'none' : '';
   if (libre && !K3B.q){ ul._items = []; ul.innerHTML = ''; return; }
-  const mots = k3bNorm(K3B.q).split(/\s+/).filter(Boolean), src = libre ? k3bTout() : K3B.act === 'tous' ? k3bAllEx() : k3bItems(k3bActOf(K3B.act, K3B.tile), K3B.tile);
-  const L = src.filter(i => (libre || !K3B.kind || i.k === K3B.kind) && (libre || !k3bDev() || K3B.st === 'tous' || k3bSt(i) === K3B.st) && mots.every(m => k3bNorm(i.t + ' ' + i.s).includes(m)));
+  const mots = k3bNorm(K3B.q).split(/\s+/).filter(Boolean), src = libre ? k3bTout() : act ? k3bActItems().filter(i => K3B.q || i.fam.includes(K3B.fam)) : K3B.act === 'tous' ? k3bAllEx() : k3bItems(k3bActOf(K3B.act, K3B.tile), K3B.tile);
+  const L = src.filter(i => (libre || act || !K3B.kind || i.k === K3B.kind) && (libre || !k3bDev() || K3B.st === 'tous' || k3bSt(i) === K3B.st) && mots.every(m => k3bNorm(i.t + ' ' + i.s).includes(m)));
   ul._items = L;
   ul.innerHTML = L.map((i, x) => `<li data-x="${x}"><button type="button" data-a="k3b-item" data-v="${x}"><em class="k3bk-${i.k}">${K3BK.find(k => k[0] === i.k)[1].slice(0, -1)}</em>${i.thumb ? `<span class="k3bth">${i.thumb()}</span>` : i.k === 'exercice' && k3FigSVG(i.t) ? `<span class="k3bth">${k3FigSVG(i.t)}</span>` : ''}<b>${esc(i.t)}</b><small>${esc(i.s)}</small></button></li>`).join('') || '<li class="ztxt">Aucun contenu.</li>';
   if (k3bDev()){ ul.querySelectorAll('li[data-x]').forEach(li => li.appendChild(k3ValEl(document, L[+li.dataset.x].key))); k3ValPaint(); }
@@ -16366,6 +16391,7 @@ document.addEventListener('click', e => {
   else if (a === 'k3b-all'){ Object.assign(K3B, {act: 'tous', tile: 'tous', kind: '', q: ''}); k3bDraw(); }
   else if (a === 'k3b-tile'){ const t = v && k3bTiles(K3B.act).find(x => x[0] === v); if (t && t[4]) return t[4](); Object.assign(K3B, {tile: v, kind: '', q: ''}); k3bDraw(); }
   else if (a === 'k3b-back'){ if (K3B.tile && K3B.act !== 'tous') K3B.tile = ''; else K3B.act = ''; Object.assign(K3B, {kind: '', q: ''}); k3bDraw(); }
+  else if (a === 'k3b-fam'){ Object.assign(K3B, {fam: v, q: ''}); k3bDraw(); }
   else if (a === 'k3b-kind'){ K3B.kind = v; k3bDraw(); }
   else if (a === 'k3b-item'){ const i = document.getElementById('k3bl')._items[+v]; if (i.open) k3bShow(i.open); else k3bOpen(i); }
   else if (a === 'k3b-close') k3bClose();
